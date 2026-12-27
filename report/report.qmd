@@ -1,6 +1,5 @@
 ---
 title: "Regret in the Multi-Secretary Problem with Multiple Decision-Makers"
-author: "Luca Gragnoli"
 date: 2026-12-27
 date-format: "MMMM D, YYYY"
 jupyter: python3
@@ -27,7 +26,7 @@ The rest of the document is organized as follows. @sec-setup explains the setup.
 
 We consider a setting with $m$ decision-makers, each facing their own multi-secretary problem as described in @arlotto2019. For simplicity, we start with the $m=2$ case.
 
-The definition of regret as in @arlotto2019 is insufficient for us, as it does not account for the interaction between the decision-makers. We instead compare the online decision with the $K$ best candidates who would have accepted the offer from one decision-maker, given the offers that the other made.
+The definition of regret as in @arlotto2019 is insufficient for us, as it does not account for the interaction between the decision-makers. We instead compare the online decision with the $K$ best candidates who would have accepted the offer from one decision-maker, given the offers that the other made. The performance of any online algorithm for this $m$-decision-maker secretary problem is bounded above by this offline result.
 
 
 
