@@ -1,4 +1,4 @@
-# The multisecretary problem with several decision makers
+# The multi-secretary problem with several decision makers
 
 Several decision makers each fill a budget of K = αT positions from the same stream of T candidates.
 Abilities are independent, and a candidate with several offers takes one uniformly at random. This repository
@@ -16,25 +16,7 @@ python run_all.py --quick   # short horizons, about 1 minute
 python run_all.py           # everything, about 15 minutes on two cores
 ```
 
-Both commands end by comparing each number with the stored copy in `expected/`, to one part in a
-million. The last line should be `ALL NUMBERS REPRODUCED`.
-
-The generator is written out in `src/rng.h`, seeds are fixed, and results do not depend on the number
-of cores. A different processor or maths library can still change a last digit.
-
-## What is where
-
-| Path | Content |
-| --- | --- |
-| `src/levels.c` | Six policies, finitely many abilities |
-| `src/uniform.c` | Four policies, abilities uniform on [0, 1] |
-| `src/response.c` | One decision maker changes her target while the others adapt |
-| `src/deviation.c` | Best possible deviation, by dynamic programming |
-| `repro/common.py` | Formulas for H, q, b and μ |
-| `repro/*.py` | One script per experiment, with its settings and seeds |
-| `repro/independent.py` | A second implementation in numpy, as a check on the C programs |
-| `expected/` | Stored results to compare with |
-| `results/` | Created by the run: summaries, every single run in `raw/`, and figures |
+The last line should be `ALL NUMBERS REPRODUCED`.
 
 ## Notation
 
