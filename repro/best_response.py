@@ -25,9 +25,6 @@ def main(quick):
                 continue
             keys.append((name, a, h, p))
             jobs.append(("sim", 2, T, P, a, p, h, SPEED, runs, len(jobs) + 100))
-    if quick:
-        pick = [i for i, k in enumerate(keys) if abs(k[1] - k[2]) < 1e-9]  # equilibrium points only
-        keys, jobs = [keys[i] for i in pick], [jobs[i] for i in pick]
     rows = []
     for (name, a, h, p), x in zip(keys, parallel(lambda j: run("response", *j)[0], jobs)):
         rows.append(dict(case=name, rival_target=a, target=h, offer_prob=p, value=x[0], se=x[1],

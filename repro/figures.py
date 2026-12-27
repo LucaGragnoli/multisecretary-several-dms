@@ -3,8 +3,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
-from .common import RESULTS, read_csv
+from .common import RESULTS, her_offer_prob, read_csv
 
 STYLE = {
     "Non-adaptive": ("#6B7A82", "s", "--"),
@@ -56,24 +57,37 @@ def main(quick):
     fig.savefig(out / "policies_uniform.png")
     plt.close(fig)
 
-    if quick:
-        return  # the quick run has too few points for the third figure
     rows = read_csv(RESULTS / "best_response.csv")
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.2), layout="constrained")
-    for ax, case, colour, marker in ((axes[0], "both fill, K/T = 0.375", "#2F6B8A", "o"),
-                                     (axes[1], "rival fills, K/T = 0.495", "#B5470B", "s"),
-                                     (axes[1], "rival stops early", "#2F6B8A", "o")):
+    for ax, case, colour, marker, line, label in (
+            (axes[0], "both fill, K/T = 0.375", "#2F6B8A", "o", "-", "Rival fills her budget"),
+            (axes[1], "rival fills, K/T = 0.495", "#B5470B", "s", "-", "Rival fills her budget (0.495)"),
+            (axes[1], "rival stops early", "#2F6B8A", "o", "--", "Rival stops at 0.472")):
         r = [x for x in rows if x["case"] == case]
-        h = [float(x["target"]) for x in r]
-        label = "rival stops at 0.472" if case == "rival stops early" else "rival fills the budget"
-        ax.plot(h, [float(x["average_path"]) for x in r], color=colour, lw=1.4)
+        h, rival = [float(x["target"]) for x in r], float(r[0]["rival_target"])
+        # line: average paths; points: simulations with 95% intervals
+        grid = np.linspace(min(h), max(h), 150)
+        ax.plot(grid, [g * (1 - her_offer_prob(g, rival, 2) / 2) for g in grid], color=colour, ls=line, lw=1.5)
         ax.errorbar(h, [float(x["value"]) for x in r], [1.96 * float(x["se"]) for x in r], color=colour,
                     marker=marker, ls="", ms=5, label=label)
-    axes[0].set(title="K/T = 0.375, b = 0.33", ylabel="Her total ability hired, divided by T")
-    axes[1].set(title="K/T = 0.495, b = 0.82")
+
+    def mark(ax, case, text, at, symbol, size):
+        """Mark the point where she hires as many as the rival."""
+        x = min((x for x in rows if x["case"] == case),
+                key=lambda x: abs(float(x["target"]) - float(x["rival_target"])))
+        point = float(x["target"]), float(x["value"])
+        ax.plot(*point, symbol, color="black", ms=size, zorder=5)
+        ax.annotate(text, point, at, ha="center", arrowprops=dict(arrowstyle="-", lw=0.7))
+
+    mark(axes[0], "both fill, K/T = 0.375", "best: fill\nthe budget", (0.335, 0.292), "*", 13)
+    mark(axes[1], "rival stops early", "both stop at 0.472", (0.415, 0.304), "*", 13)
+    mark(axes[1], "rival fills, K/T = 0.495", "both fill", (0.492, 0.256), "X", 8)
+    axes[0].set(title="K/T = 0.375, b = 0.33", ylabel="Her total ability hired, divided by T", ylim=(0.185, 0.312))
+    axes[1].set(title="K/T = 0.495, b = 0.82", ylim=(0.215, 0.315), xlim=(0.275, 0.512))
     for ax in axes:
         ax.set_xlabel("Candidates she hires, share of T")
         ax.grid(axis="y", lw=0.4, color="#ddd")
+        ax.set_axisbelow(True)
         ax.legend(loc="lower right")
     fig.savefig(out / "best_response.png")
     plt.close(fig)
