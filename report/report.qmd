@@ -4,11 +4,23 @@ author: "Luca Gragnoli"
 date: 2026-12-27
 date-format: "MMMM D, YYYY"
 jupyter: python3
-number-sections: true
 bibliography: references.bib
 format:
   typst:
     citeproc: true
+    number-sections: true
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 1in
+    fontsize: 11pt
+    mainfont: "Libertinus Serif"
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #set block(spacing: 0.75em)
+        #show heading: set block(above: 1.1em, below: 0.65em)
+        #show math.equation.where(block: true): set block(above: 0.8em, below: 0.8em)
 ---
 
 ## Introduction
@@ -19,43 +31,90 @@ In this setting, @arlotto2019 have shown that, assuming a finite support for the
 
 Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026].
 
-To our knowledge, regret has been understudied in the context of the multi-secretary problem with multiple decision-makers. In this preliminary work on this topic, we show that __TO BE DONE__.
+To our knowledge, regret has been understudied in the context of the multi-secretary problem with multiple decision-makers. In this preliminary work on this topic, we show that if both decision-makers use an Adaptive-Index policy and abilities are uniformly distributed, competition changes the order of the regret exactly when the two budgets together cover at least $8/9$ of the candidates. Specifically, regret grows like $\ln T$ when the total budget is below $8/9$ and faster than that when it is equal to or above $8/9$.
 
-The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-limitations discusses limitations and future directions.
+The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results.
 
 ## Setup {#sec-setup}
 
-We consider a setting with $m$ decision-makers, each facing their own multi-secretary problem as described in @arlotto2019. For simplicity, we start with the $m=2$ case.
+### Model {#sec-model}
 
-The decision-makers each fill a budget of $K = \alpha T$ positions from the same stream of $T$ candidates, with $\alpha \in (0, 0.5)$. Abilities are i.i.d as a uniform distribution on $[0, 1]$; a candidate picks one of (possibly) two offers by tossing a fair coin.
+We consider a setting with $m$ decision-makers, each facing their own multi-secretary problem as described in @arlotto2019. For simplicity, we start with the $m=2$ case, under the following assumptions:
 
-Here, the definition of regret as in @arlotto2019 is insufficient, as it does not account for the interaction between the decision-makers. We instead compare the online policies with the $K$ best candidates who would have accepted the offer from one decision-maker, given the offers that the other made; in other words, the regret of policy $\pi$ is: 
-$$R^\pi = E\big[\text{sum of the }K\text{ largest available abilities}\big]-E\big[\text{total ability with policy $\pi$}\big]$$
+- **Budget.** Each decision-maker fills $K = \alpha T$ positions from the same stream of $T$ candidates, with $\alpha \in (0, 1/2)$.
+- **Abilities.** Abilities are i.i.d. uniform on $[0, 1]$, across both candidates and decision-makers.
+- **Offers.** A candidate with two offers picks one by tossing a fair coin.
 
-A candidate is available if the candidate would accept a decision-maker's offer: the rival makes no offer, or the decision-maker wins the coin toss. With all candidates available, the regret is the same as in @arlotto2019. 
+### Regret {#sec-regret}
 
-Assume that both decision-makers make an offer with the same probability $P$, independently of each other. To actually hire a candidate, the offer must be made and must succeed. An offer fails when the other decision-maker also makes an offer and wins the coin toss. Because these two events are independent, an offer fails with probability $\frac{P}{2}$ and succeeds with probability $1-\frac{P}{2}$. Thus, each decision-maker hires a candidate with probability $P\left(1-\frac{P}{2}\right)$. 
+Here, the definition of regret as in @arlotto2019 is insufficient, as it does not account for the interaction between the decision-makers. We instead compare the online policies with the $K$ best candidates who would have accepted the offer from one decision-maker, given the offers that the other made.
 
-Because the decision-makers do not want to run out of budget early or finish with empty seats, optimality requires
-$$P\left(1-\frac{P}{2}\right)=\alpha$$
-in the long run. Hence, the long-run probability of making an offer, $P^*$, is:
-$$P^* = 1 - \sqrt{1 - 2\alpha}.$$
+A candidate is *available* if the candidate would accept a decision-maker's offer: the rival makes no offer, or the decision-maker wins the coin toss. The regret of policy $\pi$ is then
 
-An offer is then accepted with probability $q$, where
-$$q = 1 - \frac{P^*}{2}.$$
+$$
+\begin{aligned}
+R^\pi = {} & E\big[\text{sum of the } K \text{ largest available abilities}\big] \\
+& - E\big[\text{total ability with policy } \pi\big].
+\end{aligned}
+$$ {#eq-regret}
 
-If a decision-maker makes an offer to each candidate with probability $P^*$, then over many candidates one decision-maker makes offers to about a fraction $P^*$ of them. 
+With all candidates available, the regret is the same as in @arlotto2019.
 
-Finally, the share of a decision maker's extra hires that is taken from the rival, $b$, is:
-$$b = \left.\frac{-\,\partial h_2/\partial P_1}{\partial h_1/\partial P_1}\right|_{P_1 = P_2 = P^*} = \frac{\frac{P^*}{2}}{1 - \frac{P^*}{2}} = \frac{P^*}{2 - P^*}.$$
+### Long-run offer probability {#sec-longrun}
 
-If one decision-maker makes a few more offers, she gains hires, but some of these candidates would have gone to the rival. The rival is then left with too many open positions, and makes more offers too. $b$ measures the strength of this feedback.
+Assume that both decision-makers make an offer with the same probability $P$, independently of each other. To actually hire a candidate, the offer must be made and must succeed. An offer fails when the other decision-maker also makes an offer and wins the coin toss. Because these two events are independent, an offer fails with probability $P/2$ and succeeds with probability $1 - P/2$. Thus, each decision-maker hires a candidate with probability $P(1 - P/2)$.
 
-Now suppose that the decision-maker sets a cutoff $v$ and makes an offer whenever ability is at least $v$. Since abilities are uniform on $[0,1]$, the lowest ability that deserves an offer in the long run, $v$, is:
-$$v = 1 - P^*.$$
+Because the decision-makers do not want to run out of budget early or finish with empty seats, optimality requires, in the long run,
+
+$$
+P\left(1 - \frac{P}{2}\right) = \alpha.
+$$ {#eq-budget}
+
+Solving @eq-budget and keeping the root below 1, the long-run probability of making an offer, $P^*$, is
+
+$$
+P^* = 1 - \sqrt{1 - 2\alpha}.
+$$ {#eq-pstar}
+
+Over many candidates, each decision-maker therefore makes offers to about a fraction $P^*$ of them. An offer is accepted with probability
+
+$$
+q = 1 - \frac{P^*}{2}.
+$$ {#eq-q}
+
+### Feedback between decision-makers {#sec-feedback}
+
+If one decision-maker makes a few more offers, she gains hires, but some of these candidates would have gone to the rival. The rival is then left with too many open positions, and makes more offers too. We measure the strength of this feedback by $b$, the share of a decision-maker's extra hires that is taken from the rival.
+
+Let $P_1$ and $P_2$ be the offer probabilities of the decision-maker and her rival. Their hires per candidate are
+
+$$
+h_1 = P_1\left(1 - \frac{P_2}{2}\right), \qquad h_2 = P_2\left(1 - \frac{P_1}{2}\right).
+$$ {#eq-hires}
+
+Raising $P_1$ slightly while $P_2$ stays fixed gives
+
+$$
+b = \frac{-\,\partial h_2 / \partial P_1}{\partial h_1 / \partial P_1}\Bigg|_{P_1 = P_2 = P^*} = \frac{P^*/2}{1 - P^*/2} = \frac{P^*}{2 - P^*}.
+$$ {#eq-b}
+
+### The Adaptive-Index Policy
+
+
 
 ## Preliminary Results {#sec-results}
 
-## Limitations and Future Directions {#sec-limitations}
+The main result of this preliminary work is gathered in the following theorem. 
+
+**Theorem 1 (The regret of the Adaptive-Index policy under competition).** *Suppose that both decision-makers use Adaptive-Index. If $\alpha < 4/9$, then*
+$$R(T) = c(\alpha) \ln T + O(1),$$
+*where*
+$$c(\alpha) = \frac{P^*(2 - P^*)}{4} \left[ \frac{(1 - P^*)^2}{2 - 3P^*} + \frac{1}{2 + P^*} \right].$$
+*If $\alpha = 4/9$, then*
+$$R(T) = \frac{(\ln T)^2}{108} + O(\ln T \, \ln \ln T).$$
+*Furthermore, if $4/9 < \alpha < 1/2$, then there are constants $0 < c \le C$ such that*
+$$c \, T^{\gamma} \le R(T) \le C \, T^{\gamma}, \qquad \gamma = \frac{3}{2} - \frac{1}{P^*} = 1 - \frac{1}{2b} \in \left(0, \frac{1}{2}\right).$$
+
+In words, when both decision-makers use the Adaptive-Index policy, the regret grows logarithmically in $T$ if each budget covers less than $4/9$ of the candidates, and faster than logarithmically otherwise. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf>.]
 
 ## References {.unnumbered}

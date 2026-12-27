@@ -1,0 +1,82 @@
+---
+title: "Multi-Secretary Problem with Several Decision-Makers: Other Proofs"
+author: "Luca Gragnoli"
+date: 2026-12-27
+date-format: "MMMM D, YYYY"
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 1in
+    fontsize: 11pt
+    mainfont: "Libertinus Serif"
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #set block(spacing: 0.75em)
+        #show heading: set block(above: 1.4em, below: 0.75em)
+        #show math.equation.where(block: true): set block(above: 0.9em, below: 0.9em)
+---
+
+There are two decision-makers. Each makes an offer to a candidate with probability $P$, independently of the other. A candidate with two offers picks one by tossing a fair coin. Each decision-maker fills $\alpha T$ positions from $T$ candidates, with $\alpha \in (0, 1/2)$.
+
+## 1. Probability of a hire
+
+**Claim.** $\mathbb{P}(\text{hire}) = P(1 - P/2)$.
+
+*Proof.* A hire requires that the offer is made and that it is successful. An offer is unsuccessful only if the other decision-maker also makes an offer and wins the coin toss. Hence,
+
+$$
+\begin{aligned}
+\mathbb{P}(\text{hire}) &= \mathbb{P}(\text{offer made}) \, \mathbb{P}(\text{offer successful} \mid \text{offer made}) \\
+&= P \left(1 - \mathbb{P}(\text{other makes an offer and wins})\right) \\
+&= P \left(1 - \mathbb{P}(\text{other makes an offer}) \, \mathbb{P}(\text{other wins the coin toss})\right) \\
+&= P \left(1 - P \cdot \frac{1}{2}\right) = P \left(1 - \frac{P}{2}\right).
+\end{aligned}
+$$
+
+The second factor, $q = 1 - P/2$, is the probability that an offer is accepted. $\blacksquare$
+
+## 2. Long-run probability of making an offer
+
+**Claim.** $P^* = 1 - \sqrt{1 - 2\alpha}$.
+
+*Proof.* In the long run, the probability of a hire equals the budget per candidate, $\alpha$. By the first claim,
+
+$$
+\begin{aligned}
+P^*\left(1 - \frac{P^*}{2}\right) = \alpha
+&\implies P^* - \frac{(P^*)^2}{2} = \alpha \\
+&\implies 2P^* - (P^*)^2 = 2\alpha \\
+&\implies (P^*)^2 - 2P^* + 1 = 1 - 2\alpha \\
+&\implies (P^* - 1)^2 = 1 - 2\alpha \\
+&\implies P^* = 1 \pm \sqrt{1 - 2\alpha}.
+\end{aligned}
+$$
+
+Since $P^* \in [0, 1]$, we keep the smaller root, $P^* = 1 - \sqrt{1 - 2\alpha}$. $\blacksquare$
+
+{{< pagebreak >}}
+
+## 3. Feedback between decision-makers
+
+**Claim.** $b = P^*/(2 - P^*)$.
+
+*Proof.* Let $P_1$ and $P_2$ be the offer probabilities of the decision-maker and her rival. By the argument of the first claim, their hires per candidate are
+
+$$
+h_1 = P_1\left(1 - \frac{P_2}{2}\right), \qquad h_2 = P_2\left(1 - \frac{P_1}{2}\right).
+$$
+
+Differentiating with respect to $P_1$ gives
+
+$$
+\frac{\partial h_1}{\partial P_1} = 1 - \frac{P_2}{2}, \qquad \frac{\partial h_2}{\partial P_1} = -\frac{P_2}{2}.
+$$
+
+By definition, $b$ is the ratio of the rival's loss from an increase in $P_1$ to the decision-maker's gain from it. In the long run $P_1 = P_2 = P^*$, so
+
+$$
+b = \frac{-\,\partial h_2 / \partial P_1}{\partial h_1 / \partial P_1}\Bigg|_{P_1 = P_2 = P^*} = \frac{P^*/2}{1 - P^*/2} = \frac{P^*}{2 - P^*}. \qquad \blacksquare
+$$
