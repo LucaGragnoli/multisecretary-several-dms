@@ -1,0 +1,10 @@
+---
+title: "Your title"
+author: "Luca Gragnoli"
+format:
+  gfm: default
+  typst: default
+execute:
+  echo: false
+jupyter: python3
+---
