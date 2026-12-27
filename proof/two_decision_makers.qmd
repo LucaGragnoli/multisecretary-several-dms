@@ -1,0 +1,264 @@
+---
+title: "Two decision makers: when competition changes the order of regret"
+subtitle: "Statement and proof"
+date: 2026-12-27
+date-format: "MMMM D, YYYY"
+format:
+  typst:
+    papersize: us-letter
+    fontsize: 11pt
+---
+
+## Setup
+
+There are $T$ candidates and two decision makers, each with a budget $K=\alpha T$, where $0<\alpha<1/2$ and $\alpha T$ is an integer. Decision maker $i$ sees abilities $X^i$ that are independent across candidates and across decision makers, and uniform on $[0,1]$. A candidate with two offers picks one with a fair coin.
+
+**Long-run quantities.** If both offer with probability $P$, each hires $P(1-P/2)$ per candidate. Setting this equal to $\alpha$ gives
+
+$$
+P^*=1-\sqrt{1-2\alpha},\qquad q=1-\tfrac{P^*}{2},\qquad \alpha=qP^*,\qquad b=\frac{P^*}{2-P^*}=\frac1q-1 .
+$$
+
+Here $q$ is the probability that an offer is accepted, and $v=1-P^*$ is the ability at which she is indifferent.
+
+**Policy (Adaptive-Index).** With $S$ candidates left, the current one included, and $k_i$ positions left, let $\rho_i=k_i/S$. She makes an offer when $X^i>1-p_i$, where
+
+$$
+p_i=\min(\rho_i/q,\;1).
+$$
+
+**Regret.** Say that a candidate is *available* to $i$ if she would accept an offer from $i$: the rival makes no offer, or $i$ wins the coin toss. Write $A_i=1$ in that case. Then
+
+$$
+R(T)=E\big[\text{sum of the } K \text{ largest available abilities}\big]-E\big[\text{total ability hired}\big].
+$$
+
+By symmetry it is the same for both. With one decision maker everyone is available, and this is the regret of Arlotto and Gurvich.
+
+## Result
+
+::: {#thm-main}
+Both decision makers use Adaptive-Index.
+
+1. If $\alpha<4/9$, then $R(T)=c(\alpha)\ln T+O(1)$, where
+$$
+c(\alpha)=\frac{P^*(2-P^*)}{4}\left[\frac{(1-P^*)^2}{2-3P^*}+\frac{1}{2+P^*}\right].
+$$
+2. If $\alpha=4/9$, then $R(T)=\dfrac{(\ln T)^2}{108}+O(\ln T\,\ln\ln T)$.
+3. If $4/9<\alpha<1/2$, there are constants $0<c\le C$ with
+$$
+c\,T^{\gamma}\le R(T)\le C\,T^{\gamma},\qquad \gamma=\frac32-\frac1{P^*}=1-\frac1{2b}\in(0,\tfrac12).
+$$
+:::
+
+The three cases are $b<1/2$, $b=1/2$ and $b>1/2$, because $b=1/2$ means $P^*=2/3$, that is $\alpha=4/9$. In words: **with this policy, competition changes the order of regret exactly when the two budgets together cover at least $8/9$ of the candidates.**
+
+**Idea.** Regret is the sum of squared mistakes in the offer probability (step 1). The *sum* of the two budget ratios is unstable: when both are ahead, both make more offers, take candidates from each other, and stay ahead. The *difference* corrects itself (step 2). An error in the sum made when $u$ candidates were left has size $1/u$ and has grown by $(u/S)^b$ when $S$ are left. So its variance is about $S^{-2b}\sum_{u>S}u^{2b-2}$. For $b<1/2$ the recent errors dominate and it is of order $1/S$, as with one decision maker. For $b>1/2$ the earliest errors dominate. The rest of the proof makes this exact.
+
+**Conventions.** Time runs down from $S=T$ to $S=1$. $\mathcal F_S$ is everything known before the candidate at $S$ arrives. $C$ is a constant that depends only on $\alpha$ and may change from line to line.
+
+## Step 1: an exact formula for regret
+
+Let $U_i$ be the number of positions left unused by $i$, and
+
+$$
+\Gamma_i=Kv+\sum A_i\,(X^i-v)^+-\big(\text{sum of the } K \text{ largest available abilities}\big).
+$$
+
+::: {#lem-identity}
+$\Gamma_i\ge0$, and
+$$
+R(T)=\tfrac12\,E\sum_{S=1}^{T}\Big(1-\frac{p_j}{2}\Big)(p_i-P^*)^2+v\,E[U_i]-E[\Gamma_i].
+$$
+:::
+
+*Proof.* Each of the $K$ best has $X\le v+(X-v)^+$, so $\Gamma_i\ge0$. She hires exactly when $A_i=1$ and $X^i>1-p_i$, and she hires $K-U_i$ in total, so
+
+$$
+\text{total ability hired}=\sum A_i\,\mathbf 1\{X^i>1-p_i\}(X^i-v)+v(K-U_i).
+$$
+
+Subtract. What remains for each candidate is $A_i\big[(X^i-v)^+-\mathbf 1\{X^i>1-p_i\}(X^i-v)\big]$. This equals $A_i|X^i-v|$ if $X^i$ lies between $1-p_i$ and $1-P^*$, and $0$ otherwise. Given $\mathcal F_S$, $A_i$ depends only on the rival's ability and the coin. So it is independent of $X^i$ and has mean $1-p_j/2$. Integrating $|x-v|$ between $1-p_i$ and $1-P^*$ gives $(p_i-P^*)^2/2$. $\blacksquare$
+
+The first term is the cost of using the wrong threshold, the second the cost of unused positions. Step 5 shows that $E[\Gamma_i]$ is bounded.
+
+## Step 2: the sum is unstable, the difference is stable
+
+Let $x_i=\rho_i-\alpha$, $s=x_1+x_2$ and $d=x_1-x_2$. If $H_i\in\{0,1\}$ says whether $i$ hires, then $\rho_i$ changes by $(\rho_i-H_i)/(S-1)$.
+
+::: {#lem-drift}
+While $\rho_1,\rho_2\le q$,
+$$
+E[d_{S-1}-d_S\mid\mathcal F_S]=-\frac{b}{S-1}\,d_S,\qquad
+E[s_{S-1}-s_S\mid\mathcal F_S]=\frac{b\,s_S+\kappa b\,(s_S^2-d_S^2)}{S-1},\qquad \kappa=\frac1{4q^2b}.
+$$
+:::
+
+*Proof.* Here $p_i=\rho_i/q$, so $E[H_i\mid\mathcal F_S]=p_i(1-p_j/2)=\rho_i/q-\rho_1\rho_2/(2q^2)$. In the difference the products cancel, and $1-1/q=-b$. For the sum, with $\Sigma=\rho_1+\rho_2=2\alpha+s$,
+
+$$
+\Sigma-E[H_1+H_2\mid\mathcal F_S]=-b\,\Sigma+\frac{\rho_1\rho_2}{q^2}=-b(2\alpha+s)+\frac{(2\alpha+s)^2-d^2}{4q^2}.
+$$
+
+The constant terms cancel because $2\alpha b=P^{*2}=\alpha^2/q^2$. The terms in $s$ give $-b+\alpha/q^2=-b+2b=b$. The rest is $(s^2-d^2)/(4q^2)$. $\blacksquare$
+
+**Straightening the sum.** The term $\kappa b s^2$ is small, but it acts for a long time and could spoil the exponent. A change of variable removes it. Let
+
+$$
+z=\varphi(s)=\frac{s}{1+\kappa s},\qquad\text{so that}\qquad \varphi'(s)\,(bs+\kappa b s^2)=b\,\varphi(s).
+$$
+
+By Taylor's formula and @lem-drift, as long as $s$ and $d$ are small,
+
+$$
+E[z_{S-1}\mid\mathcal F_S]=\Big(1+\frac b{S-1}\Big)z_S+e_S,\qquad |e_S|\le C\Big(\frac{d_S^2}{S}+\frac1{S^2}\Big).
+$$ {#eq-z}
+
+**Staying close.** Fix $\delta=\min(q-\alpha,\ \alpha/2)$ and a constant $S_0$ large enough that one step moves $s$ by less than $\delta$ once $S\ge S_0$. Let $\tau$ be the first (largest) $S$ with $|s_S|>\delta$ or $|d_S|>\delta$, or $S_0$ if this never happens before. So $S>\tau$ means that everything has been close so far. Then $\rho_i\le q$, @lem-drift applies, one step changes $s$, $d$ and $z$ by at most $C/S$, and $c|s|\le|z|\le C|s|$ (note that $1/\kappa=2\alpha$).
+
+## Step 3: how large the errors get
+
+Let
+
+$$
+m_S=\begin{cases}1/S & \quad b<1/2\\ (1+\ln(T/S))/S & \quad b=1/2\\ T^{2b-1}/S^{2b} & \quad b>1/2.\end{cases}
+$$
+
+In all cases $m_S\ge1/S$ and $m_{2S}\le m_S/2$.
+
+::: {#lem-moments}
+For every $r\ge1$ there is a constant $C$ such that, for all $S\ge S_0$,
+$$
+E\big[|d_S|^r;S>\tau\big]\le C S^{-r/2},\qquad E\big[|s_S|^r;S>\tau\big]\le C m_S^{r/2},\qquad P(\tau\ge S)\le C m_S^{r/2}\ \ (S>S_0).
+$$
+:::
+
+*Proof.* The tool is Azuma's inequality with Doob's maximal inequality: a martingale that starts at $0$ and whose steps are bounded by constants $a_u$ satisfies $E[\max |N|^r]\le C_r\,(\sum a_u^2)^{r/2}$.
+
+*Difference.* Let $a_S=\prod_{u=S+1}^{T}(1-\frac b{u-1})$, which is between constant multiples of $(S/T)^b$. Stopped at $\tau$, $d_S/a_S$ is a martingale that starts at $0$, with steps at most $CT^bu^{-1-b}$. The sum of their squares over $u>S$ is at most $CT^{2b}S^{-1-2b}$. Multiplying by $a_S$ gives the first bound, also for the maximum over the block $[S,2S)$.
+
+*Sum.* Let $B_S=\prod_{u=S+1}^{T}(1+\frac b{u-1})$, which is between constant multiples of $(T/S)^b$. By @eq-z, before stopping, $z_S/B_S=N_S+E_S$. Here $N$ is a martingale with steps at most $C(u/T)^b/u$, and $E$ collects the terms $e_u/B_{u-1}$. The squared steps add up to at most
+
+$$
+CT^{-2b}J_S,\qquad J_S=\sum_{u=S+1}^{T}u^{2b-2}\le C S^{2b}m_S .
+$$
+
+By the first bound, $e_u$ has $r$-th moment norm at most $C/u^2$. So the norm of $E_S$ is at most $CT^{-b}\sum_{u>S}u^{b-2}\le CT^{-b}S^{b-1}$, because $b<1$. Multiplying by $B_S$, the norm of $z_S$ is at most $C(m_S^{1/2}+1/S)\le Cm_S^{1/2}$. The same holds for the maximum over $[S,2S)$.
+
+*Exit.* If the paths leave the $\delta$-region at a level in $[S,2S)$, then $|d|$ or $|z|$ exceeds a constant there. By Markov's inequality this has probability at most $Cm_S^{r/2}$. Sum over $S,2S,4S,\dots$ and use $m_{2S}\le m_S/2$. $\blacksquare$
+
+## Step 4: the exact size of the squared errors
+
+::: {#lem-second}
+Let $\sigma^2=2\alpha(1-2\alpha)$. For $S\ge S_0$ with $m_S\le1$,
+$$
+\begin{aligned}
+E[d_S^2;S>\tau]&=2\alpha\,S^{2b}\sum_{u=S+1}^{T}u^{-2b-2}+O(m_S^{3/2}),\\
+E[s_S^2;S>\tau]&=\sigma^2S^{-2b}\sum_{u=S+1}^{T}u^{2b-2}+O(m_S^{3/2}).
+\end{aligned}
+$$
+:::
+
+*Proof.* While everything is close, a candidate is hired by someone with probability $p_1+p_2-p_1p_2=2\alpha+O(|s|+|d|)$, and never by both. So, given $\mathcal F_S$, $H_1+H_2$ has variance $2\alpha(1-2\alpha)+O(|s|+|d|)$, and $H_1-H_2$ has variance $2\alpha+O(|s|+|d|)$.
+
+The variance of a martingale is the sum of the variances of its steps. For $N$ from @lem-moments, times $B_S^2$, and with $B_S/B_{u-1}=(u/S)^b(1+O(1/S))$, this gives
+
+$$
+\sigma^2S^{-2b}J_S\;+\;O\Big(\frac{m_S}{S}\Big)\;+\;O\Big(S^{-2b}\sum_{u>S}u^{2b-2}\,m_u^{1/2}\Big).
+$$
+
+The last error is at most $Cm_S^{3/2}$ in each of the three cases. For $b>1/2$, for example, it is $S^{-2b}T^{b-1/2}\sum_{u>S} u^{b-2}\le C m_S^{1/2}/S$. Four more corrections are of the same order or smaller:
+
+- the cross term with $E_S$: at most $m_S^{1/2}/S$;
+- the square of $E_S$: at most $1/S^2$;
+- the paths that have already left, by the Cauchy–Schwarz inequality and @lem-moments with $r=4$: at most $m_S^2$;
+- replacing $z^2$ by $s^2$: at most $E|s|^3\le Cm_S^{3/2}$.
+
+The difference is treated in the same way, with $a_S$ in place of $B_S$ and no $e_S$. $\blacksquare$
+
+## Step 5: the benchmark term is bounded
+
+::: {#lem-gap}
+$E[\Gamma_i]\le C$ for all $T$.
+:::
+
+*Proof.* List the abilities of the candidates available to $i$ in order of arrival: $Y_1,\dots,Y_n$. Whether a candidate is available is decided without looking at $X^i$. So the $Y$'s are independent and uniform, even though $n$ is random. Let $N(w)$ be the number of $Y$'s above $w$, and let $D(w)=Kw+\sum_{j\le n}(Y_j-w)^+$. This function is convex with slope $K-N(w)$. Its minimum over $w\ge0$ is the sum of the $K$ largest, reached at the $K$-th largest value $w^*$, or at $w^*=0$ if $n<K$. By convexity
+
+$$
+\Gamma_i=D(v)-D(w^*)\le|K-N(v)|\cdot|v-w^*| .
+$$
+
+*The second factor.* Let $\mathcal E$ be the largest value of $|\#\{j\le m:Y_j>w\}-m(1-w)|$ over $m\le T$ and all $w$. By the Dvoretzky–Kiefer–Wolfowitz inequality and a maximal inequality, $E[\mathcal E^2]\le CT$. Comparing $N$ at $v$ and at $w^*$ gives $n|v-w^*|\le|K-N(v)|+1+2\mathcal E$. Each candidate is available with probability at least $1/2$, so $n\ge T/4$ except with exponentially small probability, and $\Gamma_i\le 2T$ always. Hence
+
+$$
+E[\Gamma_i]\le \frac CT\Big(E\big[(K-N(v))^2\big]+T\Big)+C .
+$$
+
+*The first factor.* Given $\mathcal F_S$, a candidate counts in $N(v)$ with probability $P^*(1-p_j/2)=\alpha-\frac{P^*}{2}(p_j-P^*)$. So $N(v)-K$ is a martingale with variance at most $T$, minus $\frac{P^*}2\sum_S(p_j-P^*)$. The norm (root mean square) of this sum is at most
+
+$$
+C\sum_{S=1}^T\min(1,m_S)^{1/2}+\big(E\tau^2\big)^{1/2}\le C\sqrt T .
+$$
+
+For $b>1/2$ the first part is at most $CT^{b-1/2}\sum_{S\le T} S^{-b}\le C\sqrt T$, again because $b<1$. The other cases are easier. For the second part, @lem-moments with $r=8$ gives $E\tau^2=O(1)$, $O((\ln T)^2)$ and $O(T^{2-1/b})$ in the three cases, all $O(T)$. So $E[(K-N(v))^2]\le CT$. $\blacksquare$
+
+## Step 6: adding up
+
+While $S>\tau$ we have $p_i-P^*=x_i/q$ and $1-p_j/2=q-x_j/(2q)$. After $\tau$ each term in the sum is at most $1/2$, and the unused positions are at most $k_i\le C\tau$. By symmetry $E[s\,d;S>\tau]=0$, so $E[x_i^2]=\frac14(E[s^2]+E[d^2])$. With @lem-identity and @lem-gap,
+
+$$
+R(T)=\frac1{8q}\sum_{S}E\big[s_S^2+d_S^2;S>\tau\big]+O\Big(\sum_S E\big[|s_S|^3+|d_S|^3;S>\tau\big]\Big)+O(E\tau+1).
+$$
+
+Exchanging the order of the two sums, for $b<1/2$,
+
+$$
+\sum_{S}S^{2b}\sum_{u>S}u^{-2b-2}=\frac{\ln T}{1+2b}+O(1),\qquad
+\sum_{S}S^{-2b}\sum_{u>S}u^{2b-2}=\frac{\ln T}{1-2b}+O(1).
+$$
+
+**Case 1, $b<1/2$.** Here $m_S=1/S$. All errors are at most $C\sum S^{-3/2}=O(1)$, and $E\tau\le C+\sum_S P(\tau\ge S)=O(1)$. So
+
+$$
+R(T)=\frac{2\alpha}{8q}\Big[\frac{1-2\alpha}{1-2b}+\frac1{1+2b}\Big]\ln T+O(1).
+$$
+
+Insert $\alpha/q=P^*$, $1-2\alpha=(1-P^*)^2$, $1-2b=\frac{2-3P^*}{2-P^*}$ and $1+2b=\frac{2+P^*}{2-P^*}$ to get $c(\alpha)$.
+
+**Case 2, $b=1/2$.** Let $L=1+\ln T$. The candidates with $S<L$ cost at most $CL$. For $S\ge L$, $\sum m_S^{3/2}\le L^{3/2}\sum_{S\ge L}S^{-3/2}\le CL$, and $E\tau\le L+C\sum_{S\ge L}(L/S)^2\le CL$. The main term is
+
+$$
+\frac{\sigma^2}{8q}\sum_{S\ge L}\frac{1}{S}\sum_{u>S}\frac1u=\frac{\sigma^2}{16q}(\ln T)^2+O(\ln T\ln\ln T),
+$$
+
+and $\sigma^2/(16q)=1/108$ at $\alpha=4/9$, $q=2/3$. The $\ln\ln T$ comes from leaving out $S<L$. The difference adds only $O(\ln T)$.
+
+**Case 3, $b>1/2$.** Let $M=T^{\gamma}$, so that $m_S=(M/S)^{2b}$ with $2b>1$.
+
+*Upper bound.* Candidates with $S\le M$ cost at most $CM$. For the others, by @lem-moments, $\sum_{S>M}E[s_S^2+d_S^2;S>\tau]\le C\sum_{S>M}(M/S)^{2b}\le CM$, and likewise $E\tau\le CM$. The third moments are smaller, since $|s|,|d|\le\delta$.
+
+*Lower bound.* Take $S$ between $AM$ and $2AM$, for a constant $A$. By @lem-second,
+
+$$
+E[s_S^2;S>\tau]\ge c\,A^{-2b}-C A^{-3b}\ge \tfrac c2A^{-2b}
+$$
+
+once $A$ is large, with $A$ depending only on $\alpha$. There are $AM$ such $S$. Every term in @lem-identity other than $\Gamma_i$ is non-negative, and $E[\Gamma_i]\le C$. So $R(T)\ge c'M-C$. $\blacksquare$
+
+## What this does and does not say
+
+- **It is about this policy.** Case 3 does not say that $T^\gamma$ is unavoidable. Another policy may do better.
+- **It takes the rival's offers as given**, because regret is defined that way.
+- **The $4/9$ does not depend on the abilities being uniform.** The offer probabilities in steps 2 to 4 follow the same equations for any continuous distribution. Only the cost in step 1 changes: with a smooth density $f$ that is positive at the threshold $v$, one expects $c(\alpha)$ to be divided by $f(v)$. This extension is not written out.
+- **Three or more decision makers.** The same steps should work, with several stable differences and one unstable sum. This is not written out either.
+- **Nobody else has checked this proof.**
+
+## Numerical checks
+
+These use the programs in the repository (`python -m repro.two_decision_makers`).
+
+- **Lemma 1.** In 57 settings, regret measured directly and regret from the formula agree within one standard error.
+- **Lemma 4.** The formula matches the simulated sizes of $s$ and $d$ with nothing fitted (figure `two_errors.png`).
+- **Lemma 5.** The benchmark term stays between 0.12 and 0.16, from $T=256$ to $T=4{,}194{,}304$ and for all budgets tried.
+- **Case 1.** At $\alpha=0.375$ the theorem predicts $c(\alpha)\ln 2=0.117$ more regret for each doubling of $T$. Exact calculation gives 0.106, 0.109 and 0.111 for the doublings up to $T=1600$, which approaches it.
+- **Cases 2 and 3.** See figure `two_growth.png`.

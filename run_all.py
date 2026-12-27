@@ -15,7 +15,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from repro import best_response, common, deviation, figures, independent, policies_levels, policies_uniform
+from repro import (best_response, common, deviation, figures, independent, policies_levels, policies_uniform,
+                   two_decision_makers)
 
 # columns that identify a row, and columns that are compared
 TABLES = {
@@ -25,6 +26,11 @@ TABLES = {
     "best_response": (("case", "target"), ("value", "se", "rival_value", "hired")),
     "path_search": (("m", "P"), ("constant", "best_path")),
     "deviation": (("m", "P", "abilities", "response", "speed", "T"), ("gain",)),
+    "two_growth": (("budget", "T"), ("regret", "se", "direct")),
+    "two_exact": (("budget", "T"), ("wrong_offers", "unused")),
+    "two_threshold": (("covered", "T"), ("regret", "se")),
+    "two_spread": (("budget", "T", "left"), ("sum", "difference", "close")),
+    "two_policies": (("P", "policy", "T"), ("regret", "se")),
 }
 
 
@@ -57,19 +63,21 @@ def compare(quick):
 
 
 def build_report():
-    """Copy the figures to figures/ and turn report.qmd into report.pdf with Quarto."""
-    source = common.ROOT / "report.qmd"
-    if not source.exists():
-        print("report: skipped, there is no report.qmd")
+    """Copy the figures to a folder next to report.qmd, then turn it into report.pdf with Quarto."""
+    places = [common.ROOT / "report" / "report.qmd", common.ROOT / "report.qmd"]
+    source = next((p for p in places if p.exists()), None)
+    if source is None:
+        print("report: skipped, there is no report/report.qmd")
         return True
     if not shutil.which("quarto"):
         print("report: skipped, Quarto is not installed (https://quarto.org)")
         return True
-    (common.ROOT / "figures").mkdir(exist_ok=True)
+    # next to the report, because Typst does not read files above the folder of the report
+    (source.parent / "figures").mkdir(exist_ok=True)
     for figure in (common.RESULTS / "figures").glob("*.png"):
-        shutil.copy(figure, common.ROOT / "figures")
+        shutil.copy(figure, source.parent / "figures")
     # QUARTO_PYTHON makes Quarto use the Python that is running this script
-    done = subprocess.run(["quarto", "render", source.name, "--quiet"], cwd=common.ROOT,
+    done = subprocess.run(["quarto", "render", source.name, "--quiet"], cwd=source.parent,
                           env={**os.environ, "QUARTO_PYTHON": sys.executable})
     print("report: built" if done.returncode == 0 else "report: FAILED, see the message above")
     return done.returncode == 0
@@ -85,7 +93,8 @@ def main():
         sys.exit(0 if build_report() else 1)
     if not args.compare:
         common.compile_all()
-        for step in (policies_levels, policies_uniform, best_response, deviation, independent, figures):
+        for step in (policies_levels, policies_uniform, best_response, deviation, independent, figures,
+                     two_decision_makers):
             start = time.time()
             step.main(args.quick)
             print(f"{step.__name__.split('.')[-1]}: {time.time() - start:.0f} s", flush=True)

@@ -17,7 +17,7 @@ FLAGS = ["-O2", "-std=c11", "-ffp-contract=off", "-Wall"]
 
 def compile_all():
     BUILD.mkdir(exist_ok=True)
-    for name in ("levels", "uniform", "response", "deviation"):
+    for name in ("levels", "uniform", "response", "deviation", "two"):
         subprocess.run([os.environ.get("CC", "gcc"), *FLAGS, "-o", str(BUILD / name),
                         str(ROOT / "src" / f"{name}.c"), "-lm"], check=True)
 
