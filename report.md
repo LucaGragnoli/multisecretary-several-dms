@@ -1,3 +1,0 @@
-# Your title
-Luca Gragnoli
-
