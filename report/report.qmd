@@ -100,6 +100,7 @@ $$ {#eq-b}
 
 ### The Adaptive-Index Policy
 
+When the decision-maker has $S$ candidates left and $K$ positions to fill, we call the ratio $K/S$ her budget ratio. Then, she makes an offer to the best share $p$ of the remaining candidates, where $p=\min\Big(\frac{\rho}{q},\,1\Big)$.^[The decision-maker needs $\rho$ hires per candidate; only a share $q$ of her offers is accepted, so she makes $\rho/q$ offers.]
 
 
 ## Preliminary Results {#sec-results}
@@ -118,3 +119,8 @@ $$c \, T^{\gamma} \le R(T) \le C \, T^{\gamma}, \qquad \gamma = \frac{3}{2} - \f
 In words, when both decision-makers use the Adaptive-Index policy, the regret grows logarithmically in $T$ if each budget covers less than $4/9$ of the candidates, and faster than logarithmically otherwise. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf>.]
 
 ## References {.unnumbered}
+
+```{=typst}
+#set par(hanging-indent: 1.5em, justify: false)
+#set block(spacing: 1em)
+```
