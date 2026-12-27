@@ -1,9 +1,34 @@
 ---
-title: "Multi-secretary problem with multiple decision-makers"
+title: "Regret in the Multi-Secretary Problem with Multiple Decision-Makers"
 author: "Luca Gragnoli"
-format:
-  typst: default
-execute:
-  echo: false
+date: 2026-12-27
+date-format: "MMMM D, YYYY"
 jupyter: python3
+number-sections: true
+bibliography: references.bib
+format:
+  typst:
+    citeproc: true
 ---
+
+## Introduction
+
+In the standard formulation of the multi-secretary problem, $T$ non-negative, independent random variables with common distribution are sequentially presented to a decision-maker who makes $K \le T$ selections to maximize the expected total value of the selected elements [@arlotto2019].
+
+In this setting, @arlotto2019 have shown that, assuming a finite support for the distribution of the random values, the best regret---the expected gap between the optimal online policy and its offline counterpart in which all $T$ values are made visible at the start---is uniformly bounded in the number of candidates $T$ and the budget $K$.
+
+Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026].
+
+To our knowledge, regret has been understudied in the context of the multi-secretary problem with multiple decision-makers. In this preliminary work on that topic, we show that .
+
+The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-limitations discusses limitations and future directions.
+
+## Setup {#sec-setup}
+
+We consider a setting with $m$ decision-makers, each facing their own multi-secretary problem as described in @arlotto2019. For simplicity, we start with the $m=2$ case.
+
+## Preliminary Results {#sec-results}
+
+## Limitations and Future Directions {#sec-limitations}
+
+## References {.unnumbered}
