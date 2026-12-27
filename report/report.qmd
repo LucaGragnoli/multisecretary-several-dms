@@ -15,11 +15,11 @@ format:
 
 In the standard formulation of the multi-secretary problem, $T$ non-negative, independent random variables with common distribution are sequentially presented to a decision-maker who makes $K \le T$ selections to maximize the expected total value of the selected elements [@arlotto2019].
 
-In this setting, @arlotto2019 have shown that, assuming a finite support for the distribution of the random values, the best regret---the expected gap between the optimal online policy and its offline counterpart in which all $T$ values are made visible at the start---is uniformly bounded in the number of candidates $T$ and the budget $K$.
+In this setting, @arlotto2019 have shown that, assuming a finite support for the distribution of the random values, the regret---the expected gap between the optimal online policy and its offline counterpart in which all $T$ values are made visible at the start---is uniformly bounded in the number of candidates $T$ and the budget $K$.
 
 Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026].
 
-To our knowledge, regret has been understudied in the context of the multi-secretary problem with multiple decision-makers. In this preliminary work on that topic, we show that .
+To our knowledge, regret has been understudied in the context of the multi-secretary problem with multiple decision-makers. In this preliminary work on this topic, we show that __TO BE DONE__.
 
 The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-limitations discusses limitations and future directions.
 
@@ -27,26 +27,32 @@ The rest of the document is organized as follows. @sec-setup explains the setup.
 
 We consider a setting with $m$ decision-makers, each facing their own multi-secretary problem as described in @arlotto2019. For simplicity, we start with the $m=2$ case.
 
-Suppose the decision-makers each fill a budget of $K = \alpha T$ positions from the same stream of $T$ candidates, with $\alpha \in (0, 0.5)$. Abilities are i.i.d as a uniform distribution on $[0, 1]$; a candidate picks one of two (possible) offers by tossing a fair coin.
+The decision-makers each fill a budget of $K = \alpha T$ positions from the same stream of $T$ candidates, with $\alpha \in (0, 0.5)$. Abilities are i.i.d as a uniform distribution on $[0, 1]$; a candidate picks one of (possibly) two offers by tossing a fair coin.
 
-The definition of regret as in @arlotto2019 is insufficient for us, as it does not account for the interaction between the decision-makers. We instead compare the online policies with the $K$ best candidates who would have accepted the offer from one decision-maker, given the offers that the other made; in other words, the regret of policy $\pi$ is: 
+Here, the definition of regret as in @arlotto2019 is insufficient, as it does not account for the interaction between the decision-makers. We instead compare the online policies with the $K$ best candidates who would have accepted the offer from one decision-maker, given the offers that the other made; in other words, the regret of policy $\pi$ is: 
 $$R^\pi = E\big[\text{sum of the }K\text{ largest available abilities}\big]-E\big[\text{total ability with policy $\pi$}\big]$$
 
-A candidate is available if the candidate would accept her offer: the rival makes no offer, or the decision-maker wins the coin toss. With all candidates available, this regret is the same as in @arlotto2019. 
+A candidate is available if the candidate would accept a decision-maker's offer: the rival makes no offer, or the decision-maker wins the coin toss. With all candidates available, the regret is the same as in @arlotto2019. 
 
-Now suppose that the both decision-makers make an offer with the same probability $P$. To actually hire a candidate, the offer must be made and must succeed. An offer fails when the other decision-maker makes the offer and wins the coin toss. Because the two events are independent, the event that the offer succeeds is $(1-P/2)$. Thus, one decision-maker hires a candidate with probability $P(1-P/2)$. Because the decision-makers do not want to run out of budget early or finish with empty seats, optimatily requires $P(1-P/2)=\alpha$. Hence, it follows that the long-run probability of making an offer, $P^*$, is:
+Assume that both decision-makers make an offer with the same probability $P$, independently of each other. To actually hire a candidate, the offer must be made and must succeed. An offer fails when the other decision-maker also makes an offer and wins the coin toss. Because these two events are independent, an offer fails with probability $\frac{P}{2}$ and succeeds with probability $1-\frac{P}{2}$. Thus, each decision-maker hires a candidate with probability $P\left(1-\frac{P}{2}\right)$. 
+
+Because the decision-makers do not want to run out of budget early or finish with empty seats, optimality requires
+$$P\left(1-\frac{P}{2}\right)=\alpha$$
+in the long run. Hence, the long-run probability of making an offer, $P^*$, is:
 $$P^* = 1 - \sqrt{1 - 2\alpha}.$$
-An offer is then accepted with probability $q$, where
-$$q = 1 - \frac{P^*}{2},$$
-so that $\alpha = qP^*$. 
 
-If a decision-maker makes an offer to each candidate with probability $P^*$, then over many candidates one s offers to about a fraction $P^*$ of them. Set a cutoff $v$ and make an offer whenever ability is at least $v$. Since abilities are uniform on $[0,1]$, the lowest ability that deserves an offer in the long run, $v$, is:
-$$v = 1 - P^*.$$
+An offer is then accepted with probability $q$, where
+$$q = 1 - \frac{P^*}{2}.$$
+
+If a decision-maker makes an offer to each candidate with probability $P^*$, then over many candidates one decision-maker makes offers to about a fraction $P^*$ of them. 
+
 Finally, the share of a decision maker's extra hires that is taken from the rival, $b$, is:
-$$b = \frac{P^*/2}{1 - P^*/2} = \frac{P^*}{2 - P^*}.$$
+$$b = \left.\frac{-\,\partial h_2/\partial P_1}{\partial h_1/\partial P_1}\right|_{P_1 = P_2 = P^*} = \frac{\frac{P^*}{2}}{1 - \frac{P^*}{2}} = \frac{P^*}{2 - P^*}.$$
 
 If one decision-maker makes a few more offers, she gains hires, but some of these candidates would have gone to the rival. The rival is then left with too many open positions, and makes more offers too. $b$ measures the strength of this feedback.
 
+Now suppose that the decision-maker sets a cutoff $v$ and makes an offer whenever ability is at least $v$. Since abilities are uniform on $[0,1]$, the lowest ability that deserves an offer in the long run, $v$, is:
+$$v = 1 - P^*.$$
 
 ## Preliminary Results {#sec-results}
 
