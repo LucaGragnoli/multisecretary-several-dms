@@ -1,5 +1,6 @@
 ---
 title: "Regret in the Multi-Secretary Problem with Multiple Decision-Makers"
+author: "Luca Gragnoli"
 date: 2026-12-27
 date-format: "MMMM D, YYYY"
 jupyter: python3
