@@ -1,10 +1,14 @@
 """Rebuilds every number and figure.
 
-  python run_all.py            full run
-  python run_all.py --quick    short horizons only; its rows are a subset of the full run
+  python run_all.py            full run, then the report
+  python run_all.py --quick    short horizons only, without the report; its rows are a subset of the full run
+  python run_all.py --report   only build report.pdf from the results already in results/
   python run_all.py --compare  only compare results/ with expected/
 """
 import argparse
+import os
+import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -52,18 +56,46 @@ def compare(quick):
     return ok
 
 
+def build_report():
+    """Copy the figures to figures/ and turn report.qmd into report.pdf with Quarto."""
+    source = common.ROOT / "report.qmd"
+    if not source.exists():
+        print("report: skipped, there is no report.qmd")
+        return True
+    if not shutil.which("quarto"):
+        print("report: skipped, Quarto is not installed (https://quarto.org)")
+        return True
+    (common.ROOT / "figures").mkdir(exist_ok=True)
+    for figure in (common.RESULTS / "figures").glob("*.png"):
+        shutil.copy(figure, common.ROOT / "figures")
+    # QUARTO_PYTHON makes Quarto use the Python that is running this script
+    done = subprocess.run(["quarto", "render", source.name, "--quiet"], cwd=common.ROOT,
+                          env={**os.environ, "QUARTO_PYTHON": sys.executable})
+    print("report: built" if done.returncode == 0 else "report: FAILED, see the message above")
+    return done.returncode == 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--quick", action="store_true")
     p.add_argument("--compare", action="store_true")
+    p.add_argument("--report", action="store_true")
     args = p.parse_args()
+    if args.report:
+        sys.exit(0 if build_report() else 1)
     if not args.compare:
         common.compile_all()
         for step in (policies_levels, policies_uniform, best_response, deviation, independent, figures):
             start = time.time()
             step.main(args.quick)
             print(f"{step.__name__.split('.')[-1]}: {time.time() - start:.0f} s", flush=True)
-    sys.exit(0 if compare(args.quick) else 1)
+    ok = compare(args.quick)
+    if not args.quick and not args.compare:
+        if ok:
+            ok = build_report()
+        else:
+            print("report: not built, because some numbers differ")
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

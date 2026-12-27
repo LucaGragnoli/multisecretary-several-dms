@@ -1,0 +1,9 @@
+---
+title: "Multi-secretary problem with multiple decision-makers"
+author: "Luca Gragnoli"
+format:
+  typst: default
+execute:
+  echo: false
+jupyter: python3
+---
