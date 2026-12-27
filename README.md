@@ -19,14 +19,3 @@ python run_all.py           # everything, about 15 minutes on two cores
 ```
 
 The last line should be `ALL NUMBERS REPRODUCED`.
-
-## Notation
-
-| Symbol | Meaning |
-| --- | --- |
-| m | Decision makers |
-| P* | Long-run offer probability, which solves H(P*) = α |
-| H(P) | Hires per candidate for each: (1 − (1 − P)^m) / m |
-| q | Chance that an offer is accepted: α / P* |
-| b | Share of extra hires taken from the others: 1 − H′(P*) / q |
-| μ | Value of one more hire when rivals keep adjusting |
