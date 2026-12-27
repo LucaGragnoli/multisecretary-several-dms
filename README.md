@@ -1,12 +1,12 @@
 # The multisecretary problem with several decision makers
 
 Several decision makers each fill a budget of K = αT positions from the same stream of T candidates.
-Abilities are independent, and a candidate with several offers takes one at random. This repository
-rebuilds every simulation, table and figure of the research note from fixed seeds.
+Abilities are independent, and a candidate with several offers takes one uniformly at random. This repository
+rebuilds every simulation, table and figure from fixed seeds for the preliminary work.
 
 ## Reproduce
 
-You need Python 3.13 and a C compiler (`gcc` or `clang`).
+Python 3.13 and a C compiler needed.
 
 ```bash
 python3 -m venv .venv
@@ -20,13 +20,7 @@ Both commands end by comparing each number with the stored copy in `expected/`, 
 million. The last line should be `ALL NUMBERS REPRODUCED`.
 
 The generator is written out in `src/rng.h`, seeds are fixed, and results do not depend on the number
-of cores. A different processor or maths library can still change a last digit. If a row differs, use
-Docker, which fixes the system as well:
-
-```bash
-docker build -t multisecretary .
-docker run --rm -v "$PWD/results:/repo/results" multisecretary
-```
+of cores. A different processor or maths library can still change a last digit.
 
 ## What is where
 
@@ -52,16 +46,3 @@ docker run --rm -v "$PWD/results:/repo/results" multisecretary
 | q | Chance that an offer is accepted: α / P* |
 | b | Share of extra hires taken from the others: 1 − H′(P*) / q |
 | μ | Value of one more hire when rivals keep adjusting |
-
-## Limits
-
-- The prediction market work is not included.
-- Budget-Ratio and Adaptive-Index are defined by Arlotto and Gurvich (2019) for one decision maker.
-  Applying them to several is a choice made here.
-- `deviation.c` is exact for two decision makers. For three or more it assumes that all rivals share
-  one budget ratio.
-
-## Main reference
-
-A. Arlotto and I. Gurvich (2019), *Uniformly Bounded Regret in the Multisecretary Problem*,
-Stochastic Systems. https://doi.org/10.1287/stsy.2018.0028
