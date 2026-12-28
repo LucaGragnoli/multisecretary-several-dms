@@ -11,7 +11,7 @@ rebuilds every simulation, table and figure of the [report](report/report.pdf) f
 | `report/` | The report, its figures and the proofs |
 | `src/`, `repro/` | The C programs and the Python code that runs them |
 | `expected/` | The stored results that every run is compared with |
-| `check/` | A separate simulator for m decision-makers, written independently of the rest |
+| `general_m/` | A separate simulator for m decision-makers, written independently of the rest |
 
 ## Reproduce
 
