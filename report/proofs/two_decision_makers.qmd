@@ -1,264 +1,623 @@
 ---
-title: "Two decision makers: when competition changes the order of regret"
-subtitle: "Statement and proof"
+title: "Multi-Secretary Problem with Two Decision-Makers: Proof of Theorem 1"
+author: "Luca Gragnoli"
 date: 2026-12-27
 date-format: "MMMM D, YYYY"
 format:
   typst:
+    number-sections: true
     papersize: us-letter
+    margin:
+      x: 1in
+      y: 1in
     fontsize: 11pt
+    mainfont: "Libertinus Serif"
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #set block(spacing: 0.75em)
+        #show heading: set block(above: 1.1em, below: 0.65em)
+        #show math.equation.where(block: true): set block(above: 0.8em, below: 0.8em)
 ---
 
-## Setup
+This document proves Theorem 1 of the report. @sec-setup recalls the setup and @sec-result the theorem. @sec-idea explains why the theorem is true. The proof starts in @sec-regret.
 
-There are $T$ candidates and two decision makers, each with a budget $K=\alpha T$, where $0<\alpha<1/2$ and $\alpha T$ is an integer. Decision maker $i$ sees abilities $X^i$ that are independent across candidates and across decision makers, and uniform on $[0,1]$. A candidate with two offers picks one with a fair coin.
+## Setup {#sec-setup}
 
-**Long-run quantities.** If both offer with probability $P$, each hires $P(1-P/2)$ per candidate. Setting this equal to $\alpha$ gives
+### Model {#sec-model}
 
-$$
-P^*=1-\sqrt{1-2\alpha},\qquad q=1-\tfrac{P^*}{2},\qquad \alpha=qP^*,\qquad b=\frac{P^*}{2-P^*}=\frac1q-1 .
-$$
+There are $T$ candidates and two decision-makers, under the assumptions of the report:
 
-Here $q$ is the probability that an offer is accepted, and $v=1-P^*$ is the ability at which she is indifferent.
+- **Budget.** Each decision-maker fills $K = \alpha T$ positions, with $\alpha \in (0, 1/2)$ fixed and $\alpha T$ an integer.
+- **Abilities.** Decision-maker $i$ sees the ability $X^i$ of a candidate. Abilities are i.i.d. uniform on $[0, 1]$, across both candidates and decision-makers.
+- **Offers.** A candidate with two offers picks one by tossing a fair coin.
 
-**Policy (Adaptive-Index).** With $S$ candidates left, the current one included, and $k_i$ positions left, let $\rho_i=k_i/S$. She makes an offer when $X^i>1-p_i$, where
+When we speak of decision-maker $i$, her rival is $j$.
 
-$$
-p_i=\min(\rho_i/q,\;1).
-$$
+### Long-run quantities {#sec-longrun}
 
-**Regret.** Say that a candidate is *available* to $i$ if she would accept an offer from $i$: the rival makes no offer, or $i$ wins the coin toss. Write $A_i=1$ in that case. Then
+If both decision-makers make offers with probability $P$, each hires $P(1 - P/2)$ per candidate. Setting this equal to $\alpha$ and keeping the root below 1 gives
 
 $$
-R(T)=E\big[\text{sum of the } K \text{ largest available abilities}\big]-E\big[\text{total ability hired}\big].
-$$
+P^* = 1 - \sqrt{1 - 2\alpha}, \qquad q = 1 - \frac{P^*}{2}, \qquad b = \frac{P^*}{2 - P^*}.
+$$ {#eq-longrun}
 
-By symmetry it is the same for both. With one decision maker everyone is available, and this is the regret of Arlotto and Gurvich.
-
-## Result
-
-::: {#thm-main}
-Both decision makers use Adaptive-Index.
-
-1. If $\alpha<4/9$, then $R(T)=c(\alpha)\ln T+O(1)$, where
-$$
-c(\alpha)=\frac{P^*(2-P^*)}{4}\left[\frac{(1-P^*)^2}{2-3P^*}+\frac{1}{2+P^*}\right].
-$$
-2. If $\alpha=4/9$, then $R(T)=\dfrac{(\ln T)^2}{108}+O(\ln T\,\ln\ln T)$.
-3. If $4/9<\alpha<1/2$, there are constants $0<c\le C$ with
-$$
-c\,T^{\gamma}\le R(T)\le C\,T^{\gamma},\qquad \gamma=\frac32-\frac1{P^*}=1-\frac1{2b}\in(0,\tfrac12).
-$$
-:::
-
-The three cases are $b<1/2$, $b=1/2$ and $b>1/2$, because $b=1/2$ means $P^*=2/3$, that is $\alpha=4/9$. In words: **with this policy, competition changes the order of regret exactly when the two budgets together cover at least $8/9$ of the candidates.**
-
-**Idea.** Regret is the sum of squared mistakes in the offer probability (step 1). The *sum* of the two budget ratios is unstable: when both are ahead, both make more offers, take candidates from each other, and stay ahead. The *difference* corrects itself (step 2). An error in the sum made when $u$ candidates were left has size $1/u$ and has grown by $(u/S)^b$ when $S$ are left. So its variance is about $S^{-2b}\sum_{u>S}u^{2b-2}$. For $b<1/2$ the recent errors dominate and it is of order $1/S$, as with one decision maker. For $b>1/2$ the earliest errors dominate. The rest of the proof makes this exact.
-
-**Conventions.** Time runs down from $S=T$ to $S=1$. $\mathcal F_S$ is everything known before the candidate at $S$ arrives. $C$ is a constant that depends only on $\alpha$ and may change from line to line.
-
-## Step 1: an exact formula for regret
-
-Let $U_i$ be the number of positions left unused by $i$, and
+Here $P^*$ is the long-run probability of making an offer, $q$ is the probability that an offer is accepted, and $b$ is the share of a decision-maker's extra hires that is taken from her rival. We use three identities:
 
 $$
-\Gamma_i=Kv+\sum A_i\,(X^i-v)^+-\big(\text{sum of the } K \text{ largest available abilities}\big).
-$$
+\alpha = q P^*, \qquad \frac{1}{q} - 1 = b, \qquad \frac{\alpha}{q^2} = 2b.
+$$ {#eq-identities}
 
-::: {#lem-identity}
-$\Gamma_i\ge0$, and
-$$
-R(T)=\tfrac12\,E\sum_{S=1}^{T}\Big(1-\frac{p_j}{2}\Big)(p_i-P^*)^2+v\,E[U_i]-E[\Gamma_i].
-$$
-:::
-
-*Proof.* Each of the $K$ best has $X\le v+(X-v)^+$, so $\Gamma_i\ge0$. She hires exactly when $A_i=1$ and $X^i>1-p_i$, and she hires $K-U_i$ in total, so
+The first is the equation that defines $P^*$. The other two follow from $q = (2 - P^*)/2$:
 
 $$
-\text{total ability hired}=\sum A_i\,\mathbf 1\{X^i>1-p_i\}(X^i-v)+v(K-U_i).
+\begin{aligned}
+\frac{1}{q} - 1 &= \frac{2}{2 - P^*} - 1 = \frac{P^*}{2 - P^*} = b, \\
+\frac{\alpha}{q^2} &= \frac{P^*}{q} = \frac{2 P^*}{2 - P^*} = 2b.
+\end{aligned}
 $$
 
-Subtract. What remains for each candidate is $A_i\big[(X^i-v)^+-\mathbf 1\{X^i>1-p_i\}(X^i-v)\big]$. This equals $A_i|X^i-v|$ if $X^i$ lies between $1-p_i$ and $1-P^*$, and $0$ otherwise. Given $\mathcal F_S$, $A_i$ depends only on the rival's ability and the coin. So it is independent of $X^i$ and has mean $1-p_j/2$. Integrating $|x-v|$ between $1-p_i$ and $1-P^*$ gives $(p_i-P^*)^2/2$. $\blacksquare$
+### The Adaptive-Index policy {#sec-policy}
 
-The first term is the cost of using the wrong threshold, the second the cost of unused positions. Step 5 shows that $E[\Gamma_i]$ is bounded.
-
-## Step 2: the sum is unstable, the difference is stable
-
-Let $x_i=\rho_i-\alpha$, $s=x_1+x_2$ and $d=x_1-x_2$. If $H_i\in\{0,1\}$ says whether $i$ hires, then $\rho_i$ changes by $(\rho_i-H_i)/(S-1)$.
-
-::: {#lem-drift}
-While $\rho_1,\rho_2\le q$,
-$$
-E[d_{S-1}-d_S\mid\mathcal F_S]=-\frac{b}{S-1}\,d_S,\qquad
-E[s_{S-1}-s_S\mid\mathcal F_S]=\frac{b\,s_S+\kappa b\,(s_S^2-d_S^2)}{S-1},\qquad \kappa=\frac1{4q^2b}.
-$$
-:::
-
-*Proof.* Here $p_i=\rho_i/q$, so $E[H_i\mid\mathcal F_S]=p_i(1-p_j/2)=\rho_i/q-\rho_1\rho_2/(2q^2)$. In the difference the products cancel, and $1-1/q=-b$. For the sum, with $\Sigma=\rho_1+\rho_2=2\alpha+s$,
+Let $S$ be the number of candidates left, the current one included, and let $k_i$ be the number of positions that decision-maker $i$ still has to fill. Her budget ratio is $\rho_i = k_i / S$. At the start $\rho_i = \alpha$. She makes an offer when $X^i > 1 - p_i$, where
 
 $$
-\Sigma-E[H_1+H_2\mid\mathcal F_S]=-b\,\Sigma+\frac{\rho_1\rho_2}{q^2}=-b(2\alpha+s)+\frac{(2\alpha+s)^2-d^2}{4q^2}.
-$$
+p_i = \min\left(\frac{\rho_i}{q},\, 1\right).
+$$ {#eq-policy}
 
-The constant terms cancel because $2\alpha b=P^{*2}=\alpha^2/q^2$. The terms in $s$ give $-b+\alpha/q^2=-b+2b=b$. The rest is $(s^2-d^2)/(4q^2)$. $\blacksquare$
+Since abilities are uniform, $p_i$ is the probability that she makes an offer. If $\rho_i = \alpha$, then $p_i = P^*$.
 
-**Straightening the sum.** The term $\kappa b s^2$ is small, but it acts for a long time and could spoil the exponent. A change of variable removes it. Let
+### Regret {#sec-regretdef}
 
-$$
-z=\varphi(s)=\frac{s}{1+\kappa s},\qquad\text{so that}\qquad \varphi'(s)\,(bs+\kappa b s^2)=b\,\varphi(s).
-$$
-
-By Taylor's formula and @lem-drift, as long as $s$ and $d$ are small,
+A candidate is *available* to decision-maker $i$ if the candidate would accept her offer: the rival makes no offer, or $i$ wins the coin toss. We write $A_i = 1$ in this case and $A_i = 0$ otherwise. The regret of the Adaptive-Index policy with $T$ candidates is
 
 $$
-E[z_{S-1}\mid\mathcal F_S]=\Big(1+\frac b{S-1}\Big)z_S+e_S,\qquad |e_S|\le C\Big(\frac{d_S^2}{S}+\frac1{S^2}\Big).
-$$ {#eq-z}
+\begin{aligned}
+R(T) = {} & E\big[\text{sum of the } K \text{ largest available abilities}\big] \\
+& - E\big[\text{total ability hired}\big].
+\end{aligned}
+$$ {#eq-regret}
 
-**Staying close.** Fix $\delta=\min(q-\alpha,\ \alpha/2)$ and a constant $S_0$ large enough that one step moves $s$ by less than $\delta$ once $S\ge S_0$. Let $\tau$ be the first (largest) $S$ with $|s_S|>\delta$ or $|d_S|>\delta$, or $S_0$ if this never happens before. So $S>\tau$ means that everything has been close so far. Then $\rho_i\le q$, @lem-drift applies, one step changes $s$, $d$ and $z$ by at most $C/S$, and $c|s|\le|z|\le C|s|$ (note that $1/\kappa=2\alpha$).
+If fewer than $K$ candidates are available, the first sum contains all of them. By symmetry, regret is the same for both decision-makers.
 
-## Step 3: how large the errors get
+## Result {#sec-result}
+
+**Theorem 1 (The regret of the Adaptive-Index policy under competition).** *Suppose that both decision-makers use Adaptive-Index. If $\alpha < 4/9$, then*
+$$R(T) = c(\alpha) \ln T + O(1),$$
+*where*
+$$c(\alpha) = \frac{P^*(2 - P^*)}{4} \left[ \frac{(1 - P^*)^2}{2 - 3P^*} + \frac{1}{2 + P^*} \right].$$
+*If $\alpha = 4/9$, then*
+$$R(T) = \frac{(\ln T)^2}{108} + O(\ln T \, \ln \ln T).$$
+*Furthermore, if $4/9 < \alpha < 1/2$, then there are constants $0 < c \le C$ such that*
+$$c \, T^{\gamma} \le R(T) \le C \, T^{\gamma}, \qquad \gamma = \frac{3}{2} - \frac{1}{P^*} = 1 - \frac{1}{2b} \in \left(0, \frac{1}{2}\right).$$
+
+All constants, also those inside $O(\cdot)$, depend on $\alpha$ and on nothing else.
+
+The three cases are $b < 1/2$, $b = 1/2$ and $b > 1/2$. Indeed, $b$ increases with $\alpha$, and
+
+$$
+\begin{aligned}
+b = \frac{1}{2}
+&\implies \frac{P^*}{2 - P^*} = \frac{1}{2} \\
+&\implies 2P^* = 2 - P^* \\
+&\implies P^* = \frac{2}{3} \\
+&\implies \alpha = P^*\left(1 - \frac{P^*}{2}\right) = \frac{4}{9}.
+\end{aligned}
+$$
+
+In words, the order of the regret changes when half of a decision-maker's extra hires come from her rival. This happens when the two budgets together cover $8/9$ of the candidates.
+
+## Idea of the proof {#sec-idea}
+
+**Regret is a sum of squared errors.** A decision-maker loses ability when her offer probability $p_i$ differs from $P^*$. A small error in $p_i$ costs about its square (@sec-regret).
+
+**Errors in the sum grow, errors in the difference shrink.** Suppose that both budget ratios are above $\alpha$. Then both decision-makers make more offers and take candidates from each other, so both stay above $\alpha$. This is why the sum of the two budget ratios is unstable. The difference corrects itself (@sec-drift).
+
+**How much the errors grow.** An error in the sum that was made when $u$ candidates were left has a size of about $1/u$. When $S$ candidates are left, it has grown by a factor $(u/S)^b$. Adding up the squares, the squared error with $S$ candidates left is about
+
+$$
+\frac{1}{S^{2b}} \sum_{u > S} u^{2b - 2}.
+$$ {#eq-heuristic}
+
+| Case | Which errors matter | Squared error | Sum over all candidates |
+|:----:|:--------------------|:-------------:|:-----------------------:|
+| $b < 1/2$ | The most recent ones | $1/S$ | $\ln T$ |
+| $b = 1/2$ | All of them equally | $\ln(T/S)/S$ | $(\ln T)^2$ |
+| $b > 1/2$ | The earliest ones | $T^{2b - 1}/S^{2b}$ | $T^{\gamma}$ |
+
+: Orders of magnitude. The proof makes them exact. {#tbl-idea tbl-colwidths="[14,34,24,28]"}
+
+In the last row, each candidate costs at most a constant, so the sum is about the number of candidates for which $T^{2b-1}/S^{2b} \ge 1$. There are $T^{1 - 1/(2b)} = T^{\gamma}$ of them.
+
+## Conventions and tools {#sec-tools}
+
+**Time.** The number $S$ of candidates left runs down from $T$ to $1$. We write $\mathcal{F}_S$ for everything that is known just before the candidate at $S$ arrives. Given $\mathcal{F}_S$, the numbers $k_i$, $\rho_i$ and $p_i$ are fixed.
+
+**Constants.** $C$ and $c$ are positive constants that depend only on $\alpha$ (and on $r$ when a statement holds for every $r$). They may change from line to line.
+
+**Events.** $E[Y; G]$ is the expected value of $Y$ on the event $G$, that is, of $Y$ times the indicator of $G$.
+
+**Norms.** $\lVert Y \rVert_r = (E|Y|^r)^{1/r}$ for $r \ge 1$. Norms satisfy the triangle inequality $\lVert Y + Z \rVert_r \le \lVert Y \rVert_r + \lVert Z \rVert_r$. We also use the Cauchy–Schwarz inequality, $E|YZ| \le \lVert Y \rVert_2 \lVert Z \rVert_2$, and Markov's inequality, $\mathbb{P}(|Y| \ge y) \le E|Y|^r / y^r$.
+
+**Azuma's inequality.** A *martingale* is a process whose next step has mean zero given the past. If a martingale $N$ starts at $0$ and its steps are bounded by constants $a_1, a_2, \dots$, then
+
+$$
+\mathbb{P}\left(\max_u |N_u| \ge y\right) \le 2 \exp\left(-\frac{y^2}{2 \sum_u a_u^2}\right), \qquad \text{hence} \qquad \lVert \max_u |N_u| \rVert_r \le C_r \Big(\sum_u a_u^2\Big)^{1/2}.
+$$ {#eq-azuma}
+
+The second bound follows from the first by integrating $r y^{r-1}\, \mathbb{P}(\max_u |N_u| \ge y)$ over $y > 0$.
+
+## An exact formula for regret {#sec-regret}
+
+Let $v = 1 - P^*$. A decision-maker who makes offers with the long-run probability $P^*$ makes them to abilities above $v$, so $v$ is the long-run cutoff. Let $U_i$ be the number of positions that $i$ leaves empty at the end, and let
+
+$$
+\Gamma_i = Kv + \sum A_i (X^i - v)^+ - \big(\text{sum of the } K \text{ largest available abilities}\big),
+$$ {#eq-gamma}
+
+where the sum is over all candidates and $(y)^+ = \max(y, 0)$.
+
+**Lemma 1 (Regret formula).** *$\Gamma_i \ge 0$, and*
+$$
+R(T) = \frac{1}{2}\, E \sum_{S=1}^{T} \left(1 - \frac{p_j}{2}\right) (p_i - P^*)^2 + v\, E[U_i] - E[\Gamma_i].
+$$ {#eq-formula}
+
+*Proof.* *Sign of $\Gamma_i$.* Every ability satisfies $X \le v + (X - v)^+$. Adding this up over the $K$ largest available abilities gives at most $Kv + \sum A_i (X^i - v)^+$. Hence $\Gamma_i \ge 0$.
+
+*Total ability hired.* Decision-maker $i$ hires a candidate exactly when $A_i = 1$ and $X^i > 1 - p_i$. She hires $K - U_i$ candidates. Writing $X^i = (X^i - v) + v$,
+
+$$
+\text{total ability hired} = \sum A_i \, \mathbf{1}\{X^i > 1 - p_i\} (X^i - v) + v (K - U_i).
+$$ {#eq-hired}
+
+*Difference.* By @eq-gamma, the sum of the $K$ largest available abilities is $Kv + \sum A_i (X^i - v)^+ - \Gamma_i$. Subtracting @eq-hired leaves
+
+$$
+\sum A_i D_i + v U_i - \Gamma_i, \qquad D_i = (X^i - v)^+ - \mathbf{1}\{X^i > 1 - p_i\} (X^i - v).
+$$
+
+If $X^i$ is above both cutoffs or below both, then $D_i = 0$. If it lies between $1 - p_i$ and $v$, then $D_i = |X^i - v|$.
+
+*Expected value.* Given $\mathcal{F}_S$, both offer probabilities are fixed. Whether $A_i = 1$ depends only on the rival's ability and on the coin, so $A_i$ is independent of $X^i$, and $\mathbb{P}(A_i = 1 \mid \mathcal{F}_S) = 1 - p_j/2$. The two cutoffs are $|p_i - P^*|$ apart, because $v = 1 - P^*$. Hence,
+
+$$
+\begin{aligned}
+E[A_i D_i \mid \mathcal{F}_S]
+&= \left(1 - \frac{p_j}{2}\right) \int_0^{|p_i - P^*|} y \, dy \\
+&= \left(1 - \frac{p_j}{2}\right) \frac{(p_i - P^*)^2}{2}.
+\end{aligned}
+$$
+
+Summing over the candidates gives @eq-formula. $\blacksquare$
+
+In words, regret has three parts: the cost of using a wrong cutoff, the cost of empty positions, and a term $\Gamma_i$ that measures how well the fixed cutoff $v$ describes the best available candidates. @sec-benchmark shows that $E[\Gamma_i]$ stays bounded.
+
+## How the budget ratios move {#sec-drift}
 
 Let
 
 $$
-m_S=\begin{cases}1/S & \quad b<1/2\\ (1+\ln(T/S))/S & \quad b=1/2\\ T^{2b-1}/S^{2b} & \quad b>1/2.\end{cases}
-$$
+x_i = \rho_i - \alpha, \qquad s = x_1 + x_2, \qquad d = x_1 - x_2.
+$$ {#eq-sd}
 
-In all cases $m_S\ge1/S$ and $m_{2S}\le m_S/2$.
+The sum $s$ says whether the two decision-makers are together above or below their long-run budget ratio, and the difference $d$ compares them. We write $s_S$ and $d_S$ for their values with $S$ candidates left. At the start $s_T = d_T = 0$.
 
-::: {#lem-moments}
-For every $r\ge1$ there is a constant $C$ such that, for all $S\ge S_0$,
-$$
-E\big[|d_S|^r;S>\tau\big]\le C S^{-r/2},\qquad E\big[|s_S|^r;S>\tau\big]\le C m_S^{r/2},\qquad P(\tau\ge S)\le C m_S^{r/2}\ \ (S>S_0).
-$$
-:::
-
-*Proof.* The tool is Azuma's inequality with Doob's maximal inequality: a martingale that starts at $0$ and whose steps are bounded by constants $a_u$ satisfies $E[\max |N|^r]\le C_r\,(\sum a_u^2)^{r/2}$.
-
-*Difference.* Let $a_S=\prod_{u=S+1}^{T}(1-\frac b{u-1})$, which is between constant multiples of $(S/T)^b$. Stopped at $\tau$, $d_S/a_S$ is a martingale that starts at $0$, with steps at most $CT^bu^{-1-b}$. The sum of their squares over $u>S$ is at most $CT^{2b}S^{-1-2b}$. Multiplying by $a_S$ gives the first bound, also for the maximum over the block $[S,2S)$.
-
-*Sum.* Let $B_S=\prod_{u=S+1}^{T}(1+\frac b{u-1})$, which is between constant multiples of $(T/S)^b$. By @eq-z, before stopping, $z_S/B_S=N_S+E_S$. Here $N$ is a martingale with steps at most $C(u/T)^b/u$, and $E$ collects the terms $e_u/B_{u-1}$. The squared steps add up to at most
+Let $H_i = 1$ if $i$ hires the current candidate and $H_i = 0$ otherwise. After this candidate, $i$ has $k_i - H_i$ positions and $S - 1$ candidates left. So $\rho_i$ changes by
 
 $$
-CT^{-2b}J_S,\qquad J_S=\sum_{u=S+1}^{T}u^{2b-2}\le C S^{2b}m_S .
-$$
+\frac{k_i - H_i}{S - 1} - \frac{k_i}{S} = \frac{S \rho_i - H_i}{S - 1} - \rho_i = \frac{\rho_i - H_i}{S - 1}.
+$$ {#eq-step}
 
-By the first bound, $e_u$ has $r$-th moment norm at most $C/u^2$. So the norm of $E_S$ is at most $CT^{-b}\sum_{u>S}u^{b-2}\le CT^{-b}S^{b-1}$, because $b<1$. Multiplying by $B_S$, the norm of $z_S$ is at most $C(m_S^{1/2}+1/S)\le Cm_S^{1/2}$. The same holds for the maximum over $[S,2S)$.
-
-*Exit.* If the paths leave the $\delta$-region at a level in $[S,2S)$, then $|d|$ or $|z|$ exceeds a constant there. By Markov's inequality this has probability at most $Cm_S^{r/2}$. Sum over $S,2S,4S,\dots$ and use $m_{2S}\le m_S/2$. $\blacksquare$
-
-## Step 4: the exact size of the squared errors
-
-::: {#lem-second}
-Let $\sigma^2=2\alpha(1-2\alpha)$. For $S\ge S_0$ with $m_S\le1$,
+**Lemma 2 (Drift).** *As long as $\rho_1, \rho_2 \le q$,*
 $$
 \begin{aligned}
-E[d_S^2;S>\tau]&=2\alpha\,S^{2b}\sum_{u=S+1}^{T}u^{-2b-2}+O(m_S^{3/2}),\\
-E[s_S^2;S>\tau]&=\sigma^2S^{-2b}\sum_{u=S+1}^{T}u^{2b-2}+O(m_S^{3/2}).
+E[d_{S-1} - d_S \mid \mathcal{F}_S] &= -\frac{b}{S - 1}\, d_S, \\
+E[s_{S-1} - s_S \mid \mathcal{F}_S] &= \frac{b}{S - 1} \left( s_S + \frac{s_S^2 - d_S^2}{2\alpha} \right).
+\end{aligned}
+$$ {#eq-drift}
+
+*Proof.* Here $p_i = \rho_i / q$. Decision-maker $i$ hires if she makes an offer and it succeeds, so
+
+$$
+E[H_i \mid \mathcal{F}_S] = p_i \left(1 - \frac{p_j}{2}\right) = \frac{\rho_i}{q} - \frac{\rho_1 \rho_2}{2 q^2}.
+$$ {#eq-hires}
+
+*Difference.* The products cancel. By @eq-step, @eq-hires and @eq-identities,
+
+$$
+(S - 1)\, E[d_{S-1} - d_S \mid \mathcal{F}_S] = d - E[H_1 - H_2 \mid \mathcal{F}_S] = d - \frac{d}{q} = -\left(\frac{1}{q} - 1\right) d = -b\, d.
+$$
+
+*Sum.* We have $\rho_1 + \rho_2 = 2\alpha + s$ and
+
+$$
+\rho_1 \rho_2 = \frac{(\rho_1 + \rho_2)^2 - (\rho_1 - \rho_2)^2}{4} = \frac{(2\alpha + s)^2 - d^2}{4}.
+$$
+
+By @eq-step and @eq-hires,
+
+$$
+\begin{aligned}
+(S - 1)\, E[s_{S-1} - s_S \mid \mathcal{F}_S]
+&= (\rho_1 + \rho_2) - E[H_1 + H_2 \mid \mathcal{F}_S] \\
+&= -\left(\frac{1}{q} - 1\right)(2\alpha + s) + \frac{(2\alpha + s)^2 - d^2}{4 q^2} \\
+&= -b\,(2\alpha + s) + \frac{4\alpha^2 + 4\alpha s + s^2 - d^2}{4 q^2} \\
+&= \alpha\left(\frac{\alpha}{q^2} - 2b\right) + \left(\frac{\alpha}{q^2} - b\right) s + \frac{s^2 - d^2}{4 q^2}.
 \end{aligned}
 $$
-:::
 
-*Proof.* While everything is close, a candidate is hired by someone with probability $p_1+p_2-p_1p_2=2\alpha+O(|s|+|d|)$, and never by both. So, given $\mathcal F_S$, $H_1+H_2$ has variance $2\alpha(1-2\alpha)+O(|s|+|d|)$, and $H_1-H_2$ has variance $2\alpha+O(|s|+|d|)$.
+By @eq-identities, $\alpha / q^2 = 2b$. So the first bracket is $0$, the second is $b$, and $1/(4q^2) = b/(2\alpha)$. $\blacksquare$
 
-The variance of a martingale is the sum of the variances of its steps. For $N$ from @lem-moments, times $B_S^2$, and with $B_S/B_{u-1}=(u/S)^b(1+O(1/S))$, this gives
+In words, the difference is pulled back to $0$, while the sum is pushed away from it. Both forces have strength $b$.
 
-$$
-\sigma^2S^{-2b}J_S\;+\;O\Big(\frac{m_S}{S}\Big)\;+\;O\Big(S^{-2b}\sum_{u>S}u^{2b-2}\,m_u^{1/2}\Big).
-$$
+### Straightening the sum {#sec-straight}
 
-The last error is at most $Cm_S^{3/2}$ in each of the three cases. For $b>1/2$, for example, it is $S^{-2b}T^{b-1/2}\sum_{u>S} u^{b-2}\le C m_S^{1/2}/S$. Four more corrections are of the same order or smaller:
-
-- the cross term with $E_S$: at most $m_S^{1/2}/S$;
-- the square of $E_S$: at most $1/S^2$;
-- the paths that have already left, by the Cauchy–Schwarz inequality and @lem-moments with $r=4$: at most $m_S^2$;
-- replacing $z^2$ by $s^2$: at most $E|s|^3\le Cm_S^{3/2}$.
-
-The difference is treated in the same way, with $a_S$ in place of $B_S$ and no $e_S$. $\blacksquare$
-
-## Step 5: the benchmark term is bounded
-
-::: {#lem-gap}
-$E[\Gamma_i]\le C$ for all $T$.
-:::
-
-*Proof.* List the abilities of the candidates available to $i$ in order of arrival: $Y_1,\dots,Y_n$. Whether a candidate is available is decided without looking at $X^i$. So the $Y$'s are independent and uniform, even though $n$ is random. Let $N(w)$ be the number of $Y$'s above $w$, and let $D(w)=Kw+\sum_{j\le n}(Y_j-w)^+$. This function is convex with slope $K-N(w)$. Its minimum over $w\ge0$ is the sum of the $K$ largest, reached at the $K$-th largest value $w^*$, or at $w^*=0$ if $n<K$. By convexity
+The term $s^2/(2\alpha)$ in @eq-drift is small, but it acts for a long time and could change the exponent. A change of variable removes it. Let
 
 $$
-\Gamma_i=D(v)-D(w^*)\le|K-N(v)|\cdot|v-w^*| .
-$$
+z = \varphi(s) = \frac{2\alpha s}{2\alpha + s}, \qquad \text{so that} \qquad \varphi'(s) = \frac{4\alpha^2}{(2\alpha + s)^2}.
+$$ {#eq-phi}
 
-*The second factor.* Let $\mathcal E$ be the largest value of $|\#\{j\le m:Y_j>w\}-m(1-w)|$ over $m\le T$ and all $w$. By the Dvoretzky–Kiefer–Wolfowitz inequality and a maximal inequality, $E[\mathcal E^2]\le CT$. Comparing $N$ at $v$ and at $w^*$ gives $n|v-w^*|\le|K-N(v)|+1+2\mathcal E$. Each candidate is available with probability at least $1/2$, so $n\ge T/4$ except with exponentially small probability, and $\Gamma_i\le 2T$ always. Hence
-
-$$
-E[\Gamma_i]\le \frac CT\Big(E\big[(K-N(v))^2\big]+T\Big)+C .
-$$
-
-*The first factor.* Given $\mathcal F_S$, a candidate counts in $N(v)$ with probability $P^*(1-p_j/2)=\alpha-\frac{P^*}{2}(p_j-P^*)$. So $N(v)-K$ is a martingale with variance at most $T$, minus $\frac{P^*}2\sum_S(p_j-P^*)$. The norm (root mean square) of this sum is at most
+Then
 
 $$
-C\sum_{S=1}^T\min(1,m_S)^{1/2}+\big(E\tau^2\big)^{1/2}\le C\sqrt T .
-$$
+\varphi'(s) \left( s + \frac{s^2}{2\alpha} \right) = \frac{4\alpha^2}{(2\alpha + s)^2} \cdot \frac{s (2\alpha + s)}{2\alpha} = \varphi(s).
+$$ {#eq-ode}
 
-For $b>1/2$ the first part is at most $CT^{b-1/2}\sum_{S\le T} S^{-b}\le C\sqrt T$, again because $b<1$. The other cases are easier. For the second part, @lem-moments with $r=8$ gives $E\tau^2=O(1)$, $O((\ln T)^2)$ and $O(T^{2-1/b})$ in the three cases, all $O(T)$. So $E[(K-N(v))^2]\le CT$. $\blacksquare$
-
-## Step 6: adding up
-
-While $S>\tau$ we have $p_i-P^*=x_i/q$ and $1-p_j/2=q-x_j/(2q)$. After $\tau$ each term in the sum is at most $1/2$, and the unused positions are at most $k_i\le C\tau$. By symmetry $E[s\,d;S>\tau]=0$, so $E[x_i^2]=\frac14(E[s^2]+E[d^2])$. With @lem-identity and @lem-gap,
+If $|s| \le \alpha$, then $2\alpha + s$ is between $\alpha$ and $3\alpha$. So $\varphi$ is smooth there, and
 
 $$
-R(T)=\frac1{8q}\sum_{S}E\big[s_S^2+d_S^2;S>\tau\big]+O\Big(\sum_S E\big[|s_S|^3+|d_S|^3;S>\tau\big]\Big)+O(E\tau+1).
-$$
+\frac{2}{3} |s| \le |z| \le 2 |s|.
+$$ {#eq-zs}
 
-Exchanging the order of the two sums, for $b<1/2$,
+### Staying close {#sec-tau}
 
-$$
-\sum_{S}S^{2b}\sum_{u>S}u^{-2b-2}=\frac{\ln T}{1+2b}+O(1),\qquad
-\sum_{S}S^{-2b}\sum_{u>S}u^{2b-2}=\frac{\ln T}{1-2b}+O(1).
-$$
+Let $\delta = \min(q - \alpha, \alpha/2)$. This is positive, because $q - \alpha = q(1 - P^*)$. One step changes each $\rho_i \le 1$ by at most $1/(S-1)$, so it changes $s$ and $d$ by at most $2/(S-1)$. Fix a constant $S_0 \ge 3$ with $2/(S_0 - 1) \le \delta$.
 
-**Case 1, $b<1/2$.** Here $m_S=1/S$. All errors are at most $C\sum S^{-3/2}=O(1)$, and $E\tau\le C+\sum_S P(\tau\ge S)=O(1)$. So
+Let $\tau$ be the first moment at which the errors become large: the largest $S \ge S_0$ with $|s_S| > \delta$ or $|d_S| > \delta$. If this never happens, let $\tau = S_0$. We use four facts.
 
-$$
-R(T)=\frac{2\alpha}{8q}\Big[\frac{1-2\alpha}{1-2b}+\frac1{1+2b}\Big]\ln T+O(1).
-$$
+1. If $S > \tau$, then $|x_i| \le (|s| + |d|)/2 \le \delta \le q - \alpha$. So $\rho_i \le q$, and Lemma 2 applies.
+2. At $S = \tau$ itself, $|s|$ and $|d|$ are at most $2\delta \le \alpha$. So $z$ is defined, and @eq-zs holds.
+3. Whether $S > \tau$ is known before the candidate at $S$ arrives.
+4. From now on, all processes are *stopped* at $\tau$: for $S < \tau$ they keep the value that they had at $\tau$.
 
-Insert $\alpha/q=P^*$, $1-2\alpha=(1-P^*)^2$, $1-2b=\frac{2-3P^*}{2-P^*}$ and $1+2b=\frac{2+P^*}{2-P^*}$ to get $c(\alpha)$.
-
-**Case 2, $b=1/2$.** Let $L=1+\ln T$. The candidates with $S<L$ cost at most $CL$. For $S\ge L$, $\sum m_S^{3/2}\le L^{3/2}\sum_{S\ge L}S^{-3/2}\le CL$, and $E\tau\le L+C\sum_{S\ge L}(L/S)^2\le CL$. The main term is
+Let $S > \tau$. A step of $s$ is at most $2/(S-1)$, so by Taylor's formula
 
 $$
-\frac{\sigma^2}{8q}\sum_{S\ge L}\frac{1}{S}\sum_{u>S}\frac1u=\frac{\sigma^2}{16q}(\ln T)^2+O(\ln T\ln\ln T),
+z_{S-1} = z_S + \varphi'(s_S)\,(s_{S-1} - s_S) + O(S^{-2}).
 $$
 
-and $\sigma^2/(16q)=1/108$ at $\alpha=4/9$, $q=2/3$. The $\ln\ln T$ comes from leaving out $S<L$. The difference adds only $O(\ln T)$.
-
-**Case 3, $b>1/2$.** Let $M=T^{\gamma}$, so that $m_S=(M/S)^{2b}$ with $2b>1$.
-
-*Upper bound.* Candidates with $S\le M$ cost at most $CM$. For the others, by @lem-moments, $\sum_{S>M}E[s_S^2+d_S^2;S>\tau]\le C\sum_{S>M}(M/S)^{2b}\le CM$, and likewise $E\tau\le CM$. The third moments are smaller, since $|s|,|d|\le\delta$.
-
-*Lower bound.* Take $S$ between $AM$ and $2AM$, for a constant $A$. By @lem-second,
+Taking the expected value, with Lemma 2 and @eq-ode,
 
 $$
-E[s_S^2;S>\tau]\ge c\,A^{-2b}-C A^{-3b}\ge \tfrac c2A^{-2b}
+E[z_{S-1} \mid \mathcal{F}_S] = \left(1 + \frac{b}{S-1}\right) z_S + e_S, \qquad |e_S| \le C \left( \frac{d_S^2}{S} + \frac{1}{S^2} \right).
+$$ {#eq-z}
+
+The error $e_S$ contains the term with $d_S^2$ in @eq-drift and the remainder in Taylor's formula.
+
+## How large the errors get {#sec-moments}
+
+We compare the squared errors with
+
+$$
+\mu_S = \begin{cases}
+1/S & \text{if } b < 1/2, \\
+\big(1 + \ln(T/S)\big)/S & \text{if } b = 1/2, \\
+T^{2b-1}/S^{2b} & \text{if } b > 1/2.
+\end{cases}
+$$ {#eq-mu}
+
+In all three cases $\mu_S \ge 1/S$, $\mu_S$ falls as $S$ grows, and $\mu_{2S} \le \mu_S / 2$. Moreover, comparing the sum with an integral,
+
+$$
+J_S := \sum_{u=S+1}^{T} u^{2b-2} \le C\, S^{2b} \mu_S.
+$$ {#eq-J}
+
+**Lemma 3 (Size of the errors).** *For every $r \ge 1$ there is a constant $C$ such that, for all $S \ge S_0$,*
+$$
+\lVert \max_{u \ge S} |d_u| \rVert_r \le C S^{-1/2}, \qquad \lVert \max_{S \le u < 2S} |z_u| \rVert_r \le C \mu_S^{1/2},
+$$
+*and $\mathbb{P}(\tau \ge S) \le C \mu_S^{r/2}$ for $S > S_0$.*
+
+*Proof.* *Difference.* For $u > \tau$, let $\beta_u = b/(u-1)$, and let $\xi_u$ be the step of $d$ from $u$ to $u-1$ minus its conditional mean. For $u \le \tau$, let $\beta_u = \xi_u = 0$. By Lemma 2,
+
+$$
+d_{u-1} = (1 - \beta_u)\, d_u + \xi_u, \qquad d_T = 0.
 $$
 
-once $A$ is large, with $A$ depending only on $\alpha$. There are $AM$ such $S$. Every term in @lem-identity other than $\Gamma_i$ is non-negative, and $E[\Gamma_i]\le C$. So $R(T)\ge c'M-C$. $\blacksquare$
+Applying this repeatedly,
 
-## What this does and does not say
+$$
+d_S = \sum_{u=S+1}^{T} w_u \xi_u, \qquad w_u = \prod_{S < u' < u} (1 - \beta_{u'}).
+$$
 
-- **It is about this policy.** Case 3 does not say that $T^\gamma$ is unavoidable. Another policy may do better.
-- **It takes the rival's offers as given**, because regret is defined that way.
-- **The $4/9$ does not depend on the abilities being uniform.** The offer probabilities in steps 2 to 4 follow the same equations for any continuous distribution. Only the cost in step 1 changes: with a smooth density $f$ that is positive at the threshold $v$, one expects $c(\alpha)$ to be divided by $f(v)$. This extension is not written out.
-- **Three or more decision makers.** The same steps should work, with several stable differences and one unstable sum. This is not written out either.
-- **Nobody else has checked this proof.**
+All factors are in $[0, 1]$. So $1 = w_{S+1} \ge w_{S+2} \ge \dots \ge w_T \ge 0$. Let $M_S = \sum_{u=S+1}^{T} \xi_u$, which is a martingale with steps at most $C/u$, and let $w_{T+1} = 0$. Since $w_u = \sum_{\ell \ge u} (w_\ell - w_{\ell+1})$, we can exchange the order of the two sums:
 
-## Numerical checks
+$$
+\begin{aligned}
+d_S &= \sum_{u=S+1}^{T} \sum_{\ell=u}^{T} (w_\ell - w_{\ell+1})\, \xi_u \\
+&= \sum_{\ell=S+1}^{T} (w_\ell - w_{\ell+1}) \sum_{u=S+1}^{\ell} \xi_u \\
+&= \sum_{\ell=S+1}^{T} (w_\ell - w_{\ell+1})\, (M_S - M_\ell).
+\end{aligned}
+$$ {#eq-average}
 
-These use the programs in the repository (`python -m repro.two_decision_makers`).
+The weights $w_\ell - w_{\ell+1}$ are non-negative and add up to $w_{S+1} = 1$. So $d_S$ is an average of the numbers $M_S - M_\ell$, and $|d_S| \le 2 \max_{u \ge S} |M_u|$. The same bound holds for $\max_{u \ge S} |d_u|$. The squared steps of $M$ up to $S$ add up to at most $C \sum_{u > S} u^{-2} \le C/S$, and @eq-azuma gives the first claim.
 
-- **Lemma 1.** In 57 settings, regret measured directly and regret from the formula agree within one standard error.
-- **Lemma 4.** The formula matches the simulated sizes of $s$ and $d$ with nothing fitted (figure `two_errors.png`).
-- **Lemma 5.** The benchmark term stays between 0.12 and 0.16, from $T=256$ to $T=4{,}194{,}304$ and for all budgets tried.
-- **Case 1.** At $\alpha=0.375$ the theorem predicts $c(\alpha)\ln 2=0.117$ more regret for each doubling of $T$. Exact calculation gives 0.106, 0.109 and 0.111 for the doublings up to $T=1600$, which approaches it.
-- **Cases 2 and 3.** See figure `two_growth.png`.
+*Sum.* Let $B_S = \prod_{u=S+1}^{T} \left(1 + \frac{b}{u-1}\right)$. This is the factor by which an error made at the start has grown. It lies between $c(T/S)^b$ and $C(T/S)^b$. Dividing @eq-z by $B_{S-1} = B_S \left(1 + \frac{b}{S-1}\right)$, we get for $S \ge \tau$
+
+$$
+\frac{z_S}{B_S} = N_S + E_S, \qquad E_S = \sum_{u=S+1}^{T} \frac{e_u}{B_{u-1}},
+$$ {#eq-NE}
+
+where $N$ is a martingale with steps at most $C (u/T)^b / u$. For $S < \tau$ the three processes keep their values at $\tau$. Since $B_S$ grows as $S$ falls, $|z_S| \le B_S |N_S + E_S|$ for every $S$.
+
+The squared steps of $N$ up to $S$ add up to at most $C T^{-2b} J_S$. By @eq-azuma and @eq-J,
+
+$$
+\lVert \max_{u \ge S} |N_u| \rVert_r \le C T^{-b} J_S^{1/2} \le C T^{-b} S^b \mu_S^{1/2}.
+$$
+
+By the first claim with $2r$ in place of $r$, $\lVert e_u \rVert_r \le C/u^2$. By the triangle inequality, and because $b < 1$,
+
+$$
+\lVert \max_{u \ge S} |E_u| \rVert_r \le C \sum_{u > S} \left(\frac{u}{T}\right)^b \frac{1}{u^2} \le C T^{-b} S^{b-1}.
+$$
+
+For $S \le u < 2S$ we have $B_u \le B_S \le C (T/S)^b$. Hence,
+
+$$
+\lVert \max_{S \le u < 2S} |z_u| \rVert_r \le C \left(\frac{T}{S}\right)^b \left( T^{-b} S^b \mu_S^{1/2} + T^{-b} S^{b-1} \right) = C \left( \mu_S^{1/2} + \frac{1}{S} \right) \le C \mu_S^{1/2}.
+$$
+
+*Leaving.* Let $S > S_0$ and suppose that $S \le \tau < 2S$. At $u = \tau$ either $|d_u| > \delta$, or $|s_u| > \delta$ and then $|z_u| \ge 2\delta/3$ by @eq-zs. By the first two claims and Markov's inequality, this has probability at most $C \mu_S^{r/2}$. Adding up over $S, 2S, 4S, \dots$ and using $\mu_{2S} \le \mu_S/2$,
+
+$$
+\mathbb{P}(\tau \ge S) \le C \sum_{n \ge 0} \mu_{2^n S}^{r/2} \le C \mu_S^{r/2} \sum_{n \ge 0} 2^{-nr/2} \le C \mu_S^{r/2}. \qquad \blacksquare
+$$
+
+Since $|s| \le \frac{3}{2}|z|$ and $|x_i| \le |s| + |d|$, Lemma 3 gives for every $r \ge 1$ and $S \ge S_0$
+
+$$
+E\big[ |s_S|^r + |x_{i,S}|^r ;\, S > \tau \big] \le C \mu_S^{r/2}.
+$$ {#eq-x}
+
+## The exact size of the squared errors {#sec-second}
+
+**Lemma 4 (Squared errors).** *Let $\sigma^2 = 2\alpha(1 - 2\alpha)$. For all $S \ge S_0$ with $\mu_S \le 1$,*
+$$
+E[s_S^2 ;\, S > \tau] = \sigma^2 S^{-2b} \sum_{u=S+1}^{T} u^{2b-2} + O(\mu_S^{3/2}).
+$$ {#eq-s2}
+*If $b < 1/2$, then also*
+$$
+E[d_S^2 ;\, S > \tau] = \frac{2\alpha}{(1 + 2b) S} + O\left(S^{-3/2} + T^{-1}\right).
+$$ {#eq-d2}
+
+*Proof.* *Variance of one step.* Let $S > \tau$ and write $|x| = |x_1| + |x_2|$. At most one decision-maker hires the current candidate, so $H_1 H_2 = 0$.
+
+- $H_1 + H_2$ is $0$ or $1$. By @eq-hires its mean is $p_1 + p_2 - p_1 p_2$. This equals $2P^* - (P^*)^2 = 2\alpha$ when $p_1 = p_2 = P^*$, so in general it is $2\alpha + O(|x|)$. Hence, $H_1 + H_2$ has variance $2\alpha(1 - 2\alpha) + O(|x|) = \sigma^2 + O(|x|)$.
+- $(H_1 - H_2)^2 = H_1 + H_2$ has mean $2\alpha + O(|x|)$, and $H_1 - H_2$ has mean $O(|x|)$. Hence, $H_1 - H_2$ has variance $2\alpha + O(|x|)$.
+
+*Sum: recursion.* Let $W_S = E[z_S^2 ;\, S > \tau]$. By @eq-step, $s_{S-1}$ has conditional variance $\mathrm{Var}(H_1 + H_2)/(S-1)^2$. Up to $O(S^{-2})$, $z_{S-1}$ minus its conditional mean is $\varphi'(s_S)$ times the same quantity for $s_{S-1}$, and $\varphi'(s)^2 = 1 + O(|s|)$. So
+
+$$
+\mathrm{Var}(z_{S-1} \mid \mathcal{F}_S) = \frac{\sigma^2}{S^2} + O\left( \frac{|x|}{S^2} + \frac{1}{S^3} \right).
+$$
+
+The event $S - 1 > \tau$ is the event $S > \tau$ without $\tau = S - 1$. With @eq-z,
+
+$$
+W_{S-1} = \left(1 + \frac{b}{S-1}\right)^2 W_S + \frac{\sigma^2}{S^2} + \varepsilon_S, \qquad |\varepsilon_S| \le C\, \frac{\mu_S^{1/2}}{S^2} + C\, \mathbb{P}(\tau = S - 1).
+$$ {#eq-W}
+
+The error $\varepsilon_S$ has five parts:
+
+- the product $z_S e_S$, whose mean is at most $C \mu_S^{1/2}/S^2$ by the Cauchy–Schwarz inequality and Lemma 3;
+- the square $e_S^2$, which is smaller;
+- the error in the variance, whose mean is at most $C \mu_S^{1/2}/S^2$ by @eq-x;
+- $\sigma^2\, \mathbb{P}(\tau \ge S)/S^2 \le C \mu_S^{1/2}/S^2$, because the variance counts only on $S > \tau$;
+- the paths with $\tau = S - 1$, on which $|z| \le C$.
+
+*Sum: solution.* Since $W_T = 0$, applying @eq-W repeatedly gives
+
+$$
+W_S = \sum_{u=S+1}^{T} \Pi_{S,u} \left( \frac{\sigma^2}{u^2} + \varepsilon_u \right), \qquad \Pi_{S,u} = \prod_{S < u' < u} \left(1 + \frac{b}{u'-1}\right)^2 = \left(\frac{u}{S}\right)^{2b} \left(1 + O\left(\frac{1}{S}\right)\right).
+$$
+
+The main term is $\sigma^2 S^{-2b} J_S$, with a relative error of $O(1/S)$. By @eq-J this error is at most $C \mu_S / S \le C \mu_S^{3/2}$.
+
+The first part of $\varepsilon_u$ adds at most $C S^{-2b} \sum_{u > S} u^{2b-2} \mu_u^{1/2}$. In the three cases this is at most
+
+$$
+\begin{aligned}
+b < 1/2: \quad & C S^{-2b} \sum_{u > S} u^{2b - 5/2} \le C S^{-3/2} = C \mu_S^{3/2}, \\
+b = 1/2: \quad & C S^{-1} \big(1 + \ln(T/S)\big)^{1/2} \sum_{u > S} u^{-3/2} \le C \mu_S^{1/2}/S \le C \mu_S^{3/2}, \\
+b > 1/2: \quad & C S^{-2b}\, T^{b - 1/2} \sum_{u > S} u^{b-2} \le C S^{-b-1}\, T^{b-1/2} = C \mu_S^{1/2}/S \le C \mu_S^{3/2}.
+\end{aligned}
+$$
+
+The last line uses $b < 1$. The second part of $\varepsilon_u$ adds at most $C \sum_{u \ge S} (u/S)^{2b}\, \mathbb{P}(\tau = u)$. We split $u$ into the blocks $[2^n S, 2^{n+1} S)$ and use Lemma 3 with $r = 4$:
+
+$$
+C \sum_{n \ge 0} 2^{2bn}\, \mathbb{P}(\tau \ge 2^n S) \le C \sum_{n \ge 0} 2^{2bn} \mu_{2^n S}^2 \le C \mu_S^2 \sum_{n \ge 0} 2^{(2b-2)n} \le C \mu_S^2 \le C \mu_S^{3/2}.
+$$
+
+(For $S = S_0$ Lemma 3 gives no bound on $\mathbb{P}(\tau \ge S)$. But then $\mu_S$ is at least a constant, and there is nothing to prove.)
+
+Finally, $\varphi(s)^2 = s^2 + O(|s|^3)$, and $E[|s_S|^3 ;\, S > \tau] \le C \mu_S^{3/2}$ by @eq-x. This proves @eq-s2.
+
+*Difference, $b < 1/2$.* Now $\mu_S = 1/S$. Let $V_S = E[d_S^2 ;\, S > \tau]$. In the same way, with Lemma 2 in place of @eq-z,
+
+$$
+V_{S-1} = \left(1 - \frac{2b}{S}\right) V_S + \frac{2\alpha}{S^2} + \varepsilon'_S, \qquad |\varepsilon'_S| \le C S^{-5/2} + C\, \mathbb{P}(\tau = S - 1).
+$$
+
+The function $f_S = \frac{2\alpha}{(1 + 2b) S}$ satisfies the same equation up to $O(S^{-3})$, because
+
+$$
+\frac{1}{S-1} - \frac{1}{S} + \frac{2b}{S^2} = \frac{1 + 2b}{S^2} + O(S^{-3}).
+$$
+
+At the start $V_T = 0$ and $f_T = O(1/T)$. The factors $1 - 2b/S$ are in $[0, 1]$, so errors do not grow. By Lemma 3 with $r = 3$,
+
+$$
+|V_S - f_S| \le \frac{C}{T} + C \sum_{u > S} u^{-5/2} + C\, \mathbb{P}(\tau \ge S) \le C \left( T^{-1} + S^{-3/2} \right). \qquad \blacksquare
+$$
+
+## The benchmark term is bounded {#sec-benchmark}
+
+**Lemma 5 (Benchmark term).** *There is a constant $C$ such that $E[\Gamma_i] \le C$ for all $T$.*
+
+*Proof.* *Abilities of the available candidates.* List the abilities $X^i$ of the candidates available to $i$ in order of arrival: $Y_1, \dots, Y_n$. Whether a candidate is available is decided by the past, the rival's ability and the coin, and $X^i$ is independent of these. So each new $Y$ is uniform given all earlier ones, and the $Y$'s are i.i.d. uniform. We add independent uniform variables at the end, so that $Y_1, \dots, Y_T$ are defined.
+
+The number $n$ does depend on the $Y$'s, because past hires change the rival's offers. For this reason, the bounds below hold for all lengths $\ell \le T$ at the same time.
+
+*A convex function.* Let $N(w)$ be the number of $Y_1, \dots, Y_n$ above $w$, and let
+
+$$
+D(w) = Kw + \sum_{\ell \le n} (Y_\ell - w)^+, \qquad w \ge 0.
+$$
+
+This function is convex, with slope $K - N(w)$. Its minimum is the sum of the $K$ largest $Y$'s. It is reached at the $K$-th largest value $w^*$, or at $w^* = 0$ if $n < K$. By @eq-gamma and convexity,
+
+$$
+\Gamma_i = D(v) - D(w^*) \le |K - N(v)| \cdot |v - w^*|.
+$$ {#eq-convex}
+
+*The second factor.* Let $\mathcal{E}_\ell$ be the largest value over $w$ of $\big| \#\{h \le \ell : Y_h > w\} - \ell (1 - w) \big|$, and let $\mathcal{E} = \max_{\ell \le T} \mathcal{E}_\ell$. For each $w$ the number inside is a martingale in $\ell$, so $\mathcal{E}_\ell$ tends to grow with $\ell$: it is a submartingale. By Doob's inequality and the Dvoretzky–Kiefer–Wolfowitz inequality,
+
+$$
+E[\mathcal{E}^2] \le 4 E[\mathcal{E}_T^2] \le C T.
+$$
+
+At least $n |v - w^*| - 2\mathcal{E}$ of the $Y$'s lie between $v$ and $w^*$. On the other hand, there are at most $|K - N(v)| + 1$ of them, because $N(w^*) = K - 1$ if $n \ge K$, and $N(v) \le N(w^*) = n < K$ if $n < K$. Hence,
+
+$$
+n\, |v - w^*| \le |K - N(v)| + 1 + 2\mathcal{E}.
+$$ {#eq-second}
+
+Given the past, each candidate is available with probability $1 - p_j/2 \ge 1/2$. By Azuma's inequality, $n \ge T/4$ except with probability $C e^{-cT}$. In that case we use $\Gamma_i \le 2T$, which always holds. Combining @eq-convex and @eq-second,
+
+$$
+E[\Gamma_i] \le \frac{C}{T} \Big( E\big[(K - N(v))^2\big] + E[\mathcal{E}^2] + 1 \Big) + C.
+$$ {#eq-gammabound}
+
+*The first factor.* Given $\mathcal{F}_S$, a candidate counts in $N(v)$ if she is available and $X^i > v$. This has probability
+
+$$
+P^* \left(1 - \frac{p_j}{2}\right) = P^* \left(q - \frac{p_j - P^*}{2}\right) = \alpha - \frac{P^*}{2} (p_j - P^*).
+$$
+
+So $N(v) - K$ is a martingale with steps at most $1$ minus $\frac{P^*}{2} \sum_S (p_j - P^*)$. The martingale has second moment at most $T$. For $S > \tau$ we have $|p_j - P^*| \le C|x_j|$. With @eq-x, the norm $\lVert \cdot \rVert_2$ of the sum is at most
+
+$$
+C \sum_{S=1}^{T} \min(1, \mu_S)^{1/2} + C \lVert \tau \rVert_2.
+$$ {#eq-firstfactor}
+
+The first part is at most $C \sqrt{T}$ in each case:
+
+$$
+\begin{aligned}
+b < 1/2: \quad & \sum_{S \le T} S^{-1/2} \le 2 \sqrt{T}, \\
+b = 1/2: \quad & \sum_{S \le T} \left( \frac{1 + \ln(T/S)}{S} \right)^{1/2} \le \sqrt{T} \int_0^1 \left( \frac{1 - \ln y}{y} \right)^{1/2} dy = C \sqrt{T}, \\
+b > 1/2: \quad & T^{b - 1/2} \sum_{S \le T} S^{-b} \le C\, T^{b-1/2}\, T^{1-b} = C \sqrt{T}.
+\end{aligned}
+$$
+
+For the second part, Lemma 3 with $r = 8$ gives
+
+$$
+E[\tau^2] \le C + C \sum_{S \le T} S \min(1, \mu_S^4).
+$$
+
+This is $O(1)$ if $b < 1/2$, $O((\ln T)^2)$ if $b = 1/2$, and $O(T^{2\gamma})$ if $b > 1/2$. In the last case $2\gamma = 2 - 1/b < 1$. So $\lVert \tau \rVert_2 \le C\sqrt{T}$ in all cases. Hence, $E[(K - N(v))^2] \le CT$, and @eq-gammabound gives $E[\Gamma_i] \le C$. $\blacksquare$
+
+## Proof of Theorem 1 {#sec-proof}
+
+### Putting the lemmas together {#sec-together}
+
+Let $S > \tau$. Then $p_i - P^* = x_i/q$ and $1 - p_j/2 = q - x_j/(2q)$, so the term of this candidate in @eq-formula is
+
+$$
+\frac{1}{2} \left(1 - \frac{p_j}{2}\right) (p_i - P^*)^2 = \frac{1}{2} \cdot q \cdot \frac{x_i^2}{q^2} + O(|x|^3) = \frac{x_i^2}{2q} + O(|x|^3).
+$$
+
+By symmetry $x_1^2$ and $x_2^2$ have the same expected value, and $x_1^2 + x_2^2 = (s^2 + d^2)/2$. Hence,
+
+$$
+E[x_{i,S}^2 ;\, S > \tau] = \frac{1}{4}\, E[s_S^2 + d_S^2 ;\, S > \tau].
+$$ {#eq-xi}
+
+Let $S \le \tau$. Each of these candidates adds at most $1/2$. The empty positions satisfy $U_i \le k_i \le C\tau$, where $k_i$ is counted at $\tau$. With Lemma 5 and @eq-x,
+
+$$
+R(T) = \frac{1}{8q} \sum_{S} E[s_S^2 + d_S^2 ;\, S > \tau] + O\left( \sum_{S} E\big[|x|^3 ;\, S > \tau\big] + E[\tau] + 1 \right).
+$$ {#eq-sum}
+
+### Case 1: $b < 1/2$ {#sec-case1}
+
+Here $\mu_S = 1/S$. The errors in @eq-sum are bounded, because $\sum_S S^{-3/2} \le C$ and, by Lemma 3 with $r = 4$, $E[\tau] \le S_0 + C \sum_S S^{-2} \le C$. For the main term in @eq-s2 we exchange the order of the two sums:
+
+$$
+\begin{aligned}
+\sum_{S} S^{-2b} \sum_{u > S} u^{2b-2}
+&= \sum_{u} u^{2b-2} \sum_{S < u} S^{-2b} \\
+&= \sum_{u} u^{2b-2} \left( \frac{u^{1-2b}}{1 - 2b} + O(1) \right) \\
+&= \frac{\ln T}{1 - 2b} + O(1).
+\end{aligned}
+$$
+
+For @eq-d2 we need only $\sum_S 1/S = \ln T + O(1)$. Hence,
+
+$$
+R(T) = \frac{1}{8q} \left[ \frac{2\alpha(1 - 2\alpha)}{1 - 2b} + \frac{2\alpha}{1 + 2b} \right] \ln T + O(1) = \frac{P^*}{4} \left[ \frac{1 - 2\alpha}{1 - 2b} + \frac{1}{1 + 2b} \right] \ln T + O(1),
+$$
+
+because $\alpha / q = P^*$. By @eq-longrun,
+
+$$
+1 - 2\alpha = (1 - P^*)^2, \qquad 1 - 2b = \frac{2 - 3P^*}{2 - P^*}, \qquad 1 + 2b = \frac{2 + P^*}{2 - P^*}.
+$$
+
+Inserting these three gives $c(\alpha)$.
+
+### Case 2: $b = 1/2$ {#sec-case2}
+
+Here $\alpha = 4/9$ and $q = 2/3$. Let $L = 1 + \ln T$. For $S \ge L$ we have $\mu_S \le L/S \le 1$. The candidates with $S < L$ add at most $CL$ to each sum in @eq-sum. The other errors are
+
+$$
+\begin{aligned}
+\sum_{S \ge L} \mu_S^{3/2} &\le L^{3/2} \sum_{S \ge L} S^{-3/2} \le C L, \\
+E[\tau] &\le L + S_0 + C \sum_{S \ge L} \left(\frac{L}{S}\right)^2 \le C L, \\
+\sum_{S} E[d_S^2 ;\, S > \tau] &\le C \sum_{S \le T} \frac{1}{S} \le C L.
+\end{aligned}
+$$
+
+What remains is the main term in @eq-s2:
+
+$$
+\frac{\sigma^2}{8q} \sum_{S \ge L} \frac{1}{S} \sum_{u=S+1}^{T} \frac{1}{u} = \frac{\sigma^2}{16q} \left( \ln \frac{T}{L} \right)^2 + O(\ln T) = \frac{\sigma^2}{16q} (\ln T)^2 + O(\ln T \, \ln \ln T).
+$$
+
+With $\sigma^2 = 2 \cdot \frac{4}{9} \cdot \frac{1}{9} = \frac{8}{81}$ we get $\frac{\sigma^2}{16q} = \frac{8}{81} \cdot \frac{3}{32} = \frac{1}{108}$.
+
+### Case 3: $b > 1/2$ {#sec-case3}
+
+Let $M = T^\gamma$ with $\gamma = 1 - \frac{1}{2b}$. Then $M^{2b} = T^{2b-1}$, so $\mu_S = (M/S)^{2b}$, and $2b > 1$.
+
+*Upper bound.* By Lemma 1 and $\Gamma_i \ge 0$, only the first two terms of @eq-formula matter. The candidates with $S \le M$ add at most $M/2$. For $S > M$, @eq-x gives
+
+$$
+\sum_{S > M} E[x_{i,S}^2 ;\, S > \tau] \le C \sum_{S > M} \left(\frac{M}{S}\right)^{2b} \le C M.
+$$
+
+By Lemma 3 with $r = 2$, $E[\tau] \le S_0 + M + C \sum_{S > M} (M/S)^{2b} \le CM$. So the candidates with $S \le \tau$ and the empty positions add at most $CM$. Hence, $R(T) \le CM$.
+
+*Lower bound.* Let $D \ge 1$ be a constant, and take $S$ between $DM$ and $2DM$. For large $T$ we have $2DM \le T/2$, so $\sum_{u=S+1}^{T} u^{2b-2} \ge c\, T^{2b-1} = c M^{2b}$. By @eq-s2,
+
+$$
+E[s_S^2 ;\, S > \tau] \ge c \left(\frac{M}{S}\right)^{2b} - C \left(\frac{M}{S}\right)^{3b} \ge c' D^{-2b} - C' D^{-3b}.
+$$
+
+If $D$ is large enough, this is at least $c_0 = \frac{c'}{2} D^{-2b} > 0$, where $D$ and $c_0$ depend only on $\alpha$. By @eq-xi, $E[x_{i,S}^2 ;\, S > \tau] \ge c_0/4$. Since $1 - p_j/2 \ge 1/2$, each of these $S$ adds at least a positive constant to the first term of @eq-formula. For large $T$ there are at least $DM/2$ of them. The second term of @eq-formula is non-negative, and $E[\Gamma_i] \le C$ by Lemma 5. So $R(T) \ge cM - C$, which gives the bound for all large $T$.
+
+Only finitely many values of $T$ remain, and for these it is enough that $R(T) > 0$. The hired candidates are available, and there are at most $K$ of them. So regret is never negative, whatever happens. With positive probability the first candidate is available to $i$, has an ability just below the cutoff $v$, and turns out to be the best of all. Then $i$ rejects the best available candidate, and regret is positive. Lowering $c$ gives the bound for every $T$. $\blacksquare$

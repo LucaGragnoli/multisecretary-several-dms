@@ -1,0 +1,325 @@
+---
+title: "Multi-Secretary Problem with Several Decision-Makers: A Policy with Logarithmic Regret for Every Budget"
+author: "Luca Gragnoli"
+date: 2026-12-27
+date-format: "MMMM D, YYYY"
+format:
+  typst:
+    number-sections: true
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 1in
+    fontsize: 11pt
+    mainfont: "Libertinus Serif"
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #set block(spacing: 0.75em)
+        #show heading: set block(above: 1.1em, below: 0.65em)
+        #show math.equation.where(block: true): set block(above: 0.8em, below: 0.8em)
+---
+
+Theorem 1 of the report says that regret grows faster than $\ln T$ when the two budgets together cover at least $8/9$ of the candidates. This document shows that the faster growth comes from the policy and not from competition alone: another policy with the same information has regret of order $\ln T$ for every budget. The proof covers any fixed number $m \ge 2$ of decision-makers. It uses three results from `general_m.pdf`, which @sec-known recalls.
+
+## Setup {#sec-setup}
+
+The model and the definition of regret are those of `general_m.pdf`. There are $T$ candidates and $m \ge 2$ decision-makers. Each fills $K = \alpha T$ positions, with $\alpha \in (0, 1/m)$ fixed and $\alpha T$ an integer. Abilities are i.i.d. uniform on $[0, 1]$, across both candidates and decision-makers. A candidate with several offers picks one at random. The long-run quantities are
+
+$$
+P^* = 1 - (1 - m\alpha)^{1/m}, \qquad v = 1 - P^*, \qquad q = \frac{\alpha}{P^*}.
+$$ {#eq-longrun}
+
+With $S$ candidates left and $k_i$ positions left, the budget ratio of decision-maker $i$ is $\rho_i = k_i/S$. She makes an offer when $X^i > 1 - p_i$.
+
+### The recomputed policy {#sec-policy}
+
+In the long run, $P^*$ solves the budget equation $\frac{1}{m}\big(1 - (1 - P)^m\big) = \alpha$. The recomputed policy solves the same equation again for each candidate, with the current budget ratio $\rho_i$ in place of $\alpha$:
+
+$$
+\frac{1 - (1 - p_i)^m}{m} = \rho_i \implies p_i = 1 - (1 - m\rho_i)^{1/m}, \qquad \text{and } p_i = 1 \text{ if } \rho_i \ge \frac{1}{m}.
+$$ {#eq-policy}
+
+For $m = 2$ this is $p_i = 1 - \sqrt{1 - 2\rho_i}$. For $m = 1$ it is $p_i = \rho_i$, which is Adaptive-Index with one decision-maker.
+
+| Policy | Offer probability | Assumption about the others | Reaction at $\alpha$ |
+|:--|:--|:--|:-:|
+| Adaptive-Index (Theorems 1 and 3) | $\min(\rho/q, 1)$ | They keep offering at the rate $P^*$ | $1/q$ |
+| Recomputed Adaptive-Index | $1 - (1 - m\rho)^{1/m}$ | They have the same budget ratio as she has now | $1/v^{m-1}$ |
+
+: The two policies. Both give $P^*$ when $\rho = \alpha$. {#tbl-policies tbl-colwidths="[28,22,30,20]"}
+
+Both policies use only her own positions left and the number of candidates left. They differ in how strongly they react to a change in $\rho$, which is the slope of $p$ in the last column. We write
+
+$$
+\kappa = \frac{dp}{d\rho}\bigg|_{\rho = \alpha} = (1 - m\alpha)^{\frac{1}{m} - 1} = v^{-(m-1)}
+$$ {#eq-slope}
+
+for the slope of the recomputed policy. It is larger than $1/q$, because $q > v^{m-1}$.
+
+## Result {#sec-result}
+
+**Theorem 2 (Logarithmic regret for every budget).** *Suppose that all $m$ decision-makers use the recomputed policy. For every $\alpha \in (0, 1/m)$,*
+$$R(T) = \bar c_m(\alpha) \ln T + O(1),$$
+*where*
+$$\bar c_m(\alpha) = \frac{\alpha q \kappa^2}{2m} \left[ 1 - m\alpha + \frac{m - 1}{1 + 2\lambda^*} \right], \qquad 1 + \lambda^* = \frac{v^{-(m-1)} - 1}{(m-1) P^*}.$$
+*For $m = 2$,*
+$$\bar c_2(\alpha) = \frac{P^* (2 - P^*)^2}{16} \cdot \frac{2 - (P^*)^2}{1 - (P^*)^2}.$$
+
+All constants, also those inside $O(\cdot)$, depend on $m$ and $\alpha$ and on nothing else.
+
+*The formula for $m = 2$.* Here $\kappa = 1/v$ and $1 + \lambda^* = \frac{1/v - 1}{P^*} = \frac{1}{v}$, so $1 + 2\lambda^* = \frac{2 - v}{v} = \frac{1 + P^*}{1 - P^*}$. With $1 - 2\alpha = v^2$ and $\alpha = q P^*$,
+
+$$
+\begin{aligned}
+\bar c_2(\alpha)
+&= \frac{q^2 P^*}{4 v^2} \left[ v^2 + \frac{1 - P^*}{1 + P^*} \right] \\
+&= \frac{q^2 P^*}{4} \left[ 1 + \frac{1}{(1 - P^*)(1 + P^*)} \right] \\
+&= \frac{q^2 P^*}{4} \cdot \frac{2 - (P^*)^2}{1 - (P^*)^2},
+\end{aligned}
+$$
+
+and $q^2 = (2 - P^*)^2/4$.
+
+## Idea of the proof {#sec-idea}
+
+With Adaptive-Index, the *sum* of the budget ratios is unstable. When everybody has too many positions left, everybody makes more offers. But they take candidates from each other, so they need to make even more offers to catch up. The slope $1/q$ is too small for this, and the sum drifts further away from its long-run value.
+
+The recomputed policy has the larger slope $\kappa$. With it, the sum has no drift up to a small term, and the differences still shrink (Lemma 1). So errors do not grow. An error made with $u$ candidates left has a size of about $1/u$. Adding up the squares, the squared error with $S$ candidates left is about $\sum_{u > S} u^{-2} \approx 1/S$, and adding $1/S$ over all candidates gives $\ln T$. This is what happens with one decision-maker.
+
+## Known results and conventions {#sec-known}
+
+We use the conventions of `general_m.pdf`. The number $S$ runs down from $T$ to $1$, $\mathcal{F}_S$ is everything known just before the candidate at $S$ arrives, $E[Y; G]$ is the expected value of $Y$ on the event $G$, and $\lVert Y \rVert_r = (E|Y|^r)^{1/r}$. $C$ and $c$ are positive constants that depend only on $m$ and $\alpha$ and may change from line to line. As there,
+
+$$
+x_i = \rho_i - \alpha, \qquad s = \sum_i x_i, \qquad d_{ij} = x_i - x_j, \qquad |d|^2 = \sum_{i<j} d_{ij}^2, \qquad |x| = \sum_i |x_i|.
+$$ {#eq-sd}
+
+$H_i = 1$ if $i$ hires the current candidate and $H_i = 0$ otherwise. When a candidate has been processed, $\rho_i$ changes by $(\rho_i - H_i)/(S - 1)$.
+
+Three results of `general_m.pdf` do not depend on the policy, as long as $i$ makes an offer when $X^i > 1 - p_i$, where $p_i$ is known before the candidate arrives, and $p_i = 0$ if no positions are left.
+
+**Fact 1 (Lemma 1 there).** *Let $a_i$ be the probability, given $\mathcal{F}_S$, that the current candidate would accept an offer from $i$. Let $U_i$ be the number of positions that $i$ leaves empty, and $\Gamma_i \ge 0$ the benchmark term. Then*
+$$
+R(T) = \frac{1}{2}\, E \sum_{S=1}^{T} a_i\, (p_i - P^*)^2 + v\, E[U_i] - E[\Gamma_i].
+$$ {#eq-formula}
+
+**Fact 2 (Lemma 2 there).** *For all $p_1, \dots, p_m \in [0, 1]$,*
+$$
+E\Big[\sum_i H_i \,\Big|\, \mathcal{F}_S\Big] = 1 - \prod_j (1 - p_j), \qquad E[H_i - H_j \mid \mathcal{F}_S] = (p_i - p_j) A_{ij},
+$$ {#eq-hires}
+*where $A_{ij}$ is a polynomial in the other $m - 2$ probabilities. If all $p_k = P^*$, then $a_i = q$ and $A_{ij} = A^* := \frac{1 - v^{m-1}}{(m-1) P^*}$.*
+
+**Fact 3 (Lemma 6 there).** *The benchmark term satisfies*
+$$
+E[\Gamma_i] \le C + \frac{C}{T}\, E\bigg[ \Big( \sum_{S=1}^{T} |a_{i,S} - q| \Big)^2 \bigg].
+$$ {#eq-benchmark}
+
+## The sum has no drift, the differences shrink {#sec-drift}
+
+**Lemma 1 (Drift).** *There is a constant $\delta_0 > 0$ such that, as long as all $|x_i| \le \delta_0$,*
+$$
+\begin{aligned}
+E[s_{S-1} - s_S \mid \mathcal{F}_S] &= -\frac{\theta_S}{S - 1}, & 0 \le \theta_S &\le C |d_S|^2, \\
+E[d_{ij,S-1} - d_{ij,S} \mid \mathcal{F}_S] &= -\frac{\lambda_{ij}}{S - 1}\, d_{ij,S}, & \lambda_{ij} &= \lambda^* + O(|x|).
+\end{aligned}
+$$ {#eq-drift}
+*Moreover, $\lambda^* = \kappa A^* - 1 > 0$.*
+
+*Proof.* We take $\delta_0$ so small that all $\rho_i$ stay below $1/m$. By @eq-policy, $1 - p_j = (1 - m\rho_j)^{1/m}$.
+
+*Sum: sign.* By Fact 2, the expected change of $s$ is $-\theta_S/(S-1)$ with
+
+$$
+\theta_S = E\Big[\sum_i H_i \,\Big|\, \mathcal{F}_S\Big] - \sum_i \rho_i = \Big(1 - \sum_i \rho_i\Big) - \prod_j (1 - m\rho_j)^{1/m}.
+$$
+
+The first part is the arithmetic mean of the $m$ numbers $1 - m\rho_j$, and the second is their geometric mean. The arithmetic mean is at least as large, so $\theta_S \ge 0$.
+
+*Sum: size.* Let $g = 1 - \sum_i \rho_i$, and write $1 - m\rho_j = g + y_j$, so that $\sum_j y_j = 0$. Consider $\prod_j (g + y_j)^{1/m}$ as a function of $y_1, \dots, y_m$. At $y = 0$ it equals $g$, and its derivative with respect to each $y_j$ is $\frac{1}{m}$. The first-order terms add up to $\frac{1}{m} \sum_j y_j = 0$. The function is smooth, because $g$ is bounded away from $0$. So by Taylor's formula it differs from $g$ by at most $C \sum_j y_j^2$. Since $y_j = -m x_j + s$, this is at most $C|d|^2$.
+
+*Differences.* Let $\kappa_{ij}$ be the slope of the policy between $\rho_i$ and $\rho_j$, so that $p_i - p_j = \kappa_{ij}\, d_{ij}$. By Fact 2,
+
+$$
+(S - 1)\, E[d_{ij,S-1} - d_{ij,S} \mid \mathcal{F}_S] = d_{ij} - (p_i - p_j) A_{ij} = -(\kappa_{ij} A_{ij} - 1)\, d_{ij}.
+$$
+
+So $\lambda_{ij} = \kappa_{ij} A_{ij} - 1$. This is a smooth function of the $x_k$. When they are all $0$, it equals
+
+$$
+\kappa A^* - 1 = v^{-(m-1)} \cdot \frac{1 - v^{m-1}}{(m-1) P^*} - 1 = \frac{v^{-(m-1)} - 1}{(m-1) P^*} - 1 = \lambda^*.
+$$
+
+*Sign of $\lambda^*$.* Since $v^{-1} = \frac{1}{1 - P^*} > 1 + P^*$, Bernoulli's inequality gives
+
+$$
+v^{-(m-1)} > (1 + P^*)^{m-1} \ge 1 + (m - 1) P^*.
+$$
+
+Hence, $1 + \lambda^* > 1$. $\blacksquare$
+
+For $m = 2$ the computation is exact. The policy satisfies $p_i - p_i^2/2 = \rho_i$, so
+
+$$
+\begin{aligned}
+E[H_1 + H_2 \mid \mathcal{F}_S] &= p_1 + p_2 - p_1 p_2 \\
+&= \left(p_1 - \frac{p_1^2}{2}\right) + \left(p_2 - \frac{p_2^2}{2}\right) + \frac{(p_1 - p_2)^2}{2} \\
+&= \rho_1 + \rho_2 + \frac{(p_1 - p_2)^2}{2}.
+\end{aligned}
+$$
+
+In words, the average budget ratio is a martingale up to a second-order term. With one decision-maker, Arlotto and Gurvich (2019, Proposition 3) show that the budget ratio under Adaptive-Index is a martingale until it exceeds one. The recomputed policy keeps this property when there are several decision-makers. The policy of Theorems 1 and 3 does not.
+
+### Staying close {#sec-tau}
+
+Fix $\delta > 0$ so small that $|s| \le 2\delta$ and all $|d_{ij}| \le 2\delta$ imply that all $|x_i| \le \delta_0$ and that $\frac{1}{2}\lambda^* \le \lambda_{ij} \le 2\lambda^*$. This is possible because $m x_i = s + \sum_j d_{ij}$ and because $\lambda_{ij}$ is continuous. One step changes $s$ and each $d_{ij}$ by at most $m/(S-1)$. Fix a constant $S_0 \ge 3$ with $m/(S_0 - 1) \le \delta$ and $S_0 - 1 \ge 4\lambda^*$.
+
+Let $\tau$ be the first moment at which the errors become large: the largest $S \ge S_0$ with $|s_S| > \delta$ or some $|d_{ij,S}| > \delta$. If this never happens, let $\tau = S_0$. If $S > \tau$, then Lemma 1 applies, and whether $S > \tau$ is known before the candidate at $S$ arrives. From now on, all processes are stopped at $\tau$: for $S < \tau$ they keep the value that they had at $\tau$.
+
+## Large errors are rare {#sec-tail}
+
+**Lemma 2 (Large errors).** *For all $S \ge S_0$, $0 < y \le 1$ and $i \ne j$,*
+$$
+\mathbb{P}\left(\max_{u \ge S} |d_{ij,u}| > y\right) \le C e^{-c y^2 S}, \qquad \mathbb{P}\left(\max_{u \ge S} |s_u| > y\right) \le C e^{-c y^2 S},
+$$ {#eq-tail}
+*and $\mathbb{P}(\tau \ge S) \le C e^{-cS}$ for $S > S_0$.*
+
+*Proof.* The tool is Azuma's inequality: if a martingale starts at $0$ and its steps are bounded by constants $a_u$, its maximum exceeds $y$ with probability at most $2 \exp\left(-y^2 / (2 \sum a_u^2)\right)$.
+
+*Differences.* Fix $i \ne j$ and write $d$ for $d_{ij}$. For $u > \tau$, let $\beta_u = \lambda_{ij,u}/(u-1)$, and let $\xi_u$ be the step of $d$ from $u$ to $u-1$ minus its conditional mean. For $u \le \tau$, let $\beta_u = \xi_u = 0$. By Lemma 1, $d_{u-1} = (1 - \beta_u) d_u + \xi_u$ and $d_T = 0$. Applying this repeatedly,
+
+$$
+d_S = \sum_{u=S+1}^{T} w_u \xi_u, \qquad w_u = \prod_{S < u' < u} (1 - \beta_{u'}).
+$$
+
+By the choice of $S_0$, $0 \le \beta_u \le 1/2$. So $1 = w_{S+1} \ge w_{S+2} \ge \dots \ge w_T \ge 0$. Let $M_S = \sum_{u=S+1}^{T} \xi_u$, which is a martingale with steps at most $C/u$, and let $w_{T+1} = 0$. Exchanging the order of two sums, as in the proof of Lemma 4 in `general_m.pdf`,
+
+$$
+d_S = \sum_{u=S+1}^{T} \sum_{\ell=u}^{T} (w_\ell - w_{\ell+1})\, \xi_u = \sum_{\ell=S+1}^{T} (w_\ell - w_{\ell+1})\, (M_S - M_\ell).
+$$
+
+The weights are non-negative and add up to $1$. So $\max_{u \ge S} |d_u| \le 2 \max_{u \ge S} |M_u|$. The squared steps of $M$ up to $S$ add up to at most $C \sum_{u > S} u^{-2} \le C/S$, and Azuma's inequality gives the first bound.
+
+*Sum.* By Lemma 1, $s_S = M'_S - Q_S$, where $M'$ is a martingale with steps at most $C/u$ and
+
+$$
+0 \le Q_S = \sum_{u > \max(S, \tau)} \frac{\theta_u}{u - 1} \le C \sum_{u > S} \frac{|d_u|^2}{u}.
+$$
+
+Azuma's inequality bounds $M'$ as before. For $Q_S$, let $0 < h \le 1$ and suppose first that
+
+$$
+|d_{ij,u}| \le h \left(\frac{S}{u}\right)^{1/4} \qquad \text{for all } u \ge S \text{ and all } i \ne j.
+$$ {#eq-envelope}
+
+Then $Q_S \le C h^2 S^{1/2} \sum_{u > S} u^{-3/2} \le C_1 h^2$. It remains to show that @eq-envelope rarely fails. For $2^n S \le u < 2^{n+1} S$ it holds if $|d_{ij,u}| \le h\, 2^{-(n+1)/4}$. By the first bound with $2^n S$ in place of $S$, it fails for some $u \ge S$ with probability at most
+
+$$
+\sum_{n \ge 0} C \exp\left( -c\, h^2\, 2^{-(n+1)/2}\, 2^n S \right) \le \sum_{n \ge 0} C \exp\left( -c\, h^2 S\, 2^{n/2} \right) \le C e^{-c h^2 S}.
+$$
+
+(If $h^2 S$ is small, the last bound is at least $1$ for a large constant $C$, and there is nothing to prove.) Given $y \le 1$, choose $h$ with $C_1 h^2 = y/2$, taking $C_1 \ge 1$. Then $Q_S \le y/2$ except with probability $C e^{-cyS} \le C e^{-cy^2 S}$. Since $Q_u \le Q_S$ for $u \ge S$, this proves the second bound.
+
+*Leaving.* If $\tau \ge S > S_0$, then $|s_u| > \delta$ or some $|d_{ij,u}| > \delta$ for some $u \ge S$. The first two bounds with $y = \delta$ give the last claim. $\blacksquare$
+
+Integrating the bounds of Lemma 2, for every $r \ge 1$ and $S \ge S_0$,
+
+$$
+E\big[ |s_S|^r + |x_S|^r ;\, S > \tau \big] \le C_r S^{-r/2}, \qquad E[\tau^r] \le C_r.
+$$ {#eq-moments}
+
+## The exact size of the squared errors {#sec-second}
+
+**Lemma 3 (Squared errors).** *Let $\sigma^2 = m\alpha(1 - m\alpha)$. For all $S \ge S_0$ and $i \ne j$,*
+$$
+\begin{aligned}
+E[s_S^2 ;\, S > \tau] &= \frac{\sigma^2}{S} + O\left(S^{-3/2} + T^{-1}\right), \\
+E[d_{ij,S}^2 ;\, S > \tau] &= \frac{2\alpha}{(1 + 2\lambda^*) S} + O\left(S^{-3/2} + T^{-1}\right).
+\end{aligned}
+$$ {#eq-second}
+
+*Proof.* *Variance of one step.* Let $S > \tau$. At most one decision-maker hires the current candidate, so $H_i H_j = 0$ for $i \ne j$.
+
+- $\sum_i H_i$ is $0$ or $1$. By Fact 2 its mean is $1 - \prod_j (1 - p_j) = m\alpha + O(|x|)$. Hence, its variance is $\sigma^2 + O(|x|)$.
+- $(H_i - H_j)^2 = H_i + H_j$ has mean $2\alpha + O(|x|)$, and $H_i - H_j$ has mean $O(|x|)$. Hence, $H_i - H_j$ has variance $2\alpha + O(|x|)$.
+
+*Sum.* Let $W_S = E[s_S^2 ;\, S > \tau]$. By Lemma 1, the conditional mean of $s_{S-1}$ is $s_S - \theta_S/(S-1)$, and its conditional variance is $\mathrm{Var}\big(\sum_i H_i\big)/(S-1)^2$. Hence,
+
+$$
+W_{S-1} = W_S + \frac{\sigma^2}{S^2} + \varepsilon_S, \qquad |\varepsilon_S| \le C S^{-5/2}.
+$$ {#eq-W}
+
+By @eq-moments, each part of $\varepsilon_S$ is at most $C S^{-5/2}$: the product $E[|s|\, \theta ;\, S > \tau]/S \le C\, E[|x|^3 ;\, S > \tau]/S$, the error $E[|x| ;\, S > \tau]/S^2$ in the variance, and the probability $C e^{-cS}$ that $\tau \ge S - 1$, which is at most $C S^{-5/2}$ with a larger constant. Since $W_T = 0$,
+
+$$
+W_S = \sum_{u=S+1}^{T} \left( \frac{\sigma^2}{u^2} + \varepsilon_u \right) = \sigma^2 \left( \frac{1}{S} - \frac{1}{T} \right) + O(S^{-3/2}).
+$$
+
+*Differences.* Let $V_S = E[d_{ij,S}^2 ;\, S > \tau]$. By Lemma 1 with $\lambda_{ij} = \lambda^* + O(|x|)$,
+
+$$
+V_{S-1} = \left(1 - \frac{2\lambda^*}{S}\right) V_S + \frac{2\alpha}{S^2} + \varepsilon'_S, \qquad |\varepsilon'_S| \le C S^{-5/2}.
+$$
+
+The function $f_S = \frac{2\alpha}{(1 + 2\lambda^*) S}$ satisfies the same equation up to $O(S^{-3})$, because
+
+$$
+\frac{1}{S-1} - \frac{1}{S} + \frac{2\lambda^*}{S^2} = \frac{1 + 2\lambda^*}{S^2} + O(S^{-3}).
+$$
+
+At the start $V_T = 0$ and $f_T = O(1/T)$. The factors $1 - 2\lambda^*/S$ are in $[0, 1]$, so errors do not grow. Hence, $|V_S - f_S| \le \frac{C}{T} + C \sum_{u > S} u^{-5/2} \le C\left(T^{-1} + S^{-3/2}\right)$. $\blacksquare$
+
+## Proof of Theorem 2 {#sec-proof}
+
+*The benchmark term.* For $S > \tau$ we have $|a_i - q| \le C|x|$, because $a_i$ is a polynomial in the $p_k$ and equals $q$ when all $p_k = P^*$. Always $|a_i - q| \le 1$. By the triangle inequality and @eq-moments,
+
+$$
+\lVert \sum_{S=1}^{T} |a_{i,S} - q| \rVert_2 \le C \sum_{S=1}^{T} S^{-1/2} + \lVert \tau \rVert_2 \le C \sqrt{T}.
+$$
+
+So @eq-benchmark gives $E[\Gamma_i] \le C$.
+
+*Candidates with $S \le \tau$.* Each adds at most $1/2$ to the first term of @eq-formula. The empty positions satisfy $U_i \le k_i \le C\tau$, where $k_i$ is counted at $\tau$. By @eq-moments all this is $O(1)$.
+
+*Candidates with $S > \tau$.* By @eq-slope, $p_i - P^* = \kappa x_i + O(x_i^2)$, and $a_i = q + O(|x|)$. So
+
+$$
+\frac{1}{2}\, a_i (p_i - P^*)^2 = \frac{q \kappa^2}{2}\, x_i^2 + O(|x|^3),
+$$
+
+and the errors add up to at most $C \sum_S S^{-3/2} \le C$. Nothing changes if the decision-makers are renamed, so all $x_i^2$ have the same expected value, and so do all $d_{ij}^2$. Since $\sum_i x_i^2 = \frac{1}{m}\big(s^2 + |d|^2\big)$ and there are $m(m-1)/2$ pairs, Lemma 3 gives
+
+$$
+\begin{aligned}
+E[x_{i,S}^2 ;\, S > \tau]
+&= \frac{1}{m^2} \left( E[s_S^2 ;\, S > \tau] + \frac{m(m-1)}{2}\, E[d_{12,S}^2 ;\, S > \tau] \right) \\
+&= \frac{1}{m^2 S} \left( m\alpha(1 - m\alpha) + \frac{m(m-1)}{2} \cdot \frac{2\alpha}{1 + 2\lambda^*} \right) + O\left(S^{-3/2} + T^{-1}\right) \\
+&= \frac{\alpha}{m S} \left[ 1 - m\alpha + \frac{m-1}{1 + 2\lambda^*} \right] + O\left(S^{-3/2} + T^{-1}\right).
+\end{aligned}
+$$
+
+Multiplying by $q\kappa^2/2$ and adding up over $S$, where $\sum_S 1/S = \ln T + O(1)$, gives $R(T) = \bar c_m(\alpha) \ln T + O(1)$. $\blacksquare$
+
+## Abilities that are not uniform {#sec-density}
+
+Let abilities be i.i.d., non-negative and bounded, and let $w$ be the ability that a candidate exceeds with probability $P^*$. Suppose that abilities have a density $f$ that is positive and Lipschitz near $w$. Decision-maker $i$ now makes an offer when the candidate is in the best share $p_i$ of the distribution, with the same $p_i$ as before.
+
+**Corollary (Other distributions).** *Theorem 2 holds with $\bar c_m(\alpha)$ divided by $f(w)$. Theorems 1 and 3 hold with the constants in the first two cases divided by $f(w)$, and with the same threshold and the same exponent $\gamma$.*
+
+*Proof.* *Offers and hires.* They depend on abilities only through the offer probabilities. So everything about the budget ratios stays the same: Lemmas 1 to 3 here, and Lemmas 2 to 5 in `general_m.pdf`.
+
+*Cost of a wrong cutoff.* In the regret formula $v$ becomes $w$. For an offer probability $p$, let $t(p)$ be the cutoff, so that $t(P^*) = w$ and $t'(p) = -1/f(t(p))$. The cost of using $p_i$ is the integral of $|x - w| f(x)$ between $t(p_i)$ and $w$. Writing it as an integral over the share $r$ of candidates above the cutoff,
+
+$$
+\begin{aligned}
+\left| \int_{P^*}^{p_i} \big( w - t(r) \big) \, dr \right|
+&= \left| \int_{P^*}^{p_i} \left( \frac{r - P^*}{f(w)} + O\big(|r - P^*|^2\big) \right) dr \right| \\
+&= \frac{(p_i - P^*)^2}{2 f(w)} + O\big(|p_i - P^*|^3\big).
+\end{aligned}
+$$
+
+For uniform abilities this was $(p_i - P^*)^2/2$. The cost of one candidate is still bounded.
+
+*Benchmark term.* Let $w^*$ be the $K$-th largest available ability, or $0$ if there are fewer than $K$. As before, $\Gamma_i \le |K - N(w)| \cdot |w - w^*|$. The Dvoretzky–Kiefer–Wolfowitz inequality holds for every distribution, so the proof of Lemma 6 in `general_m.pdf` bounds $|F(w) - F(w^*)|$, where $F$ is the distribution function. It remains to bound $|w - w^*|$ by a constant times this. If $w^*$ is close to $w$, this holds because the density is at least a positive constant there. If $w^*$ is not close to $w$, then $|F(w) - F(w^*)|$ is at least a positive constant, while $|w - w^*|$ is bounded.
+
+*Lower bound for $b > 1/2$.* It uses only paths that have stayed close, where the cost of one candidate is at least a positive constant times $(p_i - P^*)^2$. $\blacksquare$
