@@ -1,6 +1,6 @@
 ---
 title: "Regret in the Multi-Secretary Problem with Multiple Decision-Makers"
-subtitle: "Preliminary Work on the Adaptive-Index Policy"
+subtitle: "Preliminary Work"
 author: "Luca Gragnoli"
 date: 2026-12-28
 date-format: "MMMM D, YYYY"
@@ -129,17 +129,17 @@ The three cases are $b < 1/2$, $b = 1/2$ and $b > 1/2$: the order of regret chan
 
 In words, when both decision-makers use the Adaptive-Index policy, the regret grows logarithmically in $T$ if each budget covers less than $4/9$ of the candidates, and faster than logarithmically otherwise. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf>.]
 
-@fig-regret1 and @fig-regret2 illustrate Theorem 1. In @fig-regret1, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per decision-maker grows logarithmically. Note that the horizontal axis is on a log scale, and therefore logarithmic growth appears as a straight line. In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
+@fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per decision-maker grows logarithmically. Note that the horizontal axis is on a log scale, and therefore logarithmic growth appears as a straight line. In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
-![Regret per decision-maker when both use Adaptive-Index. Dots are simulations with 95% intervals, crosses are exact calculations. In panel a, the theorem fixes the slope of the line and only its height is fitted. In panel b, the leading term is fixed and two lower-order terms are fitted. In panel c, only the power of $T$ is fixed.](figures/two_growth.png){#fig-growth}
+![Regret per decision-maker when both use Adaptive-Index. Dots are simulations with 95% intervals, crosses are exact calculations.](figures/two_growth.png){#fig-growth}
 
-@fig-regret2 illustrates the same idea with $\alpha$ on the horizontal axis. Here, the growth rate of regret accelerates as $\alpha$ increases and as the number of candidates increases. 
+@fig-threshold illustrates the same idea with $\alpha$ on the horizontal axis. Here, the growth rate of regret accelerates as $\alpha$ increases and as the number of candidates increases. 
 
 ![Regret and the share of candidates that the two budgets cover. a: simulations with 95% intervals. b: power of $T$ in Theorem 1.](figures/two_threshold.png){#fig-threshold}
 
-Theorem 2 shows that not all policies have a threshold-dependent rule in the multi-agent setting.
+Theorem 2 shows that not all policies have a threshold-dependent rule in the multi-agent setting. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputed_policy.pdf>.]
 
-Theorem 3 generalizes Theorem 1 to $m$ cases.
+Theorem 3 generalizes Theorem 1 to $m$ cases. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m.pdf>.]
 
 ## References {.unnumbered}
 
