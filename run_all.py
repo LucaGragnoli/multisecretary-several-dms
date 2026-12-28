@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from repro import (best_response, common, deviation, figures, independent, policies_levels, policies_uniform,
-                   two_decision_makers)
+                   two_decision_makers, recomputed_policy)
 
 # columns that identify a row, and columns that are compared
 TABLES = {
@@ -31,6 +31,11 @@ TABLES = {
     "two_threshold": (("covered", "T"), ("regret", "se")),
     "two_spread": (("budget", "T", "left"), ("sum", "difference", "close")),
     "two_policies": (("P", "policy", "T"), ("regret", "se")),
+    "recomputed_growth": (("policy", "budget", "T"), ("regret", "se", "direct")),
+    "recomputed_exact": (("policy", "budget", "T"), ("cost", "extra")),
+    "recomputed_threshold": (("policy", "covered", "T"), ("regret", "se")),
+    "recomputed_switch": (("budget", "T", "rival"), ("gain_from_recomputing", "se")),
+    "recomputed_three": (("policy", "covered", "T"), ("regret", "se")),
 }
 
 
@@ -94,7 +99,7 @@ def main():
     if not args.compare:
         common.compile_all()
         for step in (policies_levels, policies_uniform, best_response, deviation, independent, figures,
-                     two_decision_makers):
+                     two_decision_makers, recomputed_policy):
             start = time.time()
             step.main(args.quick)
             print(f"{step.__name__.split('.')[-1]}: {time.time() - start:.0f} s", flush=True)
