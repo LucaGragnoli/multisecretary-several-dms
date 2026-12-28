@@ -123,7 +123,7 @@
   doc
 }
 
-// ---- Title block, and page header from page 2 on ----
+// ---- Title block ----
 #let quarto-article = article
 #let article(
   title: none,
@@ -138,14 +138,6 @@
 ) = {
   let names = if authors == none { () } else { authors.map(a => a.name) }
   set document(title: title, keywords: keywords)
-  set page(header: context if counter(page).get().first() > 1 {
-    set text(size: 0.8em, fill: muted)
-    title
-    h(1fr)
-    names.join(", ")
-    v(-0.5em)
-    line(length: 100%, stroke: 0.4pt + muted)
-  })
   quarto-article(..rest)[
     #align(center)[
       #set par(justify: false)

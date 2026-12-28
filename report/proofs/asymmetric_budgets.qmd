@@ -1,0 +1,338 @@
+---
+title: "Multi-Secretary Problem with Two Decision-Makers: Proof of Theorem 4"
+author: "Luca Gragnoli"
+date: 2026-12-28
+date-format: "MMMM D, YYYY"
+format:
+  typst:
+    number-sections: true
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 1in
+    fontsize: 11pt
+    mainfont: "Libertinus Serif"
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #set block(spacing: 0.75em)
+        #show heading: set block(above: 1.1em, below: 0.65em)
+        #show math.equation.where(block: true): set block(above: 0.8em, below: 0.8em)
+---
+
+This document proves Theorem 4 and Corollary 1 of the report. The model, the definition of regret and the notation are those of the report and of `two_decision_makers.pdf`, except that the two budgets can differ. The proof follows that of Theorem 1, and it refers to `two_decision_makers.pdf` and `general_m.pdf` for the steps that do not change.
+
+## Setup {#sec-setup}
+
+Decision-maker $i$ fills $K_i = \alpha_i T$ positions, with $\alpha_1, \alpha_2 > 0$, $\alpha_1 + \alpha_2 < 1$, and $\alpha_1 T$ and $\alpha_2 T$ integers. When we speak of decision-maker $i$, her rival is $j$. Let
+
+$$
+\beta = \alpha_1 + \alpha_2, \qquad \Delta = \alpha_1 - \alpha_2.
+$$ {#eq-total}
+
+The long-run offer probabilities $P_1$ and $P_2$ solve
+
+$$
+P_1 \left(1 - \frac{P_2}{2}\right) = \alpha_1, \qquad P_2 \left(1 - \frac{P_1}{2}\right) = \alpha_2.
+$$ {#eq-budget}
+
+Taking the difference and the sum of the two equations,
+
+$$
+P_1 - P_2 = \Delta, \qquad (1 - P_1)(1 - P_2) = 1 - \beta.
+$$ {#eq-sumdiff}
+
+Solving these and keeping the roots below 1,
+
+$$
+P_i = 1 + \frac{\alpha_i - \alpha_j}{2} - \frac{1}{2} \sqrt{4(1 - \beta) + \Delta^2}.
+$$ {#eq-P}
+
+An offer from $i$ is accepted with probability $q_i = 1 - P_j/2$, so $\alpha_i = q_i P_i$. Let $v_i = 1 - P_i$ and
+
+$$
+b_1 = \frac{P_1}{2 - P_1}, \qquad b_2 = \frac{P_2}{2 - P_2}, \qquad b = \sqrt{b_1 b_2}.
+$$ {#eq-b}
+
+Here $b_i$ is the share of the rival's extra hires that is taken from $i$.
+
+With $S$ candidates and $k_i$ positions left, decision-maker $i$ has the budget ratio $\rho_i = k_i/S$ and makes an offer when $X^i > 1 - p_i$, where
+
+$$
+p_i = \min\left(\frac{\rho_i}{q_i},\, 1\right).
+$$ {#eq-policy}
+
+## Results {#sec-results}
+
+**Theorem 4 (Adaptive-Index with different budgets).** *Suppose that both decision-makers use the policy in @eq-policy. All constants below depend on $\alpha_1$ and $\alpha_2$. If $b < 1/2$, then $R_i(T) = c_i \ln T + O(1)$ for $i = 1, 2$, where*
+$$c_i = \frac{(1 - 2b^2)\, \alpha_i (1 - \alpha_i) + 2 b_i^2\, \alpha_j (1 - \alpha_j) - 2 b_i\, \alpha_1 \alpha_2}{2 q_i (1 - 4b^2)}.$$
+*If $b = 1/2$, then*
+$$R_i(T) = \frac{\alpha_i (1 - \alpha_i) + 4 b_i^2\, \alpha_j (1 - \alpha_j) - 4 b_i\, \alpha_1 \alpha_2}{16\, q_i}\, (\ln T)^2 + O(\ln T \, \ln \ln T).$$
+*Furthermore, if $b > 1/2$, then there are constants $0 < C_1 \le C_2$ such that, for $i = 1, 2$,*
+$$C_1 \, T^{\gamma} \le R_i(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}{2b} \in \left(0, \frac{1}{2}\right).$$
+
+**Corollary 1.** *Regret grows faster than $\ln T$ if and only if*
+$$
+25\, \Delta^2 \le (9\beta - 8)(\beta + 8).
+$$ {#eq-curve}
+*This requires $\beta \ge 8/9$. For a fixed total $\beta$, $b$ falls as the budgets become more different. If the smaller budget covers at most $1/5$ of the candidates, regret is of order $\ln T$, whatever the other budget is.*
+
+## Proof of Corollary 1 {#sec-corollary}
+
+Let $\Sigma = P_1 + P_2$. By @eq-sumdiff, $P_1 P_2 = \Sigma - \beta$, so $(2 - P_1)(2 - P_2) = 4 - \Sigma - \beta$ and
+
+$$
+b^2 = \frac{\Sigma - \beta}{4 - \Sigma - \beta}, \qquad (2 - \Sigma)^2 = 4(1 - \beta) + \Delta^2.
+$$ {#eq-bsigma}
+
+The second equation is @eq-P. For fixed $\beta$, a larger $\Delta^2$ gives a smaller $\Sigma$, and then a smaller $b$. The threshold is
+
+$$
+\begin{aligned}
+b = \frac{1}{2}
+&\iff 4(\Sigma - \beta) = 4 - \Sigma - \beta \\
+&\iff 2 - \Sigma = \frac{3(2 - \beta)}{5} \\
+&\iff \frac{9(2 - \beta)^2}{25} = 4(1 - \beta) + \Delta^2 \\
+&\iff 25\, \Delta^2 = 9\beta^2 + 64\beta - 64 = (9\beta - 8)(\beta + 8).
+\end{aligned}
+$$
+
+Since $b$ falls as $\Delta^2$ grows, $b \ge 1/2$ means that the left side is at most the right side. The left side is never negative, so $9\beta - 8 \ge 0$.
+
+For the last claim, let $\alpha_2 \le 1/5$ be the smaller budget. Since $P_1 < 1$, @eq-budget gives $P_2 < 2\alpha_2 \le 2/5$. Hence $b_1 < 1$ and $b_2 < \frac{2/5}{8/5} = \frac{1}{4}$, so $b^2 < 1/4$. The number $1/5$ cannot be raised: if $\alpha_2 > 1/5$ and $\beta \to 1$, then $P_1 \to 1$ and $P_2 \to 2\alpha_2 > 2/5$, so $b^2$ approaches a number above $1/4$. $\blacksquare$
+
+## Coordinates that separate the two directions {#sec-coord}
+
+We now prove Theorem 4. The conventions are those of `two_decision_makers.pdf`: $S$ is the number of candidates left, $\mathcal{F}_S$ is what is known just before the candidate at $S$ arrives, $E[Y; G]$ is the expected value of $Y$ on the event $G$, $\lVert Y \rVert_r = (E|Y|^r)^{1/r}$, and $C, c$ are positive constants that depend only on $\alpha_1$ and $\alpha_2$ and may change from line to line. Let
+
+$$
+x_i = \rho_i - \alpha_i, \qquad |x| = |x_1| + |x_2|, \qquad \kappa = \frac{1}{2 q_1 q_2}.
+$$
+
+**Lemma 1 (Drift).** *As long as $\rho_1 \le q_1$ and $\rho_2 \le q_2$,*
+$$
+\begin{aligned}
+E[x_{1,S-1} - x_{1,S} \mid \mathcal{F}_S] &= \frac{x_2 (b_1 + \kappa x_1)}{S - 1}, \\
+E[x_{2,S-1} - x_{2,S} \mid \mathcal{F}_S] &= \frac{x_1 (b_2 + \kappa x_2)}{S - 1}.
+\end{aligned}
+$$ {#eq-drift}
+
+*Proof.* Let $H_i = 1$ if $i$ hires the current candidate, and $0$ otherwise. As in the report, $\rho_i$ changes by $(\rho_i - H_i)/(S - 1)$, and $E[H_1 \mid \mathcal{F}_S] = p_1(1 - p_2/2)$ with $p_i = \rho_i/q_i$. Hence,
+
+$$
+\begin{aligned}
+\rho_1 - E[H_1 \mid \mathcal{F}_S]
+&= \rho_1 \left(1 - \frac{1}{q_1} + \frac{\rho_2}{2 q_1 q_2}\right) \\
+&= (\alpha_1 + x_1) \left(1 - \frac{1}{q_1} + \frac{\alpha_2}{2 q_1 q_2} + \kappa x_2\right) \\
+&= (\alpha_1 + x_1)\, \kappa x_2.
+\end{aligned}
+$$
+
+In the last step we used $\alpha_2/q_2 = P_2$ and $1 - P_2/2 = q_1$, so that $\frac{1}{q_1}\left(1 - \frac{P_2}{2}\right) = 1$. Finally, $\alpha_1 \kappa = \frac{P_1}{2 q_2} = \frac{P_1}{2 - P_1} = b_1$. The other equation is the same with the names exchanged. $\blacksquare$
+
+With equal budgets, the sum and the difference of $x_1$ and $x_2$ separate the unstable direction from the stable one. Here they do not. The next step finds coordinates that do.
+
+**Lemma 2 (Coordinates).** *Near $0$, there are smooth functions $z$ and $y$ of $(x_1, x_2)$ and a smooth positive function $\omega$ with $\omega = b$ at $0$, such that*
+$$
+z = \frac{x_1}{\sqrt{b_1}} + \frac{x_2}{\sqrt{b_2}} + O(|x|^2), \qquad y = \frac{x_1}{\sqrt{b_1}} - \frac{x_2}{\sqrt{b_2}} + O(|x|^2),
+$$ {#eq-zy}
+*and, as long as Lemma 1 applies,*
+$$
+E[z_{S-1} - z_S \mid \mathcal{F}_S] = \frac{\omega z_S}{S - 1} + O(S^{-2}), \qquad E[y_{S-1} - y_S \mid \mathcal{F}_S] = -\frac{\omega y_S}{S - 1} + O(S^{-2}).
+$$ {#eq-zydrift}
+
+*Proof.* For $i = 1, 2$ let
+
+$$
+F_i(x) = \int_0^x \frac{u}{b_i + \kappa u}\, du, \qquad \zeta_i(x) = \mathrm{sign}(x) \sqrt{2 F_i(x)}.
+$$
+
+Near $0$ we can write $F_i(x) = x^2 g_i(x)$ with $g_i$ smooth and $g_i(0) = \frac{1}{2 b_i}$. So $\zeta_i(x) = x \sqrt{2 g_i(x)}$ is smooth, and $\zeta_i(x) = x/\sqrt{b_i} + O(x^2)$. Taking the derivative of $\zeta_i^2 = 2 F_i$,
+
+$$
+\zeta_i(x)\, \zeta_i'(x) = F_i'(x) = \frac{x}{b_i + \kappa x}.
+$$ {#eq-zeta}
+
+Let $z = \zeta_1(x_1) + \zeta_2(x_2)$ and $y = \zeta_1(x_1) - \zeta_2(x_2)$. A step of $x_i$ is at most $C/S$, so by Taylor's formula the expected step of $\zeta_1(x_1)$ is, up to $O(S^{-2})$, $\frac{1}{S-1}$ times
+
+$$
+\zeta_1'(x_1) \cdot x_2 (b_1 + \kappa x_1) = \frac{x_1 x_2}{\zeta_1(x_1)} = \omega\, \zeta_2(x_2), \qquad \omega = \frac{x_1}{\zeta_1(x_1)} \cdot \frac{x_2}{\zeta_2(x_2)}.
+$$
+
+The function $\omega$ is smooth and positive, because $x/\zeta_i(x)$ is, and at $0$ it equals $\sqrt{b_1} \sqrt{b_2} = b$. In the same way, the expected step of $\zeta_2(x_2)$ is $\omega\, \zeta_1(x_1)/(S - 1)$. Adding and subtracting the two gives @eq-zydrift. $\blacksquare$
+
+In words, $z$ is pushed away from $0$ and $y$ is pulled back to $0$, both at the rate $\omega \approx b$. This is why $b = \sqrt{b_1 b_2}$ decides the order of regret.
+
+**Straightening $z$.** The rate $\omega$ depends on the position. Let $\omega_0(z)$ be its value at the point with coordinates $(z, 0)$, and let
+
+$$
+Z = \varphi(z) = z \exp\left( \int_0^z \frac{b - \omega_0(u)}{u\, \omega_0(u)} \, du \right), \qquad \text{so that} \qquad \varphi'(z)\, \omega_0(z)\, z = b\, \varphi(z).
+$$
+
+As in `general_m.pdf`, $\varphi$ is smooth with $\varphi(0) = 0$ and $\varphi'(0) = 1$. Since $\omega/\omega_0(z) = 1 + O(|y|)$, @eq-zydrift gives
+
+$$
+E[Z_{S-1} \mid \mathcal{F}_S] = \left(1 + \frac{b (1 + \eta_S)}{S - 1}\right) Z_S + O(S^{-2}), \qquad |\eta_S| \le C |y_S|.
+$$ {#eq-Z}
+
+**Staying close.** Fix a small $\delta > 0$ such that, whenever $|x_1|, |x_2| \le 2\delta$, Lemma 1 applies, all functions above are smooth, $\frac{b}{2} \le \omega \le 2b$, $|\eta| \le \frac{1}{2}$, and $c|x| \le |Z| + |y| \le C|x|$. This is possible because $q_i - \alpha_i = q_i v_i > 0$. Let
+
+$$
+Q_S = \sum_{u=S}^{T} \frac{|y_u|}{u}.
+$$ {#eq-Q}
+
+Fix a constant $S_0$ such that one step changes each $x_i$ by at most $\delta$ for $S \ge S_0$, and $S_0 - 1 \ge 4b$. Let $\tau$ be the largest $S \ge S_0$ with $|x_1| > \delta$, $|x_2| > \delta$ or $Q_S > 1$, and $\tau = S_0$ if there is none. Whether $S > \tau$ is known before the candidate at $S$ arrives. All processes are stopped at $\tau$. Note that $Q_\tau \le 2$ if $\delta$ is small.
+
+## How large the errors get {#sec-moments}
+
+Let $\mu_S$ and $J_S = \sum_{u > S} u^{2b-2}$ be as in `two_decision_makers.pdf`: $\mu_S$ is $1/S$ if $b < 1/2$, $(1 + \ln(T/S))/S$ if $b = 1/2$, and $T^{2b-1}/S^{2b}$ if $b > 1/2$. In all cases $\mu_S \ge 1/S$, $\mu_{2S} \le \mu_S/2$ and $J_S \le C S^{2b} \mu_S$.
+
+**Lemma 3 (Size of the errors).** *For all $S \ge S_0$ and $0 < t \le 1$,*
+$$
+\mathbb{P}\left( \max_{u \ge S} \lvert y_u \rvert > t \right) \le C e^{-c t^2 S}, \qquad \mathbb{P}(Q_S > 1) \le C e^{-cS},
+$$ {#eq-ytail}
+*and for every $r \ge 1$*
+$$
+\lVert \max_{S \le u < 2S} \lvert Z_u \rvert \rVert_r \le C \mu_S^{1/2}, \qquad \mathbb{P}(\tau \ge S) \le C \mu_S^{r/2} \text{ for } S > S_0.
+$$ {#eq-Zsize}
+
+*Proof.* *The stable direction.* For $u > \tau$ let $r_u = \omega_u/(u - 1) \in [0, \frac{1}{2}]$, let $\xi_u$ be the step of $y$ from $u$ to $u - 1$ minus its conditional mean, and let $e_u = O(u^{-2})$ be the error in @eq-zydrift. For $u \le \tau$ let all three be $0$. Then $y_{u-1} = (1 - r_u)\, y_u + \xi_u + e_u$ and $y_T = 0$, so
+
+$$
+y_S = \sum_{u=S+1}^{T} w_u (\xi_u + e_u), \qquad w_u = \prod_{S < u' < u} (1 - r_{u'}), \qquad 1 = w_{S+1} \ge \dots \ge w_T \ge 0.
+$$
+
+The errors $e_u$ add at most $C \sum_{u > S} u^{-2} \le C/S$. As in Lemma 3 of `two_decision_makers.pdf`, the sum of the $w_u \xi_u$ is an average of differences of the martingale $M_S = \sum_{u > S} \xi_u$, so it is at most $2 \max_{u \ge S} |M_u|$. The steps of $M$ are at most $C/u$, and Azuma's inequality gives the first bound. (If $t \le 2C/S$, then $t^2 S$ is bounded and there is nothing to prove.)
+
+*The sum $Q_S$.* If $|y_u| \le h (S/u)^{1/4}$ for all $u \ge S$, then $Q_S \le h S^{1/4} \sum_{u \ge S} u^{-5/4} \le C h$, which is at most $1$ for a suitable constant $h$. By the first bound on the blocks $2^n S \le u < 2^{n+1} S$, this fails with probability at most
+
+$$
+\sum_{n \ge 0} C \exp\left(-c\, h^2\, 2^{-(n+1)/2}\, 2^n S\right) \le C e^{-cS}.
+$$
+
+*The unstable direction.* For $S \ge \tau$ let $B_S = \prod_{u=S+1}^{T} \left(1 + \frac{b(1 + \eta_u)}{u - 1}\right)$. Since $\sum_{u > S} |\eta_u|/(u-1) \le C Q_\tau \le C$ for $S \ge \tau$, the random factor changes the product only by a bounded factor:
+
+$$
+c \left(\frac{T}{S}\right)^b \le B_S \le C \left(\frac{T}{S}\right)^b.
+$$
+
+Dividing @eq-Z by $B_{S-1}$ gives $Z_S / B_S = N_S + E_S$. The number $B_{u-1}$ is known before the candidate at $u$ arrives, so $N$ is a martingale. Its steps are at most $C (u/T)^b/u$, and $|E_S| \le C \sum_{u > S} \left(\frac{u}{T}\right)^b u^{-2} \le C T^{-b} S^{b-1}$. From here the proof is that of Lemma 3 in `two_decision_makers.pdf`: Azuma's inequality gives $\lVert \max_{u \ge S} |N_u| \rVert_r \le C T^{-b} J_S^{1/2} \le C T^{-b} S^b \mu_S^{1/2}$, and multiplying by $B_u \le C(T/S)^b$ gives the bound on $Z$ for $S \le u < 2S$. For $u < \tau$ the processes keep their values at $\tau$, and $B_\tau \le C (T/S)^b$ still holds.
+
+*Leaving.* Suppose that $S \le \tau < 2S$ with $S > S_0$. Then $Q_S > 1$, or $|x_i| > \delta$ at $\tau$ and so $|Z_\tau| + |y_\tau| \ge c\delta$. By the bounds above and Markov's inequality, this has probability at most $C \mu_S^{r/2}$. Adding up over $S, 2S, 4S, \dots$ gives the last claim. $\blacksquare$
+
+As a consequence, for every $r \ge 1$ and $S \ge S_0$,
+
+$$
+E[|x_S|^r ;\, S > \tau] \le C \mu_S^{r/2}, \qquad E[|y_S|^r ;\, S > \tau] \le C S^{-r/2}.
+$$ {#eq-x}
+
+## The exact size of the squared errors {#sec-second}
+
+Let
+
+$$
+\sigma_\pm^2 = \frac{\alpha_1 (1 - \alpha_1)}{b_1} + \frac{\alpha_2 (1 - \alpha_2)}{b_2} \mp \frac{2 \alpha_1 \alpha_2}{b}, \qquad \chi = \frac{\alpha_1 (1 - \alpha_1)}{b_1} - \frac{\alpha_2 (1 - \alpha_2)}{b_2}.
+$$ {#eq-sigma}
+
+**Lemma 4 (Squared errors).** *For all $S \ge S_0$ with $\mu_S \le 1$,*
+$$
+E[Z_S^2 ;\, S > \tau] = \sigma_+^2\, S^{-2b} J_S + O(\mu_S^{3/2}).
+$$ {#eq-Z2}
+*If $b \le 1/2$, then $E[Z_S y_S ;\, S > \tau] = \chi/S + O(\mu_S^{3/2} + T^{-1})$. If $b < 1/2$, then*
+$$
+E[y_S^2 ;\, S > \tau] = \frac{\sigma_-^2}{(1 + 2b) S} + O(S^{-3/2} + T^{-1}).
+$$
+
+*Proof.* *Variance of one step.* At most one of the two hires the current candidate, so $H_1 H_2 = 0$. Given $\mathcal{F}_S$ with $S > \tau$, $H_i$ has variance $\alpha_i(1 - \alpha_i) + O(|x|)$, and the covariance of $H_1$ and $H_2$ is $-\alpha_1 \alpha_2 + O(|x|)$. Up to $O(S^{-2})$, the random part of a step of $Z$ is $\frac{-1}{S-1}$ times that of $\frac{H_1}{\sqrt{b_1}} + \frac{H_2}{\sqrt{b_2}}$, with coefficients that are exact up to $O(|x|)$. For $y$ it is the same with a minus sign between the two terms. Since $\sqrt{b_1 b_2} = b$, the conditional variances of $Z$ and $y$ and their covariance are $\sigma_+^2/S^2$, $\sigma_-^2/S^2$ and $\chi/S^2$, up to $O(|x|/S^2 + S^{-3})$.
+
+The number $\sigma_+^2$ is positive. Indeed, $\frac{\alpha_1(1 - \alpha_1)}{b_1} + \frac{\alpha_2(1 - \alpha_2)}{b_2} \ge \frac{2}{b} \sqrt{\alpha_1 \alpha_2 (1 - \alpha_1)(1 - \alpha_2)}$, and this is larger than $\frac{2 \alpha_1 \alpha_2}{b}$ because $(1 - \alpha_1)(1 - \alpha_2) - \alpha_1 \alpha_2 = 1 - \beta > 0$.
+
+*Unstable direction.* Let $W_S = E[Z_S^2 ;\, S > \tau]$. By @eq-Z, as in Lemma 4 of `two_decision_makers.pdf`,
+
+$$
+W_{S-1} = \left(1 + \frac{b}{S-1}\right)^2 W_S + \frac{\sigma_+^2}{S^2} + \varepsilon_S, \qquad |\varepsilon_S| \le C\, \frac{\mu_S^{1/2}}{S^2} + C\, \mathbb{P}(\tau = S-1) + C\, \frac{\mu_S}{S^{3/2}}.
+$$
+
+The first two parts of $\varepsilon_S$ are those treated there, and they add $O(\mu_S^{3/2})$ to $W_S$. The third one is new. It comes from $\eta_S$ in @eq-Z, because $E[Z_S^2 |y_S| ;\, S > \tau]/S \le C \mu_S S^{-1/2}/S$. It adds at most
+
+$$
+C S^{-2b} \sum_{u > S} u^{2b}\, \mu_u\, u^{-3/2} \le C \mu_S S^{-1/2} \le C \mu_S^{3/2}.
+$$
+
+To see this, insert $\mu_u$. The sum is $\sum_{u>S} u^{2b - 5/2}$ if $b < 1/2$, at most $(1 + \ln(T/S)) \sum_{u>S} u^{-3/2}$ if $b = 1/2$, and $T^{2b-1} \sum_{u>S} u^{-3/2}$ if $b > 1/2$.
+
+*Product, $b \le 1/2$.* In $E[Z_{S-1} y_{S-1}]$ the rates $+b$ and $-b$ cancel. What remains is
+
+$$
+\begin{aligned}
+E[Z_{S-1} y_{S-1} ;\, S - 1 > \tau] &= E[Z_S y_S ;\, S > \tau] + \frac{\chi}{S^2} + \varepsilon'_S, \\
+|\varepsilon'_S| &\le C\, \frac{\mu_S}{S^{3/2}} + C\, \frac{\mu_S^{1/2}}{S^2} + C\, \mathbb{P}(\tau = S - 1),
+\end{aligned}
+$$
+
+where the first error is $E[|Z_S|\, |y_S|\, |x_S| ;\, S > \tau]/S$. The process starts at $0$, so the product is $\chi \sum_{u > S} u^{-2}$ plus the sum of the errors. That sum is at most $C \mu_S^{3/2}$, because $\mu_u \le \mu_S$ for $u > S$ and $\sum_{u>S} u^{-3/2} \le C S^{-1/2}$.
+
+*Stable direction, $b < 1/2$.* Here $\mu_S = 1/S$ and the rate is $\omega = b + O(|x|)$, so
+
+$$
+E[y_{S-1}^2 ;\, S - 1 > \tau] = \left(1 - \frac{b}{S-1}\right)^2 E[y_S^2 ;\, S > \tau] + \frac{\sigma_-^2}{S^2} + O(S^{-5/2}) + O\big(\mathbb{P}(\tau = S-1)\big).
+$$
+
+The error $O(S^{-5/2})$ contains $E[y_S^2 |x_S| ;\, S > \tau]/S$. An error made at $u$ has shrunk by a factor of about $(S/u)^{2b}$ when $S$ candidates are left, and $\sigma_-^2 S^{2b} \sum_{u > S} u^{-2b-2} = \frac{\sigma_-^2}{(1 + 2b) S} + O(S^{-2} + T^{-1})$. $\blacksquare$
+
+## Proof of Theorem 4 {#sec-proof}
+
+*Regret formula.* Lemma 1 of `two_decision_makers.pdf` treats one decision-maker at a time and uses only that $v = 1 - P^*$. With $P_i$, $v_i$ and $K_i$ in place of $P^*$, $v$ and $K$ it says
+
+$$
+R_i(T) = \frac{1}{2}\, E \sum_{S=1}^{T} \left(1 - \frac{p_j}{2}\right) (p_i - P_i)^2 + v_i\, E[U_i] - E[\Gamma_i], \qquad \Gamma_i \ge 0,
+$$ {#eq-formula}
+
+where $U_i$ is the number of positions left empty. Lemma 6 of `general_m.pdf` also treats one decision-maker at a time and uses only $\alpha = q P^*$. It gives
+
+$$
+E[\Gamma_i] \le C + \frac{C}{T}\, E\bigg[ \Big( \sum_{S=1}^{T} \frac{|p_j - P_j|}{2} \Big)^2 \bigg] \le C.
+$$
+
+The last step uses @eq-x and Lemma 3 and is the computation at the end of that proof.
+
+*Cost of one candidate.* Let $S > \tau$. Then $p_i - P_i = x_i/q_i$, and the term of this candidate in @eq-formula is $\frac{x_i^2}{2 q_i} + O(|x|^3)$. By @eq-zy and $Z = z + O(z^2)$,
+
+$$
+x_1 = \frac{\sqrt{b_1}}{2} (Z + y) + O(|x|^2), \qquad x_2 = \frac{\sqrt{b_2}}{2} (Z - y) + O(|x|^2).
+$$
+
+Hence,
+
+$$
+\frac{x_i^2}{2 q_i} = \frac{b_i}{8 q_i} \left( Z^2 \pm 2 Z y + y^2 \right) + O(|x|^3),
+$$ {#eq-cost}
+
+with $+$ for $i = 1$ and $-$ for $i = 2$. The candidates with $S \le \tau$ and the empty positions add $O(E[\tau])$, as before.
+
+*Case $b < 1/2$.* The errors add up to $O(1)$. By Lemma 4 and $\sum_S S^{-2b} J_S = \frac{\ln T}{1 - 2b} + O(1)$,
+
+$$
+R_1(T) = \frac{b_1}{8 q_1} \left[ \frac{\sigma_+^2}{1 - 2b} + 2\chi + \frac{\sigma_-^2}{1 + 2b} \right] \ln T + O(1).
+$$
+
+Let $V_i = \alpha_i(1 - \alpha_i)/b_i$. The bracket is
+
+$$
+\begin{aligned}
+\frac{2(V_1 + V_2) - 8 \alpha_1 \alpha_2}{1 - 4b^2} + 2(V_1 - V_2)
+= \frac{4 (1 - 2b^2) V_1 + 8 b^2 V_2 - 8 \alpha_1 \alpha_2}{1 - 4 b^2}.
+\end{aligned}
+$$
+
+Multiplying by $b_1/(8 q_1)$ and using $b_1 V_1 = \alpha_1(1 - \alpha_1)$ and $b_1 b^2 V_2 = b_1^2\, \alpha_2 (1 - \alpha_2)$ gives $c_1$. For $i = 2$ the names are exchanged.
+
+*Case $b = 1/2$.* Let $L = 1 + \ln T$. The candidates with $S < L$, $E[\tau]$, the sums of $\mu_S^{3/2}$, $\chi/S$ and $E[y_S^2]$ over $S \ge L$ are all $O(L)$. The main term is $\frac{b_i \sigma_+^2}{8 q_i} \sum_S \frac{1}{S} \sum_{u > S} \frac{1}{u} = \frac{b_i \sigma_+^2}{16 q_i} (\ln T)^2 + O(\ln T \ln \ln T)$. Since $b_i/b_j = b_i^2/b^2 = 4 b_i^2$, we have $b_i \sigma_+^2 = \alpha_i(1 - \alpha_i) + 4 b_i^2 \alpha_j (1 - \alpha_j) - 4 b_i \alpha_1 \alpha_2$.
+
+*Case $b > 1/2$.* Let $M = T^\gamma$, so that $\mu_S = (M/S)^{2b}$. The upper bound is that of Theorem 1: by @eq-x, the candidates with $S > M$ add at most $C \sum_{S > M} (M/S)^{2b} \le CM$, the others at most $M/2$, and $E[\tau] \le CM$. For the lower bound, take $S$ between $DM$ and $2DM$. By $(Z \pm y)^2 \ge \frac{1}{2} Z^2 - y^2$, @eq-cost, @eq-Z2 and @eq-x,
+
+$$
+E\left[ \frac{x_{i,S}^2}{2 q_i} ;\, S > \tau \right] \ge \frac{b_i}{16 q_i}\, E[Z_S^2 ;\, S > \tau] - \frac{C}{S} - C \left(\frac{M}{S}\right)^{3b} \ge c' D^{-2b} - C' D^{-3b} - \frac{C}{M}.
+$$
+
+This uses $\sigma_+^2 > 0$ and, for $S \le T/2$, $J_S \ge c\, T^{2b-1}$. For a large constant $D$ and all large $T$, the right side is at least a positive constant. There are at least $DM/2$ such $S$, so $R_i(T) \ge cM - C$. For the finitely many remaining $T$ it is enough that $R_i(T) > 0$, which is shown at the end of the proof of Theorem 1. $\blacksquare$

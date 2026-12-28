@@ -220,15 +220,56 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}
 
 In words, the order of the regret still changes at $b = 1/2$. All budgets together then cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. So with more DMs, regret starts to grow faster at a smaller total budget. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m.pdf>.]
 
-### Adaptive-Index policy with asymmetric budgets {#sec-asymmb}
+### Adaptive-Index policy with different budgets {#sec-asymmb}
 
-So far we have assumed that both DMs have the same budget; we now drop this assumption and consider how regret changes in the case of asymmetric budgets. In this setting, DM $i$ fills $K_i = \alpha_i T$ positions, with $\alpha_1, \alpha_2 > 0$, $\alpha_1 \neq \alpha_2$, and $\alpha_1 + \alpha_2 < 1$. We write
+We now consider how regret changes with different budgets. In this setting, DM $i$ fills $K_i = \alpha_i T$ positions, with $\alpha_1, \alpha_2 > 0$ and $\alpha_1 + \alpha_2 < 1$. We write $j$ for her rival, $\beta = \alpha_1 + \alpha_2$ and $\Delta = \alpha_1 - \alpha_2$. The long-run offer probabilities solve $P_1(1 - P_2/2) = \alpha_1$ and $P_2(1 - P_1/2) = \alpha_2$, which gives
 
 $$
-\beta = \alpha_1 + \alpha_2, \qquad \Delta = \alpha_1 - \alpha_2
-$$ {#eq-beta-delta}
+P_i = 1 + \frac{\alpha_i - \alpha_j}{2} - \frac{1}{2} \sqrt{4(1 - \beta) + \Delta^2}, \qquad q_i = 1 - \frac{P_j}{2}.
+$$ {#eq-asymm}
 
-for the share of candidates that both budgets cover together, and for the difference between the budgets.
+The feedback now has two parts, one for each DM:
+
+$$
+b_i = \frac{P_i}{2 - P_i}, \qquad b = \sqrt{b_1 b_2}.
+$$ {#eq-asymmb}
+
+Here $b_i$ is the share of the rival's extra hires that is taken from DM $i$: it measures how strongly DM $i$ is affected when her rival makes more offers. With equal budgets, $b_1 = b_2$ is the $b$ of @eq-b. Theorem 4 describes how regret grows under the Adaptive-Index policy with different budgets. 
+
+```{=typst}
+#theorem-box[
+```
+
+**Theorem 4 (Adaptive-Index with different budgets).** *Let abilities be independent and uniform on $[0,1]$, fix $\alpha_1, \alpha_2 > 0$ with $\alpha_1 + \alpha_2 < 1$, and let $\alpha_1 T$ and $\alpha_2 T$ be integers. Suppose that each DM $i$ uses the policy in @eq-policy with $q_i$ in place of $q$, and let $R_i(T)$ be her regret. All constants below depend on $\alpha_1$ and $\alpha_2$. If $b < 1/2$, then $R_i(T) = c_i \ln T + O(1)$ for $i = 1, 2$, where*
+$$c_i = \frac{(1 - 2b^2)\, \alpha_i (1 - \alpha_i) + 2 b_i^2\, \alpha_j (1 - \alpha_j) - 2 b_i\, \alpha_1 \alpha_2}{2 q_i (1 - 4b^2)}.$$
+*If $b = 1/2$, then*
+$$R_i(T) = \frac{\alpha_i (1 - \alpha_i) + 4 b_i^2\, \alpha_j (1 - \alpha_j) - 4 b_i\, \alpha_1 \alpha_2}{16\, q_i}\, (\ln T)^2 + O(\ln T \, \ln \ln T).$$
+*Furthermore, if $b > 1/2$, then there are constants $0 < C_1 \le C_2$ such that, for $i = 1, 2$,*
+$$C_1 \, T^{\gamma} \le R_i(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}{2b} \in \left(0, \frac{1}{2}\right).$$
+
+```{=typst}
+]
+```
+
+Corollary 1 further describes the region where the growth rate is faster than $\ln T$.
+
+```{=typst}
+#theorem-box[
+```
+
+**Corollary 1 (The threshold with different budgets).** *Regret grows faster than $\ln T$ if and only if*
+$$
+25\, \Delta^2 \le (9\beta - 8)(\beta + 8).
+$$ {#eq-curve}
+*This requires $\beta \ge 8/9$. For a fixed total $\beta$, $b$ falls as the budgets become more different. If the smaller budget covers at most $1/5$ of the candidates, regret is of order $\ln T$, whatever the other budget is.*
+
+```{=typst}
+]
+```
+
+The proofs are available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric_budgets.pdf>.] The following graph illustrates these results. 
+
+![**Regret under asymmetric budgets when both DMs use Adaptive-Index.** a: the shaded budgets are those of Corollary 1, where regret grows faster than logarithmically. b: the growth rate of regret at different ratios of the two budgets.](figures/asymmetric_budgets.png){#fig-asymmetric width=80%}
 
 ## Future Directions {#sec-future}
 
