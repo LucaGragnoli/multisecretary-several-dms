@@ -1,4 +1,4 @@
-# The multi-secretary problem with several decision-makers
+# The multi-secretary problem with $m$ decision-makers
 
 Luca Gragnoli - Dec 2026
 
