@@ -21,7 +21,14 @@ format:
       text: |
         #set text(hyphenate: false)
         #set block(spacing: 0.75em)
-        #show figure: set block(above: 1.2em, below: 1.4em)     
+                #show figure: set block(above: 1.6em, below: 1.8em)
+        #show figure.caption: it => block(width: 100%, inset: (x: 1.5em))[
+          #set align(left)
+          #set par(justify: false)
+          #set text(size: 0.9em)
+          #strong[#it.supplement #context it.counter.display(it.numbering).]
+          #it.body
+        ]    
         #show heading: set block(above: 1.1em, below: 0.65em)
         #show math.equation.where(block: true): set block(above: 0.8em, below: 0.8em)
 ---
@@ -36,7 +43,7 @@ Regret-related questions have also been answered in the case of continuously dis
 
 To our knowledge, regret in the multi-secretary problem has not been studied with several decision-makers. We take a first step with two. We extend the Adaptive-Index policy to this case and assume uniform abilities. If both decision-makers use this policy, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to any fixed number $m$ of decision-makers. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget.
 
-The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results.
+The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-asymmb explores future directions. 
 
 ## Setup {#sec-setup}
 
@@ -87,7 +94,7 @@ $$ {#eq-q}
 
 @fig-offers illustrates the possible outcomes under this setup.
 
-![From offers to hires. Outcomes for one candidate, seen by one decision-maker, when both make offers with probability $P$. If both make an offer, the candidate picks one by tossing a fair coin. Blue marks a hire.](figures/offer_diagram.svg){#fig-offers width=100%}
+![From offers to hires. Outcomes for one candidate, seen by one decision-maker, when both make offers with probability $P$. With two offers, the candidate picks one with a coin toss. Blue marks a hire.](figures/offer_diagram.svg){#fig-offers width=100%}
 
 ### Feedback between decision-makers {#sec-feedback}
 
@@ -201,6 +208,8 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}
 In words, the order of the regret still changes at $b = 1/2$. All budgets together then cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. So with more decision-makers, regret starts to grow faster at a smaller total budget. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m.pdf>.]
 
 ### Asymmetric budgets {#sec-asymmb}
+
+...
 
 ## Future Directions {#sec-future}
 
