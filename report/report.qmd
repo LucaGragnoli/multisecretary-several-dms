@@ -4,6 +4,8 @@ subtitle: "Preliminary Work on the Adaptive-Index Policy"
 author: "Luca Gragnoli"
 date: 2026-12-28
 date-format: "MMMM D, YYYY"
+abstract: |-
+  In the multi-secretary problem, a decision-maker selects a fixed number of candidates from a stream of applicants. We study regret when two decision-makers with equal budgets compete for the same pool of applicants. Qualities are independent and uniformly distributed, and a candidate with two offers picks one at random. We show that if both agents use the Adaptive-Index Policy, the regret grows logarithmically in the number of candidates only up to a threshold of the budget ratio and faster than logarithmically past it. Results extend to $m$ agents. A different policy achieves logarithmic regret for every budget.
 bibliography: references.bib
 format:
   typst:
@@ -31,7 +33,7 @@ A policy is judged by its *regret*: how much total ability it loses, on average,
 
 Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026].
 
-To our knowledge, regret in the multi-secretary problem has not been studied with several decision-makers. We take a first step with two. We extend the Adaptive-Index policy to this case and assume uniform abilities. If both decision-makers use this policy, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget.
+To our knowledge, regret in the multi-secretary problem has not been studied with several decision-makers. We take a first step with two. We extend the Adaptive-Index policy to this case and assume uniform abilities. If both decision-makers use this policy, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to an arbitrary number $m$ of decision-makers. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget.
 
 The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results.
 
@@ -58,13 +60,13 @@ R^\pi = {} & E\big[\text{sum of the } K \text{ largest available abilities}\big]
 \end{aligned}
 $$ {#eq-regret}
 
-With one decision-maker every candidate is available, and this is the usual regret.
+If fewer than $K$ candidates are available, the first sum contains all of them. Regret takes the rival's offers as given.
 
 ### Long-run offer probability {#sec-longrun}
 
 Assume that both decision-makers make an offer with the same probability $P$, independently of each other. To actually hire a candidate, the offer must be made and must succeed. An offer fails when the other decision-maker also makes an offer and wins the coin toss. Because these two events are independent, an offer fails with probability $P/2$ and succeeds with probability $1 - P/2$. Thus, each decision-maker hires a candidate with probability $P(1 - P/2)$.
 
-Because the decision-makers do not want to run out of budget early or finish with empty seats, in the long run:
+The decision-makers do not want to run out of budget early or finish with empty seats, and thus:
 
 $$
 P\left(1 - \frac{P}{2}\right) = \alpha.
@@ -127,17 +129,17 @@ The three cases are $b < 1/2$, $b = 1/2$ and $b > 1/2$: the order of regret chan
 
 In words, when both decision-makers use the Adaptive-Index policy, the regret grows logarithmically in $T$ if each budget covers less than $4/9$ of the candidates, and faster than logarithmically otherwise. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf>.]
 
-@fig-regret1 and @fig-regret2 illustrate Theorem 1. In @fig-regret1, for a value of $\alpha$ below $4/9$, as the number of candidates increase, the regret per decision-maker grows logarithmically. Note that the horizontal axis is on a log scale, and therefore logarithmic growth appears as a straight line. In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
+@fig-regret1 and @fig-regret2 illustrate Theorem 1. In @fig-regret1, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per decision-maker grows logarithmically. Note that the horizontal axis is on a log scale, and therefore logarithmic growth appears as a straight line. In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
-![Simulated and expected regret under Adaptive-Index for different levels of $\alpha$.](figures/two_growth.png){#fig-regret1 width=100%}
+![Regret per decision-maker when both use Adaptive-Index. Dots are simulations with 95% intervals, crosses are exact calculations. In panel a, the theorem fixes the slope of the line and only its height is fitted. In panel b, the leading term is fixed and two lower-order terms are fitted. In panel c, only the power of $T$ is fixed.](figures/two_growth.png){#fig-growth}
 
 @fig-regret2 illustrates the same idea with $\alpha$ on the horizontal axis. Here, the growth rate of regret accelerates as $\alpha$ increases and as the number of candidates increases. 
 
-![Simulated regret and power of T under Adaptive-Index against $\alpha$.](figures/two_threshold.png){#fig-regret2 width=100%}
+![Regret and the share of candidates that the two budgets cover. a: simulations with 95% intervals. b: power of $T$ in Theorem 1.](figures/two_threshold.png){#fig-threshold}
 
-Theorem 2 generalizes Theorem 1 to $m$ cases. 
+Theorem 2 shows that not all policies have a threshold-dependent rule in the multi-agent setting.
 
-Theorem 3 shows that not all policies have a threshold-dependent rule in the multi-agent setting.
+Theorem 3 generalizes Theorem 1 to $m$ cases.
 
 ## References {.unnumbered}
 
