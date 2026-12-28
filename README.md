@@ -29,9 +29,6 @@ python run_all.py --report  # only the report
 
 The run should print `ALL NUMBERS REPRODUCED`.
 
-The simulator in `check/` runs on its own and needs a C++ compiler: `python check/run_general_m.py --quick`
-takes about a minute and replaces the tables in that folder.
-
 ## Status
 
 Preliminary work (December 2026). The proofs were drafted with the help of Claude.
