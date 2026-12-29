@@ -15,7 +15,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from repro import (asymmetric, best_response, common, deviation, figures, independent, policies_levels, policies_uniform,
+from repro import (asymmetric, best_response, common, deviation, 
+                   figures, independent, policies_levels, policies_uniform,
                    two_decision_makers, recomputed_policy)
 
 # columns that identify a row, and columns that are compared
@@ -106,7 +107,8 @@ def main():
         sys.exit(0 if build_report() else 1)
     if not args.compare:
         common.compile_all()
-        for step in (policies_levels, policies_uniform, best_response, deviation, independent, figures,
+        for step in (policies_levels, policies_uniform, 
+                     best_response, deviation, independent, figures,
                      two_decision_makers, recomputed_policy, asymmetric):
             start = time.time()
             step.main(args.quick)

@@ -148,7 +148,7 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = \frac{3}{2} 
 ]
 ```
 
-The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words, the order of regret changes when at least half of a DM's extra hires come from the rival. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf). The proofs were drafted with help from Claude.]
+The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words, the order of regret changes when at least half of a DM's extra hires come from the rival. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_dms/two_decision_makers.pdf). The proofs were drafted with help from Claude.]
 
 @fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per DM grows logarithmically (note that the horizontal axis is on a log scale and therefore logarithmic growth appears as a straight line). In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
@@ -181,7 +181,7 @@ $$\bar c(\alpha) = \frac{P^*(2 - P^*)^2}{16} \cdot \frac{2 - (P^*)^2}{1 - (P^*)^
 ]
 ```
 
-Equivalently, the threshold in Theorem 1 comes from the policy and not from competition alone. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputed_policy.pdf).]
+Equivalently, the threshold in Theorem 1 comes from the policy and not from competition alone. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputedAI/recomputed_policy.pdf).]
 
 @fig-recomputed compares regret under the Adaptive-Index policy with its recomputed version for a fixed budget ($\alpha = 0.48 > 4/9$).
 
@@ -214,7 +214,7 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}
 ]
 ```
 
-In words, the order of the regret still changes at $b = 1/2$, where all budgets together cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. Thus, with more DMs, regret starts to grow faster at a smaller total budget. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m.pdf).]
+In words, the order of the regret still changes at $b = 1/2$, where all budgets together cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. Thus, with more DMs, regret starts to grow faster at a smaller total budget. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m/general_m.pdf).]
 
 ### Adaptive-Index policy with different budgets {#sec-asymmb}
 
@@ -263,7 +263,7 @@ $$ {#eq-curve}
 ]
 ```
 
-Detailed proofs are provided in the supplementary material.^[See the proofs [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric_budgets.pdf).] @fig-asymmetric illustrates these results. 
+Detailed proofs are provided in the supplementary material.^[See the proofs [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric/asymmetric_budgets.pdf).] @fig-asymmetric illustrates these results. 
 
 ![**Regret under different budgets when both DMs use Adaptive-Index.** a: in the orange area, described by Corollary 1, regret grows faster than logarithmically. b: total regret of the two DMs for different ratios of their budgets, with 95% intervals.](figures/asymmetric_budgets.png){#fig-asymmetric width=80%}
 

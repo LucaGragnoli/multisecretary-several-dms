@@ -2,9 +2,8 @@
 
 Luca Gragnoli - Dec 2026
 
-Several decision-makers each fill a budget of K = αT positions from the same stream of T candidates.
-Abilities are independent, and a candidate with several offers takes one uniformly at random. This repository
-rebuilds every simulation, table and figure of the [report](report/report.pdf) from fixed seeds.
+Several competing decision-makers each fill a budget of K = αT positions from the same stream of T candidates.
+Abilities are independent, and a candidate receiving several offers chooses one uniformly at random. This repository builds every simulation, table and figure of the [report](report/report.pdf) from fixed seeds.
 
 | Folder | Contents |
 |:--|:--|
