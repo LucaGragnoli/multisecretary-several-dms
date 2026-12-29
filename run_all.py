@@ -67,6 +67,10 @@ def compare(quick):
     print("ALL NUMBERS REPRODUCED" if ok else "SOME NUMBERS DIFFER")
     return ok
 
+def full_results():
+    """True if results/ holds a full run. After --quick there are fewer rows, and the figures are incomplete."""
+    rows = lambda path: len(common.read_csv(path)) if path.exists() else 0
+    return all(rows(common.RESULTS / f"{name}.csv") == rows(common.EXPECTED / f"{name}.csv") for name in TABLES)
 
 def build_report():
     """Copy the figures to a folder next to report.qmd, then turn it into report.pdf with Quarto."""
@@ -80,8 +84,11 @@ def build_report():
         return True
     # next to the report, because Typst does not read files above the folder of the report
     (source.parent / "figures").mkdir(exist_ok=True)
-    for figure in (common.RESULTS / "figures").glob("*.png"):
-        shutil.copy(figure, source.parent / "figures")
+    if full_results():
+        for figure in (common.RESULTS / "figures").glob("*.png"):
+            shutil.copy(figure, source.parent / "figures")
+        else:
+            print("report: results/ is not from a full run, so report/figures/ stays as it is")
     # QUARTO_PYTHON makes Quarto use the Python that is running this script
     done = subprocess.run(["quarto", "render", source.name, "--quiet"], cwd=source.parent,
                           env={**os.environ, "QUARTO_PYTHON": sys.executable})

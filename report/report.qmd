@@ -2,10 +2,10 @@
 title: "Regret in the Multi-Secretary Problem with Multiple Decision-Makers"
 subtitle: "Preliminary Work"
 author: "Luca Gragnoli"
-date: 2026-12-28
+date: 2026-12-29
 date-format: "MMMM D, YYYY"
 abstract: |-
-  In the multi-secretary problem, a decision-maker (DM) selects a fixed number of candidates from a stream of applicants. We study regret when two DMs with equal budgets compete for the same pool of applicants. Abilities are independent and uniformly distributed, and a candidate with two offers picks one at random. We show that if both agents use the Adaptive-Index Policy, the regret grows logarithmically in the number of candidates only while the two budgets together cover less than 8/9 of the candidates, and faster than logarithmically otherwise. Results extend to $m$ DMs. A different policy achieves logarithmic regret for every budget in the $m=2$ setting. A setting with asymmetric budgets is considered at the end.  
+  In the multi-secretary problem, a decision-maker (DM) selects a fixed number of candidates from a stream of applicants. We study regret when two DMs with equal budgets compete for the same pool of applicants. Abilities are independent and uniformly distributed, and a candidate with two offers picks one at random. We show that if both agents use the Adaptive-Index Policy, the regret grows logarithmically in the number of candidates only while the two budgets together cover less than 8/9 of the candidates, and faster than logarithmically otherwise. Results extend to $m$ DMs. A different policy achieves logarithmic regret for every budget in the $m=2$ setting. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates. 
 bibliography: references.bib
 link-citations: true
 format:
@@ -24,15 +24,13 @@ format:
 
 ## Introduction
 
-In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. She observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019].
+In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. She observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019]. Policies are judged by their *regret*: how much total ability they lose, on average, compared with someone who sees all candidates in advance and hires the best $K$. When abilities take only finitely many values, the best policy keeps regret below a constant, regardless of $T$ and $K$ [@arlotto2019].
 
-A policy is judged by its *regret*: how much total ability it loses, on average, compared with someone who sees all candidates in advance and hires the best $K$. When abilities can take only finitely many values, the best policy keeps regret below a constant, whatever $T$ and $K$ are [@arlotto2019].
+Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. To our knowledge, regret in the multi-secretary problem has not been studied with several DMs, altough game theory has been applied to the same setting to study the equilibria of the induced game [@immorlica2006; @karlin2015]. 
 
-Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026].
+We start by considering two DMs. We show that if both DMs use the Adaptive-Index policy and abilites are uniform, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
 
-To our knowledge, regret in the multi-secretary problem has not been studied with several DMs. We take a first step with two. We extend the Adaptive-Index policy to this case and assume uniform abilities. If both DMs use this policy, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget.
-
-The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-future explores future directions. 
+The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-future discusses future directions. 
 
 ## Setup {#sec-setup}
 
@@ -152,7 +150,7 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = \frac{3}{2} 
 
 The three cases are $b < 1/2$, $b = 1/2$ and $b > 1/2$: the order of regret changes when half of a DM's extra hires come from the rival.
 
-In words, when both DMs use the Adaptive-Index policy, the regret grows logarithmically in $T$ if each budget covers less than $4/9$ of the candidates, and faster than logarithmically otherwise. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf>.]
+In words, when both DMs use the Adaptive-Index policy, the regret grows logarithmically in $T$ if each budget covers less than $4/9$ of the candidates, and faster than logarithmically otherwise. The proof is available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf>. The proofs were drafted with help from Claude.]
 
 @fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per DM grows logarithmically. Note that the horizontal axis is on a log scale, and therefore logarithmic growth appears as a straight line. In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
@@ -269,11 +267,11 @@ $$ {#eq-curve}
 
 The proofs are available online.^[See <https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric_budgets.pdf>.] The following graph illustrates these results. 
 
-![**Regret under asymmetric budgets when both DMs use Adaptive-Index.** a: the shaded budgets are those of Corollary 1, where regret grows faster than logarithmically. b: the growth rate of regret at different ratios of the two budgets.](figures/asymmetric_budgets.png){#fig-asymmetric width=80%}
+![**Regret under different budgets when both DMs use Adaptive-Index.** a: in the orange area, described by Corollary 1, regret grows faster than logarithmically. b: total regret of the two DMs for different ratios of their budgets, with 95% intervals.](figures/asymmetric_budgets.png){#fig-asymmetric width=80%}
 
 ## Future Directions {#sec-future}
 
-Two directions could be explored further. First, it would be instructive to look at how regret changes under policies other than the Adaptive-Index and in situations in which the DMs do not all follow the same policy. Moreover, it would be interesting to see if a bound lower than the logarithmic one can be achieved for regret under this competitive setting. Other open questions remain as well and warrant further investigation. 
+Two directions could be explored further. First, it would be instructive to look at how regret changes under policies other than the Adaptive-Index and in situations in which the DMs do not all follow the same policy. Moreover, even if regret was shown not to grow more slowly than $\ln T$ in the case with one DM and continuously distributed abilities [@lueker1998; @bray2025], it remains unclear whether the same holds in this competitive setting. Other questions, such as whether policies form an equilibrium in this situation, remain open and warrant further investigation. 
 
 {{< pagebreak >}}
 
