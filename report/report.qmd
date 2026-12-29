@@ -1,5 +1,5 @@
 ---
-title: "Regret in the Multi-Secretary Problem with Multiple Decision-Makers"
+title: "Regret in the Multi-Secretary Problem with Competing Decision-Makers"
 subtitle: "Preliminary Work"
 author: "Luca Gragnoli"
 date: 2026-12-29
@@ -26,7 +26,7 @@ format:
 
 In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. The DM observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019]. Policies are judged by their *regret*: how much total ability they lose, on average, compared with an oracle who observes all candidates in advance and hires the best $K$. When abilities take only finitely many values, the best policy keeps regret below a constant [@arlotto2019].
 
-Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. To our knowledge, regret in the multi-secretary problem with multiple DMs has not been studied, although the equilibria of the induced game have been examined [@immorlica2006; @karlin2015]. 
+Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. Although competing-employer versions of secretary problems have been studied from a game theory perspective (@immorlica2006; @karlin2015), the asymptotic regret guarantees of competing decision-makers in the multi-secretary setting remain, to our knowledge, uncharacterized. 
 
 We start by considering two DMs. We show that if both DMs use the Adaptive-Index policy and abilities are uniformly distributed, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result also extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget. In other words, competition does not imply a threshold rule for regret for every policy; the threshold results from how a given policy is defined. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
 
@@ -152,7 +152,7 @@ The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words
 
 @fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per DM grows logarithmically (note that the horizontal axis is on a log scale and therefore logarithmic growth appears as a straight line). In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
-![**Regret per DM when both use Adaptive-Index.** Dots are simulations with 95% intervals, crosses are exact calculations.](figures/two_growth.png){#fig-growth width=100%}
+![**Regret per DM when both use Adaptive-Index.** Dots are simulations with 95% intervals, crosses come from an exact recursion.](figures/two_growth.png){#fig-growth width=100%}
 
 @fig-threshold illustrates the same idea with $2\alpha$ on the horizontal axis: the growth rate of regret accelerates as $2\alpha$ increases and as the number of candidates increases. 
 
