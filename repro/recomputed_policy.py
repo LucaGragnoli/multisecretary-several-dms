@@ -116,33 +116,59 @@ def fixed_rate(name):
 
 def figure():
     grow = [x for x in fixed_rate("two_growth") if x["budget"] == 0.48] + numbers("recomputed_growth")
-    cover = numbers("recomputed_threshold")
-    largest = max(x["T"] for x in cover)
-    cover += fixed_rate("two_threshold")
-    fig, (left, right) = plt.subplots(1, 2, figsize=(9.2, 3.8), layout="constrained")
+    if not grow:
+        raise RuntimeError("Missing growth data; run simulation first.")
+
+    fig, ax = plt.subplots(1, 1, figsize=(5.4, 3.8), layout="constrained")
+    ymax = 0.0
+    all_T = []
+
     for p, colour, marker in (("F", BLUE, "^"), ("R", ORANGE, "s")):
-        r = sorted((x for x in grow if x["policy"] == p), key=lambda x: x["T"])
-        left.errorbar(col(r, "T"), col(r, "regret"), 1.96 * col(r, "se"), color=colour, marker=marker, ms=4.5,
-                      capsize=2, ls="-" if p == "F" else "", lw=1, label=NAMES[p])
-        r = [x for x in cover if x["policy"] == p and x["T"] == largest]
-        if not r:  # quick run
+        rows = sorted((x for x in grow if x["policy"] == p), key=lambda x: x["T"])
+        if not rows:
             continue
-        right.errorbar(100 * col(r, "covered"), col(r, "regret"), 1.96 * col(r, "se"), color=colour, marker=marker,
-                       ms=4.5, capsize=2, lw=1.3, label=NAMES[p])
-    # the theorem gives the slope; only the height of the line is fitted, on T >= 16384
-    r = [x for x in grow if x["policy"] == "R" and x["T"] >= 16384]
+        t_vals = col(rows, "T")
+        y_vals = col(rows, "regret")
+        ci = 1.96 * col(rows, "se")
+        all_T.extend(t_vals.tolist())
+        ymax = max(ymax, float(np.max(y_vals + ci)))
+        ax.errorbar(
+            t_vals, y_vals, ci,
+            color=colour, marker=marker, ms=4.5, capsize=2,
+            ls="-" if p == "F" else "", lw=1.1,
+            label=NAMES[p], clip_on=False,
+        )
+
+    # Theorem gives the slope; only the height is fitted on T >= 16384.
+    r_fit = [x for x in grow if x["policy"] == "R" and x["T"] >= 16384]
     c = recomputed_constant(0.48)
-    height = np.average(col(r, "regret") - c * np.log(col(r, "T")), weights=col(r, "se") ** -2.0)
-    grid = np.geomspace(1000, max(x["T"] for x in grow), 50)
-    left.plot(grid, c * np.log(grid) + height, color="black", lw=1.2, ls="--", zorder=1, label=f"Theorem: {c:.3f} ln T")
-    left.set(xscale="log", title="a  K/T = 0.48", xlabel="Candidates T", ylabel="Regret per decision maker",
-             ylim=(0, None))
-    left.legend(loc="upper left")
-    right.axvline(800 / 9, color=GREY, lw=0.8, ls=":")
-    right.set(title=f"b  T = {int(largest):,}", xlabel="Share of candidates both budgets cover (%)", ylim=(0, None))
-    right.text(88.3, right.get_ylim()[1] * 0.62, "8/9", ha="right")
-    for ax in (left, right):
-        ax.grid(axis="y", lw=0.4, color="#ddd")
+    if r_fit:
+        height = np.average(
+            col(r_fit, "regret") - c * np.log(col(r_fit, "T")),
+            weights=col(r_fit, "se") ** -2.0,
+        )
+        t_min, t_max = min(all_T), max(all_T)
+        grid = np.geomspace(t_min, t_max, 60)
+        line_vals = c * np.log(grid) + height
+        ymax = max(ymax, float(np.max(line_vals)))
+        ax.plot(
+            grid, line_vals,
+            color="black", lw=1.2, ls="--", zorder=1,
+            label=f"Theorem 2: {c:.3f} ln T",
+        )
+
+    t_min, t_max = min(all_T), max(all_T)
+    ax.set(
+        xscale="log",
+        title="K/T = 0.48",
+        xlabel="Candidates T",
+        ylabel="Regret per decision maker",
+        xlim=(t_min * 0.75, t_max * 1.35),
+        ylim=(0, ymax * 1.08 if ymax else None),
+    )
+    ax.grid(axis="y", lw=0.4, color="#ddd")
+    ax.legend(loc="upper left")
+
     out = RESULTS / "figures"
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / "two_recomputed.png")
