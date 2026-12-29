@@ -5,7 +5,7 @@ author: "Luca Gragnoli"
 date: 2026-12-29
 date-format: "MMMM D, YYYY"
 abstract: |-
-  In the multi-secretary problem, a decision-maker (DM) selects a fixed number of candidates from a stream of applicants. We study regret when two DMs with equal budgets compete for the same pool of applicants. Abilities are independent and uniformly distributed, and a candidate with two offers picks one at random. We show that if both agents use the Adaptive-Index Policy, the regret grows logarithmically in the number of candidates only while the two budgets together cover less than 8/9 of the candidates, and faster than logarithmically otherwise. Results extend to $m$ DMs. A different policy achieves logarithmic regret for every budget in the $m=2$ setting. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
+  In the multi-secretary problem, a decision-maker (DM) selects a fixed number of candidates from a stream of applicants. We study regret when two DMs with equal budgets compete for the same pool of applicants. Abilities are independent and uniformly distributed, and a candidate receiving two offers chooses between them uniformly at random. We show that if both agents use the Adaptive-Index Policy, the regret grows logarithmically in the number of candidates only while the budget for one DM covers less than 4/9 of the candidates, and faster than logarithmically otherwise. Results extend to $m$ DMs. A different policy achieves logarithmic regret for every budget in the $m=2$ setting. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
 bibliography: references.bib
 link-citations: true
 format:
@@ -24,11 +24,11 @@ format:
 
 ## Introduction
 
-In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. The DM observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019]. Policies are judged by their *regret*: how much total ability they lose, on average, compared with someone who sees all candidates in advance and hires the best $K$. When abilities take only finitely many values, the best policy keeps regret below a constant [@arlotto2019].
+In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. The DM observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019]. Policies are judged by their *regret*: how much total ability they lose, on average, compared with an oracle who observes all candidates in advance and hires the best $K$. When abilities take only finitely many values, the best policy keeps regret below a constant [@arlotto2019].
 
-Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. To our knowledge, regret in the multi-secretary problem has not been studied with several DMs, altough scholars have studied the equilibria of the induced game [@immorlica2006; @karlin2015]. 
+Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. To our knowledge, regret in the multi-secretary problem with multiple DMs has not been studied, although the equilibria of the induced game have been examined [@immorlica2006; @karlin2015]. 
 
-We start by considering two DMs. We show that if both DMs use the Adaptive-Index policy and abilites are uniformly distributed, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
+We start by considering two DMs. We show that if both DMs use the Adaptive-Index policy and abilities are uniformly distributed, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result also extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget. In other words, competition does not imply a threshold rule for regret for every policy; the threshold results from how a given policy is defined. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
 
 The rest of this report is organized as follows. @sec-setup explains the setup. @sec-results presents the preliminary results. @sec-future discusses future directions. 
 
@@ -44,7 +44,7 @@ We consider a setting with $m$ DMs, each facing their own multi-secretary proble
 
 ### Regret {#sec-regret}
 
-Here, the definition of regret as in @arlotto2019 is insufficient, as it does not account for the interaction between the DMs. We instead compare a policy with the $K$ best candidates who would have accepted an offer from the DM, given the offers that her rival actually made.
+Here, the definition of regret as in @arlotto2019 is insufficient, as it does not account for the interaction between the DMs. Instead, we compare the policy's performance with the K best candidates who would have accepted an offer from the DM, given the offers made by her rival.
 
 A candidate is *available* if the candidate would accept a DM's offer: the rival makes no offer, or the DM wins the coin toss. The regret of policy $\pi$ is then
 
@@ -59,7 +59,7 @@ If fewer than $K$ candidates are available, the first sum contains all of them. 
 
 ### Long-run offer probability {#sec-longrun}
 
-Assume that both DMs make an offer with the same probability $P$, independently of each other. To actually hire a candidate, the offer must be made and must succeed. An offer fails when the other DM also makes an offer and wins the coin toss. Because these two events are independent, an offer fails with probability $P/2$ and succeeds with probability $1 - P/2$. Thus, each DM hires a candidate with probability $P(1 - P/2)$.
+Assume that both DMs make an offer with the same probability $P$, independently of each other. For a DM to actually hire a candidate, the offer must be made and must succeed. An offer fails when the other DM also makes an offer and wins the coin toss. Because these two events are independent, an offer fails with probability $P/2$ and succeeds with probability $1 - P/2$. Thus, each DM hires a candidate with probability $P(1 - P/2)$.
 
 The DMs do not want to run out of budget early or finish with empty seats, and thus:
 
@@ -83,11 +83,11 @@ $$ {#eq-q}
 
 ![**From offers to hires.** Outcomes for one candidate, seen by one DM, when both make offers with probability $P$. With two offers, the candidate picks one with a coin toss. Blue marks a hire.](figures/offer_diagram.svg){#fig-offers width=100%}
 
-### Feedback between decision-makers {#sec-feedback}
+### Feedback between DMs {#sec-feedback}
 
-If one DM makes a few more offers, she gains hires, but some of these candidates would have gone to the rival. The rival is then left with too many open positions, and makes more offers too. We measure the strength of this feedback by $b$, the share of a DM's extra hires that is taken from the rival.
+If one DM makes additional offers, she gains hires, but some of these hires come at the expense of her rival. The rival is then left with too many open positions, and makes more offers too. We measure the strength of this feedback by $b$, the fraction of a DM's marginal increase in hires that comes at the expense of her rival.
 
-Let $P_1$ and $P_2$ be the offer probabilities of the DM and her rival. Their hires per candidate are
+Let $P_1$ and $P_2$ be the offer probabilities of a DM and her rival. Their hires per candidate are
 
 $$
 h_1 = P_1\left(1 - \frac{P_2}{2}\right), \qquad h_2 = P_2\left(1 - \frac{P_1}{2}\right).
@@ -103,7 +103,7 @@ $$ {#eq-b}
 
 Let $S$ be the number of candidates left, the current one included, and let $k$ be the number of positions that a DM still has to fill. We call $\rho = k/S$ her *budget ratio*. At the start $\rho = \alpha$.
 
-With one DM and uniform abilities, the Adaptive-Index policy of @wu2015, also studied by @arlotto2019, makes an offer when the ability of the current candidate is in the best share $\rho$ of the distribution. With a rival, only a share $q$ of offers is accepted in the long run, so a DM has to make more of them. We extend the policy as follows. She makes an offer when the ability of the current candidate is above $1 - p$, where
+With one DM and uniform abilities, the Adaptive-Index policy of @wu2015, also studied by @arlotto2019, makes an offer when the ability of the current candidate is in the best share $\rho$ of the distribution. With a rival, only a fraction $q$ of offers is successful, so a DM has to make more of them. We extend the policy as follows. She makes an offer when the ability of the current candidate is above $1 - p$, where
 
 $$
 p = \min\left(\frac{\rho}{q},\, 1\right).
@@ -148,7 +148,7 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = \frac{3}{2} 
 ]
 ```
 
-The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words, the order of regret changes when at least half of a DM's extra hires come from the rival. The proof is available online.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf). The proofs were drafted with help from Claude.]
+The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words, the order of regret changes when at least half of a DM's extra hires come from the rival. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_decision_makers.pdf). The proofs were drafted with help from Claude.]
 
 @fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per DM grows logarithmically (note that the horizontal axis is on a log scale and therefore logarithmic growth appears as a straight line). In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
@@ -181,13 +181,13 @@ $$\bar c(\alpha) = \frac{P^*(2 - P^*)^2}{16} \cdot \frac{2 - (P^*)^2}{1 - (P^*)^
 ]
 ```
 
-In words, the threshold in Theorem 1 comes from the policy and not from competition alone. The proof is available online.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputed_policy.pdf).]
+Equivalently, the threshold in Theorem 1 comes from the policy and not from competition alone. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputed_policy.pdf).]
 
 @fig-recomputed compares regret under the Adaptive-Index policy with its recomputed version for a fixed budget ($\alpha = 0.48 > 4/9$).
 
-![**Regret per DM when both use the same policy, with 95% intervals.** After some number $T$ of candidates, regret is lower under the recomputed Adaptive-Index policy.](figures/two_recomputed.png){#fig-recomputed width=80%}
+![**Regret per DM when both use the same policy, with 95% intervals.** As $T$ increases, regret is lower under the recomputed Adaptive-Index policy.](figures/two_recomputed.png){#fig-recomputed width=80%}
 
-### More than two decision-makers {#sec-m}
+### More than two DMs {#sec-m}
 
 Theorem 1 extends to any fixed number $m \ge 2$ of DMs. Each fills $K = \alpha T$ positions, with $\alpha \in (0, 1/m)$, and a candidate with several offers picks one at random. The long-run quantities become
 
@@ -214,11 +214,11 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}
 ]
 ```
 
-In words, the order of the regret still changes at $b = 1/2$, where all budgets together cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. Thus, with more DMs, regret starts to grow faster at a smaller total budget. The proof is available online.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m.pdf).]
+In words, the order of the regret still changes at $b = 1/2$, where all budgets together cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. Thus, with more DMs, regret starts to grow faster at a smaller total budget. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m.pdf).]
 
 ### Adaptive-Index policy with different budgets {#sec-asymmb}
 
-We now consider how regret changes with different budgets. In this setting, DM $i$ fills $K_i = \alpha_i T$ positions, with $\alpha_1, \alpha_2 > 0$ and $\alpha_1 + \alpha_2 < 1$. We write $j$ for her rival, $\beta = \alpha_1 + \alpha_2$ and $\Delta = \alpha_1 - \alpha_2$. The long-run offer probabilities solve $P_1(1 - P_2/2) = \alpha_1$ and $P_2(1 - P_1/2) = \alpha_2$, which gives
+We now consider how regret changes with different budgets. In this setting, DM $i$ fills $K_i = \alpha_i T$ positions, with $\alpha_1, \alpha_2 > 0$ and $\alpha_1 + \alpha_2 < 1$. We write $j$ for her rival, $\beta = \alpha_1 + \alpha_2$ and $\Delta = \alpha_1 - \alpha_2$. The long-run offer probabilities are determined by $P_1(1 - P_2/2) = \alpha_1$ and $P_2(1 - P_1/2) = \alpha_2$, which gives
 
 $$
 P_i = 1 + \frac{\alpha_i - \alpha_j}{2} - \frac{1}{2} \sqrt{4(1 - \beta) + \Delta^2}, \qquad q_i = 1 - \frac{P_j}{2}.
@@ -230,7 +230,7 @@ $$
 b_i = \frac{P_i}{2 - P_i}, \qquad b = \sqrt{b_1 b_2}.
 $$ {#eq-asymmb}
 
-Here $b_i$ is the share of the rival's extra hires that is taken from DM $i$: it measures how strongly DM $i$ is affected when her rival makes more offers. With equal budgets, $b_1 = b_2$ and we get the $b$ of @eq-b. Theorem 4 describes how regret grows under the Adaptive-Index policy when $m=2$ DMs have different budgets. 
+Here $b_i$ measures the fraction of the rival's marginal increase in hires that comes at the expense of DM $i$: it measures how strongly DM $i$ is affected when her rival makes more offers. With equal budgets, $b_1 = b_2$ and we get the $b$ of @eq-b. Theorem 4 describes how regret grows under the Adaptive-Index policy when $m=2$ DMs have different budgets. 
 
 ```{=typst}
 #theorem-box[
@@ -257,19 +257,19 @@ Corollary 1 describes the region where the growth rate is faster than $\ln T$.
 $$
 25\, \Delta^2 \le (9\beta - 8)(\beta + 8).
 $$ {#eq-curve}
-*This requires $\beta \ge 8/9$. For a fixed total $\beta$, $b$ falls as the budgets grow further apart. If the smaller budget covers at most $1/5$ of the candidates, regret is of order $\ln T$ whatever the other budget is.*
+*This requires $\beta \ge 8/9$. For a fixed total $\beta$, $b$ falls as the budgets grow further apart. If the smaller budget covers no more than $1/5$ of the candidates, regret is of order $\ln T$ whatever the other budget is.*
 
 ```{=typst}
 ]
 ```
 
-The proofs are available online.^[See the proofs [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric_budgets.pdf).] @fig-asymmetric illustrates these results. 
+Detailed proofs are provided in the supplementary material.^[See the proofs [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric_budgets.pdf).] @fig-asymmetric illustrates these results. 
 
 ![**Regret under different budgets when both DMs use Adaptive-Index.** a: in the orange area, described by Corollary 1, regret grows faster than logarithmically. b: total regret of the two DMs for different ratios of their budgets, with 95% intervals.](figures/asymmetric_budgets.png){#fig-asymmetric width=80%}
 
 ## Future Directions {#sec-future}
 
-Two directions could be further explored. First is looking at how regret changes under policies other than the Adaptive-Index and in situations in which the DMs do not all follow the same policy. Second, altough regret has been shown not to grow more slowly than $\ln T$ in the case with one DM and continuously distributed abilities [@lueker1998; @bray2025], it remains unclear whether the same holds with competition. Other questions, such as whether policies form an equilibrium, warrant further investigation. 
+Two directions warrant further investigation. First, it would be interesting to study how regret behaves under alternative policies and when DMs employ different policies. Second, although regret has been shown not to grow more slowly than logarithmically in the single-DM setting with continuously distributed abilities [@lueker1998; @bray2025], it remains an open question whether the same lower bound holds under competition. Other questions, including whether the proposed policies form an equilibrium, also warrant further investigation. Finally, robustness analyses could check whether these results hold when we consider as the benchmark for regret the $K$ best candidates overall, as it is common in the literature. 
 
 {{< pagebreak >}}
 
