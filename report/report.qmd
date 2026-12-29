@@ -24,13 +24,13 @@ format:
 
 ## Introduction
 
-In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. She observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019]. Policies are judged by their *regret*: how much total ability they lose, on average, compared with someone who sees all candidates in advance and hires the best $K$. When abilities take only finitely many values, the best policy keeps regret below a constant, regardless of $T$ and $K$ [@arlotto2019].
+In the multi-secretary problem, a decision-maker (DM) sees $T$ candidates one at a time and can hire at most $K$ of them. Abilities are independent draws from a known distribution. The DM observes the ability of each candidate on arrival, must accept or reject at once, and wants the largest possible total ability [@arlotto2019]. Policies are judged by their *regret*: how much total ability they lose, on average, compared with someone who sees all candidates in advance and hires the best $K$. When abilities take only finitely many values, the best policy keeps regret below a constant [@arlotto2019].
 
-Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. To our knowledge, regret in the multi-secretary problem has not been studied with several DMs, altough game theory has been applied to the same setting to study the equilibria of the induced game [@immorlica2006; @karlin2015]. 
+Regret-related questions have also been answered in the case of continuously distributed abilities [@bray2025; @lueker1998], non-adaptive policies [@arlotto2019], ability distributions with support gaps [@besbes2025], and for mixtures of separated distributions [@zhang2026]. To our knowledge, regret in the multi-secretary problem has not been studied with several DMs, altough scholars have studied the equilibria of the induced game [@immorlica2006; @karlin2015]. 
 
-We start by considering two DMs. We show that if both DMs use the Adaptive-Index policy and abilites are uniform, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
+We start by considering two DMs. We show that if both DMs use the Adaptive-Index policy and abilites are uniformly distributed, regret grows like $\ln T$ when the two budgets together cover less than $8/9$ of the candidates, like $(\ln T)^2$ at $8/9$, and like a power of $T$ above it. This result extends to any fixed number $m$ of DMs. The threshold is a property of this policy: another policy with the same information keeps regret at $\ln T$ for every budget. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
 
-The rest of the document is organized as follows. @sec-setup explains the setup. @sec-results presents preliminary results. @sec-future discusses future directions. 
+The rest of this report is organized as follows. @sec-setup explains the setup. @sec-results presents the preliminary results. @sec-future discusses future directions. 
 
 ## Setup {#sec-setup}
 
@@ -50,8 +50,8 @@ A candidate is *available* if the candidate would accept a DM's offer: the rival
 
 $$
 \begin{aligned}
-R^\pi = {} & E\big[\text{sum of the } K \text{ largest available abilities}\big] \\
-& - E\big[\text{total ability with policy } \pi\big].
+R^\pi &= \mathbb{E}\!\left[\text{sum of the } K \text{ largest available abilities}\right] \\
+      &\quad - \mathbb{E}\!\left[\text{total ability with policy } \pi\right]
 \end{aligned}
 $$ {#eq-regret}
 
@@ -67,7 +67,7 @@ $$
 P\left(1 - \frac{P}{2}\right) = \alpha.
 $$ {#eq-budget}
 
-Solving @eq-budget and keeping the root below 1, the long-run probability of making an offer, $P^*$, is
+Solving @eq-budget, the long-run probability of making an offer, $P^*$, is
 
 $$
 P^* = 1 - \sqrt{1 - 2\alpha}.
@@ -79,7 +79,7 @@ $$
 q = 1 - \frac{P^*}{2}.
 $$ {#eq-q}
 
-@fig-offers illustrates the possible outcomes under this setup.
+@fig-offers illustrates all the possible outcomes under this setup.
 
 ![**From offers to hires.** Outcomes for one candidate, seen by one DM, when both make offers with probability $P$. With two offers, the candidate picks one with a coin toss. Blue marks a hire.](figures/offer_diagram.svg){#fig-offers width=100%}
 
