@@ -2,7 +2,7 @@
 title: "Regret in the Multi-Secretary Problem with Competing Decision-Makers"
 subtitle: "Preliminary Work"
 author: "Luca Gragnoli"
-date: 2026-12-29
+date: 2026-12-30
 date-format: "MMMM D, YYYY"
 abstract: |-
   In the multi-secretary problem, a decision-maker (DM) selects a fixed number of candidates from a stream of applicants. We study regret when two DMs with equal budgets compete for the same pool of applicants. Abilities are independent and uniformly distributed, and a candidate receiving two offers chooses between them uniformly at random. We show that if both agents use the Adaptive-Index Policy, the regret grows logarithmically in the number of candidates only while the budget for one DM covers less than 4/9 of the candidates, and faster than logarithmically otherwise. Results extend to $m$ DMs. A different policy achieves logarithmic regret for every budget in the $m=2$ setting. With different budgets the threshold becomes a curve, and regret stays logarithmic whenever the smaller budget covers no more than 1/5 of the candidates.
@@ -47,16 +47,17 @@ We consider a setting with $m$ DMs, each facing their own multi-secretary proble
 
 Here, the definition of regret as in @arlotto2019 is insufficient, as it does not account for the interaction between the DMs. Instead, we compare the policy's performance with the K best candidates who would have accepted an offer from the DM, given the offers made by her rival.
 
-A candidate is *available* if the candidate would accept a DM's offer: the rival makes no offer, or the DM wins the coin toss. The regret of policy $\pi$ is then
+A candidate is *available* if the candidate would accept a DM's offer: either the rival makes no offer, or the DM wins the coin toss. Let $N$ denote the number of available candidates, and let $A_{(j)}$ denote the $j$-th largest ability among them. The regret of policy $\pi$, when there are $T$ candidates in total, is defined as
 
 $$
-\begin{aligned}
-R^\pi &= \mathbb{E}\!\left[\text{sum of the } K \text{ largest available abilities}\right] \\
-      &\quad - \mathbb{E}\!\left[\text{total ability with policy } \pi\right]
-\end{aligned}
+R^\pi(T)
+=
+\mathbb{E}\left[\sum_{j=1}^{\min(K,N)} A_{(j)}\right]
+-
+\mathbb{E}\left[\text{total ability under policy } \pi\right].
 $$ {#eq-regret}
 
-If fewer than $K$ candidates are available, the first sum contains all of them. Regret takes the rival's offers as given.
+If fewer than $K$ candidates are available, the sum includes all available candidates. Regret takes the rival's offers as given.
 
 ### Long-run offer probability {#sec-longrun}
 
@@ -117,6 +118,7 @@ This assumes that the rival keeps offering at the long-run rate $P^*$.
 | Symbol | Meaning |
 |:------:|:--------|
 | $T$, $K$ | Number of candidates; number of positions each DM fills |
+| $N$ | Total number of available candidates |
 | $\alpha$ | Budget per candidate, $K/T$ |
 | $P$ | Probability that a DM makes an offer to a candidate |
 | $P^*$ | Long-run value of $P$, at which the budget lasts exactly until the last candidate |
@@ -149,7 +151,7 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = \frac{3}{2} 
 ]
 ```
 
-The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words, the order of regret changes when at least half of a DM's extra hires come from the rival. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_dms/two_decision_makers.pdf). The proofs were drafted with help from Claude.]
+The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words, the order of regret changes when at least half of a DM's extra hires come from the rival. A detailed proof is provided in the supplementary material.^[ See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/two_dms/two_decision_makers.pdf). The proofs were drafted with help from Claude.]
 
 @fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per DM grows logarithmically (note that the horizontal axis is on a log scale and therefore logarithmic growth appears as a straight line). In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
@@ -182,7 +184,7 @@ $$\bar c(\alpha) = \frac{P^*(2 - P^*)^2}{16} \cdot \frac{2 - (P^*)^2}{1 - (P^*)^
 ]
 ```
 
-Equivalently, the threshold in Theorem 1 comes from the policy and not from competition alone. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputedAI/recomputed_policy.pdf).]
+Equivalently, the threshold in Theorem 1 comes from the policy and not from competition alone. A detailed proof is provided in the supplementary material.^[ See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/recomputedAI/recomputed_policy.pdf).]
 
 @fig-recomputed compares regret under the Adaptive-Index policy with its recomputed version for a fixed budget ($\alpha = 0.48 > 4/9$).
 
@@ -215,7 +217,7 @@ $$C_1 \, T^{\gamma} \le R(T) \le C_2 \, T^{\gamma}, \qquad \gamma = 1 - \frac{1}
 ]
 ```
 
-In words, the order of the regret still changes at $b = 1/2$, where all budgets together cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. Thus, with more DMs, regret starts to grow faster at a smaller total budget. A detailed proof is provided in the supplementary material.^[See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m/general_m.pdf).]
+In words, the order of the regret still changes at $b = 1/2$, where all budgets together cover about 88.9% of the candidates for $m = 2$, 82.6% for $m = 3$ and 79.6% for $m = 4$. Thus, with more DMs, regret starts to grow faster at a smaller total budget. A detailed proof is provided in the supplementary material.^[ See the proof [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/general_m/general_m.pdf).]
 
 ### Adaptive-Index policy with different budgets {#sec-asymmb}
 
@@ -264,7 +266,7 @@ $$ {#eq-curve}
 ]
 ```
 
-Detailed proofs are provided in the supplementary material.^[See the proofs [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric/asymmetric_budgets.pdf).] @fig-asymmetric illustrates these results. 
+Detailed proofs are provided in the supplementary material.^[ See the proofs [here](https://github.com/LucaGragnoli/multisecretary-several-dms/blob/main/report/proofs/asymmetric/asymmetric_budgets.pdf).] @fig-asymmetric illustrates these results. 
 
 ![**Regret under different budgets when both DMs use Adaptive-Index.** a: in the orange area, described by Corollary 1, regret grows faster than logarithmically. b: total regret of the two DMs for different ratios of their budgets, with 95% intervals.](figures/asymmetric_budgets.png){#fig-asymmetric width=80%}
 
