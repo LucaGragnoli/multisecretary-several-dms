@@ -38,9 +38,10 @@ The rest of this report is organized as follows. @sec-setup explains the setup. 
 
 We consider a setting with $m$ DMs, each facing their own multi-secretary problem as described in @arlotto2019. For simplicity, we start with the $m=2$ case, under the following assumptions:
 
-- **Budget.** Each DM fills $K = \alpha T$ positions from the same stream of $T$ candidates, with $\alpha \in (0, 1/2)$.
+- **Budget.** Each DM fills $K = \alpha T$ positions from the same stream of $T$ candidates, with $\alpha \in (0, 1/2)$. We keep $\alpha < 1/2$ so that there are fewer seats than candidates and choosing matters.
 - **Abilities.** Abilities are i.i.d. uniform on $[0, 1]$, across both candidates and DMs.
 - **Offers.** A candidate with two offers picks one by tossing a fair coin.
+- **Information.** Each DM knows both budgets. 
 
 ### Regret {#sec-regret}
 
@@ -152,7 +153,7 @@ The three cases correspond to $b < 1/2$, $b = 1/2$ and $b > 1/2$. In other words
 
 @fig-growth and @fig-threshold illustrate Theorem 1. In @fig-growth, for a value of $\alpha$ below $4/9$, as the number of candidates increases, the regret per DM grows logarithmically (note that the horizontal axis is on a log scale and therefore logarithmic growth appears as a straight line). In the other two panels, b and c, as $\alpha$ crosses $4/9$, the growth rate of regret accelerates.
 
-![**Regret per DM when both use Adaptive-Index.** Dots are simulations with 95% intervals, crosses come from an exact recursion.](figures/two_growth.png){#fig-growth width=100%}
+![**Regret per DM when both use Adaptive-Index.** Dots are simulations with 95% intervals. Crosses come from an exact recursion, except for one nearly constant term estimated by simulation. Lines use the leading term of Theorem 1, with the remaining terms fitted to the dots.](figures/two_growth.png){#fig-growth width=100%}
 
 @fig-threshold illustrates the same idea with $2\alpha$ on the horizontal axis: the growth rate of regret accelerates as $2\alpha$ increases and as the number of candidates increases. 
 
